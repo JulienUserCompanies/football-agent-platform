@@ -60,6 +60,9 @@ export default function ClientsImportClient({ adminEmail }: { adminEmail: string
       const pending = Number(json.pendingGeocode ?? 0);
       setMessage(
         `Imported ${json.inserted} rows across ${json.clubCount} clubs for "${agency}".` +
+          (json.agentCreated
+            ? ` No existing agent in the directory matched this agency, so a new directory entry was created for it (marked as not federation-verified).`
+            : "") +
           (pending > 0
             ? ` ${pending} club location(s) still need geocoding — use "Geocode more clubs" below.`
             : " All clubs already have map locations.")

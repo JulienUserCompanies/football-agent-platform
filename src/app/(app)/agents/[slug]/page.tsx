@@ -19,7 +19,7 @@ export default async function AgentDetailPage({
 
   const { data: agent } = await supabase
     .from("agents")
-    .select("id, slug, name, agency, regions, specialisms, website, country")
+    .select("id, slug, name, agency, regions, specialisms, website, country, auto_created")
     .eq("slug", slug)
     .single();
 
@@ -62,6 +62,11 @@ export default async function AgentDetailPage({
               {agent.agency ?? "Independent"}
               {agent.country ? ` · ${agent.country}` : ""}
             </div>
+            {agent.auto_created && (
+              <span className="mb-2.5 inline-block rounded-full bg-amber-100 px-2.5 py-1 text-xs font-semibold text-amber-800">
+                Agency entry — not federation-verified
+              </span>
+            )}
             <div className="flex flex-wrap gap-2">
               {(agent.regions ?? []).map((r: string) => (
                 <span key={r} className="rounded-full bg-accent-tint px-2.5 py-1 text-xs font-semibold text-accent-dark">
@@ -85,7 +90,9 @@ export default async function AgentDetailPage({
         <Tile label="Specialism" value={(agent.specialisms ?? [])[0] ?? "—"} />
         <div className="relative overflow-hidden rounded-2xl border border-line bg-surface p-4">
           <div className="mb-1 text-xs text-muted">Licence status</div>
-          {verification ? (
+          {agent.auto_created ? (
+            <div className="text-[13.5px] font-bold text-muted">N/A — agency entry</div>
+          ) : verification ? (
             <div className="text-[13.5px] font-bold">
               {verification.license_status} &middot; {verification.reg_number ?? "—"}
             </div>
@@ -109,7 +116,20 @@ export default async function AgentDetailPage({
         </div>
       </div>
 
-      {verification ? (
+      {agent.auto_created ? (
+        <div className="mt-5 rounded-2xl border border-line bg-surface p-6">
+          <h2 className="mb-2 text-sm font-bold uppercase tracking-wide text-muted">
+            About this entry
+          </h2>
+          <p className="max-w-2xl text-sm leading-relaxed text-muted">
+            This entry was created automatically from {agent.agency}&rsquo;s
+            publicly listed client roster. It is not a registered individual
+            agent and has not been checked against any national football
+            association&rsquo;s intermediary register, so there is no
+            licence status to show here.
+          </p>
+        </div>
+      ) : verification ? (
         <div className="mt-5 rounded-2xl border border-line bg-surface p-6">
           <h2 className="mb-4 text-sm font-bold uppercase tracking-wide text-muted">
             Verification

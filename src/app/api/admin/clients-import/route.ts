@@ -61,5 +61,6 @@ export async function POST(request: Request) {
     inserted: result?.inserted_count ?? 0,
     clubCount: result?.club_count ?? 0,
     pendingGeocode: pendingGeocode ?? 0,
+    agentCreated: result?.agent_created ?? false,
   });
 }
