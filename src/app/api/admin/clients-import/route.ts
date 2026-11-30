@@ -1,24 +1,16 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 
-// Free OSM geocoder — no key needed, but asks for a real User-Agent and
-// no more than ~1 request/second. We only ever geocode clubs that don't
-// already have coordinates, and cache the result forever in `clubs`, so
-// steady-state usage after the first imports is near zero.
-async function geocodeClub(name: string): Promise<{ lat: number; lng: number; country: string | null } | null> {
-  const url = `https://nominatim.openstreetmap.org/search?format=json&limit=1&q=${encodeURIComponent(name + " football club")}`;
-  const res = await fetch(url, {
-    headers: { "User-Agent": "AgentIndex/1.0 (football agent directory; contact: admin@agentindex.example)" },
-  });
-  if (!res.ok) return null;
-  const data = (await res.json()) as Array<{ lat: string; lon: string; display_name: string }>;
-  if (!data.length) return null;
-  const hit = data[0];
-  const parts = hit.display_name.split(",").map((p) => p.trim());
-  const country = parts[parts.length - 1] || null;
-  return { lat: parseFloat(hit.lat), lng: parseFloat(hit.lon), country };
-}
+// Headroom for larger pastes (default Hobby limit is 10s); Hobby allows
+// configuring up to 60s.
+export const maxDuration = 30;
 
+// Geocoding is deliberately NOT done inline here — it used to be, but on
+// Vercel's Hobby plan a serverless function is killed at 10s, and import +
+// several sequential Nominatim lookups (which must stay under ~1 req/sec)
+// blew past that, returning an HTML timeout page that broke the client's
+// `res.json()` parse. Geocoding now happens only via the separate
+// /api/admin/geocode-clubs endpoint, in small batches the admin triggers.
 export async function POST(request: Request) {
   let body: { agency?: string; rows?: unknown[] };
   try {
@@ -56,37 +48,18 @@ export async function POST(request: Request) {
 
   const result = Array.isArray(data) ? data[0] : data;
 
-  // Geocode any clubs from this import that have never been geocoded,
-  // capped so this stays well inside a serverless function's time limit.
-  let geocoded = 0;
   const clubNames = [...new Set(rows.map((r) => (r as { club_name?: string }).club_name).filter(Boolean))] as string[];
-  if (clubNames.length > 0) {
-    const { data: ungeocoded } = await supabase
-      .from("clubs")
-      .select("id, name")
-      .in("name", clubNames)
-      .is("latitude", null)
-      .limit(8);
-
-    for (const club of ungeocoded ?? []) {
-      const geo = await geocodeClub(club.name);
-      if (geo) {
-        await supabase.rpc("set_club_coords", {
-          p_club_id: club.id,
-          p_lat: geo.lat,
-          p_lng: geo.lng,
-          p_country: geo.country,
-        });
-        geocoded++;
-      }
-      // Nominatim's usage policy asks for max 1 req/sec.
-      await new Promise((r) => setTimeout(r, 1100));
-    }
-  }
+  const { count: pendingGeocode } = clubNames.length
+    ? await supabase
+        .from("clubs")
+        .select("id", { count: "exact", head: true })
+        .in("name", clubNames)
+        .is("latitude", null)
+    : { count: 0 };
 
   return NextResponse.json({
     inserted: result?.inserted_count ?? 0,
     clubCount: result?.club_count ?? 0,
-    geocoded,
+    pendingGeocode: pendingGeocode ?? 0,
   });
 }

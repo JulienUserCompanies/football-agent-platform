@@ -3,6 +3,19 @@
 import { useState } from "react";
 import { parseAgencyHtml, type ParsedClientRow } from "@/lib/parseAgencyHtml";
 
+// fetch().json() throws an opaque "Unexpected token" error if the server
+// returned anything other than JSON (an HTML timeout/error page, for
+// example). Read as text first so a non-JSON response becomes a readable
+// message instead of a parse-error stack.
+async function safeJson(res: Response): Promise<{ data: Record<string, unknown>; isJson: boolean }> {
+  const text = await res.text();
+  try {
+    return { data: JSON.parse(text), isJson: true };
+  } catch {
+    return { data: { error: text.slice(0, 200) || `Request failed (${res.status})` }, isJson: false };
+  }
+}
+
 export default function ClientsImportClient({ adminEmail }: { adminEmail: string }) {
   const [html, setHtml] = useState("");
   const [agency, setAgency] = useState("");
@@ -37,16 +50,19 @@ export default function ClientsImportClient({ adminEmail }: { adminEmail: string
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ agency, rows }),
       });
-      const json = await res.json();
+      const { data: json } = await safeJson(res);
       if (!res.ok) {
         setStatus("error");
-        setMessage(json.error ?? "Import failed.");
+        setMessage(typeof json.error === "string" ? json.error : "Import failed.");
         return;
       }
       setStatus("done");
+      const pending = Number(json.pendingGeocode ?? 0);
       setMessage(
-        `Imported ${json.inserted} rows across ${json.clubCount} clubs for "${agency}". ` +
-          `${json.geocoded ?? 0} new club location(s) geocoded.`
+        `Imported ${json.inserted} rows across ${json.clubCount} clubs for "${agency}".` +
+          (pending > 0
+            ? ` ${pending} club location(s) still need geocoding — use "Geocode more clubs" below.`
+            : " All clubs already have map locations.")
       );
     } catch (e) {
       setStatus("error");
@@ -62,9 +78,9 @@ export default function ClientsImportClient({ adminEmail }: { adminEmail: string
     setGeoMessage("");
     try {
       const res = await fetch("/api/admin/geocode-clubs", { method: "POST" });
-      const json = await res.json();
+      const { data: json } = await safeJson(res);
       if (!res.ok) {
-        setGeoMessage(json.error ?? "Failed.");
+        setGeoMessage(typeof json.error === "string" ? json.error : "Failed.");
       } else {
         setGeoMessage(`Geocoded ${json.geocoded} more club(s). ${json.remaining} still unresolved.`);
       }
@@ -175,16 +191,16 @@ export default function ClientsImportClient({ adminEmail }: { adminEmail: string
       <div className="mt-8 rounded-2xl border border-line bg-surface p-6">
         <h2 className="text-[15px] font-bold">Club geocoding</h2>
         <p className="mt-1 text-sm text-muted">
-          Each import geocodes a few new clubs automatically. If an
-          import had more than 8 new clubs, or you just want to work
-          through the backlog, run this a few times.
+          New clubs need a one-time location lookup before they appear on
+          the map. Click this a few times after importing until it says
+          0 unresolved.
         </p>
         <button
           onClick={handleGeocodeMore}
           disabled={geoLoading}
           className="mt-3 rounded-[10px] bg-ink px-5 py-2.5 text-[13.5px] font-bold text-white disabled:opacity-40"
         >
-          {geoLoading ? "Geocoding…" : "Geocode 8 more clubs"}
+          {geoLoading ? "Geocoding…" : "Geocode 4 more clubs"}
         </button>
         {geoMessage && <p className="mt-3 text-sm text-muted">{geoMessage}</p>}
       </div>
