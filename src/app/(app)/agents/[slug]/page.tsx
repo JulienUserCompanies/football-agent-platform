@@ -36,6 +36,15 @@ export default async function AgentDetailPage({
     .eq("agent_id", agent.id)
     .maybeSingle();
 
+  let clientRosterCount = 0;
+  if (agent.agency) {
+    const { count } = await supabase
+      .from("agency_clients")
+      .select("id", { count: "exact", head: true })
+      .eq("agency", agent.agency);
+    clientRosterCount = count ?? 0;
+  }
+
   return (
     <div className="mx-auto max-w-5xl px-10 py-9">
       <div className="mb-5 text-[13px] font-semibold text-muted">
@@ -157,13 +166,27 @@ export default async function AgentDetailPage({
         </div>
       )}
 
-      {/* clubs dealt with — not tracked yet, shown as an honest empty state */}
+      {/* clubs dealt with — real data when the agency's roster has been imported, honest empty state otherwise */}
       <div className="mt-5 rounded-2xl border border-line bg-surface p-6.5">
         <h3 className="mb-1 text-[15.5px] font-extrabold">Clubs this agent deals with</h3>
-        <p className="text-sm leading-relaxed text-muted">
-          Club placement data isn&rsquo;t tracked yet — it&rsquo;s coming in
-          a future update.
-        </p>
+        {clientRosterCount > 0 ? (
+          <>
+            <p className="text-sm leading-relaxed text-muted">
+              {agent.agency} represents {clientRosterCount} player{clientRosterCount === 1 ? "" : "s"}
+              {" "}and coaching staff across multiple clubs.
+            </p>
+            <Link
+              href={`/agencies/${encodeURIComponent(agent.agency!)}`}
+              className="mt-3 inline-block rounded-[10px] bg-accent px-5 py-2.5 text-[13.5px] font-bold text-[#06241a]"
+            >
+              View client roster & map
+            </Link>
+          </>
+        ) : (
+          <p className="text-sm leading-relaxed text-muted">
+            Club placement data isn&rsquo;t tracked yet for this agency.
+          </p>
+        )}
       </div>
 
       {agent.agency && (
