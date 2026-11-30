@@ -1,25 +1,21 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 
-// Admin bulk-import endpoint. Auth is a shared passcode (set in the
-// `app_settings` table, checked inside the `import_agents` Postgres
-// function via SECURITY DEFINER) rather than a user account, since this
-// app has no admin-role concept yet. The passcode never leaves the
-// server except as a 401 on mismatch — it's forwarded straight to the
-// RPC call and not logged.
+// Admin bulk-import endpoint. Auth is the signed-in user's session
+// (via the server Supabase client's cookies) — the `import_agents`
+// Postgres function checks that user's `profiles.is_admin` flag itself
+// (SECURITY DEFINER, via auth.uid()), so there is nothing to check
+// here beyond "is someone signed in".
 export async function POST(request: Request) {
-  let body: { passcode?: string; rows?: unknown[] };
+  let body: { rows?: unknown[] };
   try {
     body = await request.json();
   } catch {
     return NextResponse.json({ error: "Invalid JSON body" }, { status: 400 });
   }
 
-  const { passcode, rows } = body;
+  const { rows } = body;
 
-  if (!passcode || typeof passcode !== "string") {
-    return NextResponse.json({ error: "Missing passcode" }, { status: 400 });
-  }
   if (!Array.isArray(rows) || rows.length === 0) {
     return NextResponse.json({ error: "No rows to import" }, { status: 400 });
   }
@@ -32,16 +28,20 @@ export async function POST(request: Request) {
 
   const supabase = await createClient();
 
+  const { data: userData } = await supabase.auth.getUser();
+  if (!userData?.user) {
+    return NextResponse.json({ error: "Not signed in" }, { status: 401 });
+  }
+
   const { data, error } = await supabase.rpc("import_agents", {
-    p_passcode: passcode,
     p_rows: rows,
   });
 
   if (error) {
-    const invalidPasscode = error.message?.toLowerCase().includes("invalid passcode");
+    const notAuthorized = error.message?.toLowerCase().includes("not authorized");
     return NextResponse.json(
-      { error: invalidPasscode ? "Incorrect passcode" : error.message },
-      { status: invalidPasscode ? 401 : 500 }
+      { error: notAuthorized ? "This account doesn't have admin access" : error.message },
+      { status: notAuthorized ? 403 : 500 }
     );
   }
 
