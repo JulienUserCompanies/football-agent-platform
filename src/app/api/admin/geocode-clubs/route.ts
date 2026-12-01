@@ -5,8 +5,21 @@ import { createClient } from "@/lib/supabase/server";
 // (default Hobby limit is 10s); Hobby allows configuring up to 60s.
 export const maxDuration = 30;
 
+// Transfermarkt rosters list youth/reserve squads as their own "club"
+// (e.g. "Everton FC U18"), but Nominatim has no record of an U18 squad as
+// a place — only the senior club. Strip the suffix for the lookup so we
+// still get a usable pin; the original name is kept for display.
+const YOUTH_SUFFIX_RE = /\s+(U1[0-9]|U2[0-3]|Youth|Academy|Reserves?|II|B)$/i;
+function searchNameFor(clubName: string): string {
+  return clubName.replace(YOUTH_SUFFIX_RE, "").trim();
+}
+
+// Not a real club — Transfermarkt's placeholder for an unattached player.
+// Geocoding it returns a false-positive match; skip it outright.
+const UNGEOCODABLE_NAMES = new Set(["Without Club", "Free Agent", "Retired"]);
+
 async function geocodeClub(name: string): Promise<{ lat: number; lng: number; country: string | null } | null> {
-  const url = `https://nominatim.openstreetmap.org/search?format=json&limit=1&q=${encodeURIComponent(name + " football club")}`;
+  const url = `https://nominatim.openstreetmap.org/search?format=json&limit=1&q=${encodeURIComponent(searchNameFor(name) + " football club")}`;
   const res = await fetch(url, {
     headers: { "User-Agent": "AgentIndex/1.0 (football agent directory; contact: admin@agentindex.example)" },
   });
@@ -35,10 +48,13 @@ export async function POST() {
     return NextResponse.json({ error: "Not signed in" }, { status: 401 });
   }
 
+  // geocode_attempted_at (not latitude) is the "done" marker, so a club
+  // Nominatim genuinely can't find is tried once and then left alone,
+  // instead of burning a batch slot on it every single call.
   const { data: ungeocoded, error } = await supabase
     .from("clubs")
     .select("id, name")
-    .is("latitude", null)
+    .is("geocode_attempted_at", null)
     .limit(BATCH_SIZE);
 
   if (error) {
@@ -46,9 +62,20 @@ export async function POST() {
   }
 
   let geocoded = 0;
+  let skipped = 0;
   const clubs = ungeocoded ?? [];
   for (let i = 0; i < clubs.length; i++) {
     const club = clubs[i];
+
+    if (UNGEOCODABLE_NAMES.has(club.name)) {
+      const { error: rpcError } = await supabase.rpc("mark_club_geocode_failed", { p_club_id: club.id });
+      if (rpcError) {
+        return NextResponse.json({ error: rpcError.message }, { status: 403 });
+      }
+      skipped++;
+      continue;
+    }
+
     const geo = await geocodeClub(club.name);
     if (geo) {
       const { error: rpcError } = await supabase.rpc("set_club_coords", {
@@ -61,6 +88,12 @@ export async function POST() {
         return NextResponse.json({ error: rpcError.message }, { status: 403 });
       }
       geocoded++;
+    } else {
+      const { error: rpcError } = await supabase.rpc("mark_club_geocode_failed", { p_club_id: club.id });
+      if (rpcError) {
+        return NextResponse.json({ error: rpcError.message }, { status: 403 });
+      }
+      skipped++;
     }
     // Nominatim's usage policy asks for max 1 req/sec — skip the wait
     // after the last item since nothing follows it.
@@ -72,7 +105,7 @@ export async function POST() {
   const { count: remaining } = await supabase
     .from("clubs")
     .select("id", { count: "exact", head: true })
-    .is("latitude", null);
+    .is("geocode_attempted_at", null);
 
-  return NextResponse.json({ geocoded, remaining: remaining ?? 0 });
+  return NextResponse.json({ geocoded, skipped, remaining: remaining ?? 0 });
 }

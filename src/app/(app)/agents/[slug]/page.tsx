@@ -86,7 +86,14 @@ export default async function AgentDetailPage({
       {/* at a glance */}
       <div className="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-4">
         <Tile label="Agency" value={agent.agency ?? "Independent"} />
-        <Tile label="Country" value={agent.country ?? "—"} />
+        {agent.country ? (
+          <Link href={`/agents?country=${encodeURIComponent(agent.country)}`} className="rounded-2xl border border-line bg-surface p-4 hover:border-accent">
+            <div className="mb-1 text-xs text-muted">Country</div>
+            <div className="text-[13.5px] font-bold text-accent-dark">{agent.country} →</div>
+          </Link>
+        ) : (
+          <Tile label="Country" value="—" />
+        )}
         <Tile label="Specialism" value={(agent.specialisms ?? [])[0] ?? "—"} />
         <div className="relative overflow-hidden rounded-2xl border border-line bg-surface p-4">
           <div className="mb-1 text-xs text-muted">Licence status</div>

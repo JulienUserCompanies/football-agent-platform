@@ -21,9 +21,15 @@ function initials(name: string) {
     .toUpperCase();
 }
 
-export default function AgentsTable({ agents }: { agents: Agent[] }) {
+export default function AgentsTable({
+  agents,
+  initialCountry = "",
+}: {
+  agents: Agent[];
+  initialCountry?: string;
+}) {
   const [q, setQ] = useState("");
-  const [country, setCountry] = useState("");
+  const [country, setCountry] = useState(initialCountry);
 
   const countries = useMemo(
     () => [...new Set(agents.map((a) => a.country).filter(Boolean) as string[])].sort(),
