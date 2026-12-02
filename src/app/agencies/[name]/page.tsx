@@ -25,6 +25,9 @@ function formatValue(v: number | null) {
   return `€${v}`;
 }
 
+type SnapshotRow = { client_id: string; snapshot_date: string; market_value_eur: number | null };
+type CallupRow = { client_id: string; age_group: string; country: string | null; callup_date: string; note: string | null };
+
 export default async function AgencyPage({ params }: { params: Promise<{ name: string }> }) {
   const { name } = await params;
   const agency = decodeURIComponent(name);
@@ -43,6 +46,36 @@ export default async function AgencyPage({ params }: { params: Promise<{ name: s
 
   const players = clients.filter((c) => c.kind === "player");
   const coaches = clients.filter((c) => c.kind === "coach");
+  const youthPlayers = players.filter((c) => c.age != null && c.age <= 21);
+  const youthIds = youthPlayers.map((c) => c.id);
+
+  const [{ data: snapshotRows }, { data: callupRows }] = youthIds.length
+    ? await Promise.all([
+        supabase
+          .from("player_snapshots")
+          .select("client_id, snapshot_date, market_value_eur")
+          .in("client_id", youthIds)
+          .order("snapshot_date", { ascending: true }),
+        supabase
+          .from("player_callups")
+          .select("client_id, age_group, country, callup_date, note")
+          .in("client_id", youthIds)
+          .order("callup_date", { ascending: false }),
+      ])
+    : [{ data: [] }, { data: [] }];
+
+  const snapshotsByClient = new Map<string, SnapshotRow[]>();
+  for (const s of (snapshotRows ?? []) as SnapshotRow[]) {
+    const arr = snapshotsByClient.get(s.client_id) ?? [];
+    arr.push(s);
+    snapshotsByClient.set(s.client_id, arr);
+  }
+  const callupsByClient = new Map<string, CallupRow[]>();
+  for (const c of (callupRows ?? []) as CallupRow[]) {
+    const arr = callupsByClient.get(c.client_id) ?? [];
+    arr.push(c);
+    callupsByClient.set(c.client_id, arr);
+  }
 
   const totalValue = players.reduce((s, c) => s + (c.market_value_eur ?? 0), 0);
   const clubMap = new Map<string, ClubMarker & { clientCount: number }>();
@@ -90,6 +123,30 @@ export default async function AgencyPage({ params }: { params: Promise<{ name: s
       <div className="mt-3">
         <ClubsMapLoader markers={markers} />
       </div>
+
+      {youthPlayers.length > 0 && (
+        <>
+          <div className="mt-10 flex items-center gap-2">
+            <h2 className="text-[15px] font-bold">Youth watch</h2>
+            <span className="rounded-full bg-accent-tint px-2.5 py-0.5 text-[10.5px] font-bold uppercase tracking-wide text-accent-dark">
+              Institutional+
+            </span>
+          </div>
+          <p className="mt-1 text-sm text-muted">
+            Market-value trend and youth national-team call-ups for players aged 21 or under.
+          </p>
+          <div className="mt-3 grid grid-cols-1 gap-4 sm:grid-cols-2">
+            {youthPlayers.map((p) => (
+              <YouthCard
+                key={p.id}
+                player={p}
+                snapshots={snapshotsByClient.get(p.id) ?? []}
+                callups={callupsByClient.get(p.id) ?? []}
+              />
+            ))}
+          </div>
+        </>
+      )}
 
       <h2 className="mt-10 text-[15px] font-bold">Players</h2>
       <RosterTable rows={players} showValue />
@@ -159,5 +216,99 @@ function RosterTable({ rows, showValue }: { rows: ClientRow[]; showValue: boolea
         </tbody>
       </table>
     </div>
+  );
+}
+
+function YouthCard({
+  player,
+  snapshots,
+  callups,
+}: {
+  player: ClientRow;
+  snapshots: SnapshotRow[];
+  callups: CallupRow[];
+}) {
+  const latest = snapshots[snapshots.length - 1];
+  const earliest = snapshots[0];
+  const delta =
+    latest && earliest && latest.market_value_eur != null && earliest.market_value_eur != null
+      ? latest.market_value_eur - earliest.market_value_eur
+      : null;
+
+  return (
+    <div className="rounded-2xl border border-line bg-surface p-5">
+      <div className="flex items-start justify-between gap-3">
+        <div>
+          <p className="font-semibold">{player.name}</p>
+          <p className="text-[12.5px] text-muted">
+            {player.position ?? "—"} · Age {player.age ?? "—"} · {player.clubs?.name ?? "No club"}
+          </p>
+        </div>
+        <div className="text-right">
+          <p className="text-[15px] font-extrabold">{formatValue(player.market_value_eur)}</p>
+          {delta != null && delta !== 0 && (
+            <p className={`text-[11.5px] font-bold ${delta > 0 ? "text-accent-dark" : "text-red-600"}`}>
+              {delta > 0 ? "▲" : "▼"} {formatValue(Math.abs(delta))} since tracking began
+            </p>
+          )}
+        </div>
+      </div>
+
+      <div className="mt-3">
+        {snapshots.length > 1 ? (
+          <Sparkline points={snapshots.map((s) => s.market_value_eur ?? 0)} />
+        ) : (
+          <p className="text-[12px] text-muted">
+            Tracking started {earliest ? new Date(earliest.snapshot_date).toLocaleDateString() : "today"} —
+            the trend line fills in as more rosters are imported over time.
+          </p>
+        )}
+      </div>
+
+      <div className="mt-4">
+        <p className="text-[11px] font-bold uppercase tracking-wide text-muted">National-team call-ups</p>
+        {callups.length === 0 ? (
+          <p className="mt-1 text-[12.5px] text-muted">None logged yet.</p>
+        ) : (
+          <ul className="mt-1.5 space-y-1">
+            {callups.map((c, i) => (
+              <li key={i} className="text-[12.5px]">
+                <span className="font-semibold">{c.age_group}</span>
+                {c.country ? ` · ${c.country}` : ""} ·{" "}
+                <span className="text-muted">{new Date(c.callup_date).toLocaleDateString()}</span>
+                {c.note ? <span className="text-muted"> — {c.note}</span> : null}
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function Sparkline({ points }: { points: number[] }) {
+  const width = 240;
+  const height = 48;
+  const max = Math.max(...points, 1);
+  const min = Math.min(...points, 0);
+  const range = max - min || 1;
+  const step = width / (points.length - 1);
+  const path = points
+    .map((p, i) => `${i === 0 ? "M" : "L"} ${i * step} ${height - ((p - min) / range) * height}`)
+    .join(" ");
+
+  return (
+    <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`} className="overflow-visible">
+      <path d={path} fill="none" stroke="var(--color-accent-dark, #0A3A8C)" strokeWidth={2} />
+      {points.map((p, i) => (
+        <circle
+          key={i}
+          cx={i * step}
+          cy={height - ((p - min) / range) * height}
+          r={2.5}
+          fill="var(--color-accent-dark, #0A3A8C)"
+        />
+      ))}
+    </svg>
   );
 }

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import ClientsImportClient from "./ClientsImportClient";
+import CallupLogger from "./CallupLogger";
 
 export default async function AdminClientsPage() {
   const supabase = await createClient();
@@ -39,5 +40,17 @@ export default async function AdminClientsPage() {
     );
   }
 
-  return <ClientsImportClient adminEmail={user.email ?? ""} />;
+  const { data: youthClients } = await supabase
+    .from("agency_clients")
+    .select("id, name, agency, age")
+    .eq("kind", "player")
+    .lte("age", 21)
+    .order("name");
+
+  return (
+    <>
+      <ClientsImportClient adminEmail={user.email ?? ""} />
+      <CallupLogger clients={youthClients ?? []} />
+    </>
+  );
 }
