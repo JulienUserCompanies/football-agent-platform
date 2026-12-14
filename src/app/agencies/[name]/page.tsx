@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import ClubsMapLoader from "@/components/ClubsMapLoader";
 import type { ClubMarker } from "@/components/ClubsMap";
+import CopyPortalLinkButton from "./CopyPortalLinkButton";
 
 type ClientRow = {
   id: string;
@@ -33,6 +34,22 @@ export default async function AgencyPage({ params }: { params: Promise<{ name: s
   const agency = decodeURIComponent(name);
 
   const supabase = await createClient();
+
+  const { data: userData } = await supabase.auth.getUser();
+  const user = userData?.user ?? null;
+  let isOwnerAgent = false;
+  if (user) {
+    const { data: profile } = await supabase
+      .from("profiles")
+      .select("account_type, org_name")
+      .eq("id", user.id)
+      .single();
+    isOwnerAgent =
+      profile?.account_type === "agent" &&
+      !!profile.org_name &&
+      profile.org_name.trim().toLowerCase() === agency.trim().toLowerCase();
+  }
+
   const { data: rows } = await supabase
     .from("agency_clients")
     .select(
@@ -43,6 +60,20 @@ export default async function AgencyPage({ params }: { params: Promise<{ name: s
 
   const clients = (rows ?? []) as unknown as ClientRow[];
   if (clients.length === 0) notFound();
+
+  // Portal links are only ever fetched for the owning agent's own roster, via a
+  // security-definer RPC scoped to auth.uid() — share_token isn't a selectable
+  // column for anyone (see restrict_share_token_column_access migration).
+  let portalLinkByClientId = new Map<string, string>();
+  if (isOwnerAgent) {
+    const { data: links } = await supabase.rpc("get_my_client_links");
+    portalLinkByClientId = new Map(
+      ((links ?? []) as { client_id: string; share_token: string }[]).map((l) => [
+        l.client_id,
+        l.share_token,
+      ])
+    );
+  }
 
   const players = clients.filter((c) => c.kind === "player");
   const coaches = clients.filter((c) => c.kind === "coach");
@@ -149,7 +180,13 @@ export default async function AgencyPage({ params }: { params: Promise<{ name: s
       )}
 
       <h2 className="mt-10 text-[15px] font-bold">Players</h2>
-      <RosterTable rows={players} showValue />
+      {isOwnerAgent && portalLinkByClientId.size > 0 && (
+        <p className="mt-1 text-[12.5px] text-muted">
+          Players aged 18+ on your roster have a personal link below — share it with
+          them directly so they can see open positions and flag interest to you.
+        </p>
+      )}
+      <RosterTable rows={players} showValue portalLinkByClientId={isOwnerAgent ? portalLinkByClientId : undefined} />
 
       {coaches.length > 0 && (
         <>
@@ -170,7 +207,15 @@ function StatTile({ label, value }: { label: string; value: string }) {
   );
 }
 
-function RosterTable({ rows, showValue }: { rows: ClientRow[]; showValue: boolean }) {
+function RosterTable({
+  rows,
+  showValue,
+  portalLinkByClientId,
+}: {
+  rows: ClientRow[];
+  showValue: boolean;
+  portalLinkByClientId?: Map<string, string>;
+}) {
   return (
     <div className="mt-3 overflow-x-auto rounded-2xl border border-line">
       <table className="w-full text-left text-[13px]">
@@ -183,6 +228,7 @@ function RosterTable({ rows, showValue }: { rows: ClientRow[]; showValue: boolea
             <th className="px-4 py-2">Club</th>
             <th className="px-4 py-2">Contract</th>
             {showValue && <th className="px-4 py-2">Value</th>}
+            {portalLinkByClientId && <th className="px-4 py-2">Player link</th>}
           </tr>
         </thead>
         <tbody>
@@ -211,6 +257,15 @@ function RosterTable({ rows, showValue }: { rows: ClientRow[]; showValue: boolea
               </td>
               <td className="px-4 py-2 text-muted">{r.contract_until ?? "—"}</td>
               {showValue && <td className="px-4 py-2 font-semibold">{formatValue(r.market_value_eur)}</td>}
+              {portalLinkByClientId && (
+                <td className="px-4 py-2">
+                  {portalLinkByClientId.has(r.id) ? (
+                    <CopyPortalLinkButton token={portalLinkByClientId.get(r.id)!} />
+                  ) : (
+                    <span className="text-muted">—</span>
+                  )}
+                </td>
+              )}
             </tr>
           ))}
         </tbody>

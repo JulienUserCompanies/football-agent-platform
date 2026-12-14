@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import type { OpenRequestRow, EligibleClient, MyProposal } from "./page";
+import type { OpenRequestRow, EligibleClient, MyProposal, IncomingInterest } from "./page";
 
 async function safeJson(res: Response): Promise<{ data: Record<string, unknown> }> {
   const text = await res.text();
@@ -27,12 +27,14 @@ export default function RequestsBoard({
   isAgent,
   eligibleClients,
   myProposals,
+  incomingInterest,
 }: {
   requests: OpenRequestRow[];
   isSignedIn: boolean;
   isAgent: boolean;
   eligibleClients: EligibleClient[];
   myProposals: MyProposal[];
+  incomingInterest: IncomingInterest[];
 }) {
   const router = useRouter();
   const [q, setQ] = useState("");
@@ -64,6 +66,15 @@ export default function RequestsBoard({
     () => new Set(myProposals.map((p) => p.request_id)),
     [myProposals]
   );
+  const interestByRequestId = useMemo(() => {
+    const m = new Map<string, IncomingInterest[]>();
+    for (const i of incomingInterest) {
+      const arr = m.get(i.request_id) ?? [];
+      arr.push(i);
+      m.set(i.request_id, arr);
+    }
+    return m;
+  }, [incomingInterest]);
 
   return (
     <div>
@@ -93,6 +104,32 @@ export default function RequestsBoard({
             {showPostForm ? "Cancel" : "+ Post an open position"}
           </button>
           {showPostForm && <PostForm onPosted={() => router.refresh()} onClose={() => setShowPostForm(false)} />}
+        </div>
+      )}
+
+      {/* ===== Clients who want in ===== */}
+      {isAgent && incomingInterest.length > 0 && (
+        <div className="mt-6 rounded-2xl border border-line bg-accent-tint p-5">
+          <p className="text-[13px] font-bold text-accent-dark">
+            {incomingInterest.length} of your client{incomingInterest.length === 1 ? "" : "s"} flagged interest
+          </p>
+          <p className="mt-1 text-[12.5px] text-muted">
+            They saw this on their player link and asked you to put them forward —
+            doesn&rsquo;t propose them automatically.
+          </p>
+          <ul className="mt-2.5 space-y-1 text-[13px]">
+            {incomingInterest.map((i, idx) => {
+              const req = requests.find((r) => r.id === i.request_id);
+              return (
+                <li key={idx}>
+                  <span className="font-semibold">{i.client_name}</span>
+                  {i.position ? ` (${i.position})` : ""} wants in on{" "}
+                  <span className="font-semibold">{req?.position ?? "a position"}</span>
+                  {req?.country ? ` · ${req.country}` : ""}
+                </li>
+              );
+            })}
+          </ul>
         </div>
       )}
 
@@ -131,6 +168,7 @@ export default function RequestsBoard({
             eligibleClients={eligibleClients}
             alreadyProposed={proposedRequestIds.has(r.id)}
             proposedKeySet={proposedKeySet}
+            interested={interestByRequestId.get(r.id) ?? []}
             onProposed={() => router.refresh()}
           />
         ))}
@@ -150,6 +188,7 @@ function RequestCard({
   eligibleClients,
   alreadyProposed,
   proposedKeySet,
+  interested,
   onProposed,
 }: {
   request: OpenRequestRow;
@@ -157,6 +196,7 @@ function RequestCard({
   eligibleClients: EligibleClient[];
   alreadyProposed: boolean;
   proposedKeySet: Set<string>;
+  interested: IncomingInterest[];
   onProposed: () => void;
 }) {
   const [open, setOpen] = useState(false);
@@ -202,6 +242,11 @@ function RequestCard({
 
       {isAgent && (
         <div className="mt-4 border-t border-line pt-3">
+          {interested.length > 0 && (
+            <p className="mb-2 text-[12.5px] font-semibold text-accent-dark">
+              ★ {interested.map((i) => i.client_name).join(", ")} {interested.length === 1 ? "wants" : "want"} in
+            </p>
+          )}
           {eligibleClients.length === 0 ? (
             <p className="text-[12.5px] text-muted">
               No 18+ players on your roster yet to propose.

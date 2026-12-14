@@ -25,6 +25,13 @@ export type EligibleClient = {
 
 export type MyProposal = { request_id: string; client_id: string };
 
+export type IncomingInterest = {
+  request_id: string;
+  client_id: string;
+  client_name: string;
+  position: string;
+};
+
 export default async function RequestsPage() {
   const supabase = await createClient();
   const { data: userData } = await supabase.auth.getUser();
@@ -53,6 +60,7 @@ export default async function RequestsPage() {
 
   let eligibleClients: EligibleClient[] = [];
   let myProposals: MyProposal[] = [];
+  let incomingInterest: IncomingInterest[] = [];
   if (isAgent && orgName) {
     const { data: clients } = await supabase
       .from("agency_clients")
@@ -68,6 +76,24 @@ export default async function RequestsPage() {
       .select("request_id, client_id")
       .eq("proposed_by_profile_id", user!.id);
     myProposals = mine ?? [];
+
+    // request_interests RLS already scopes this to clients on the signed-in agent's
+    // own roster (see request_interests_select_own_roster) — a player on another
+    // agency's books never shows up here.
+    const { data: interestRows } = await supabase
+      .from("request_interests")
+      .select("request_id, client_id, agency_clients:client_id (name, position)")
+      .order("created_at", { ascending: false });
+    incomingInterest = ((interestRows ?? []) as unknown as {
+      request_id: string;
+      client_id: string;
+      agency_clients: { name: string; position: string | null } | null;
+    }[]).map((r) => ({
+      request_id: r.request_id,
+      client_id: r.client_id,
+      client_name: r.agency_clients?.name ?? "A client",
+      position: r.agency_clients?.position ?? "",
+    }));
   }
 
   return (
@@ -80,7 +106,9 @@ export default async function RequestsPage() {
         Positions posted by agents on the platform. A club&rsquo;s identity is
         never stored or shown — only the position, country/league and the
         criteria. Posting and proposing are agent-to-agent only, and only
-        clients aged 18 or over can be proposed.
+        clients aged 18 or over can be proposed. Your 18+ clients can also
+        see open positions and flag interest on their own personal link
+        (find it on your agency page) — proposing them is always your call.
       </p>
 
       <RequestsBoard
@@ -89,6 +117,7 @@ export default async function RequestsPage() {
         isAgent={isAgent}
         eligibleClients={eligibleClients}
         myProposals={myProposals}
+        incomingInterest={incomingInterest}
       />
     </div>
   );
