@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 
 type Mode = "sign-in" | "sign-up";
-type AccountType = "family" | "institutional";
+type AccountType = "family" | "institutional" | "agent";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -48,7 +48,7 @@ export default function LoginPage() {
       const { error: profileError } = await supabase.from("profiles").insert({
         id: data.user.id,
         account_type: accountType,
-        org_name: accountType === "institutional" ? orgName : null,
+        org_name: accountType === "institutional" || accountType === "agent" ? orgName : null,
       });
       if (profileError) {
         setLoading(false);
@@ -126,6 +126,12 @@ export default function LoginPage() {
                     title="Players and Family"
                     subtitle="Read-only access for a parent or guardian checking an agent on a player's behalf"
                   />
+                  <RadioCard
+                    active={accountType === "agent"}
+                    onClick={() => setAccountType("agent")}
+                    title="Agent"
+                    subtitle="Post open positions and propose your own 18+ clients against other agents' requests"
+                  />
                 </div>
                 <div className="mb-5.5 flex gap-1.5 rounded-[9px] bg-accent-tint px-3 py-2.5 text-xs leading-relaxed text-accent-dark">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" className="mt-0.5 flex-shrink-0">
@@ -144,6 +150,19 @@ export default function LoginPage() {
             <div className="flex flex-col gap-4">
               {mode === "sign-up" && accountType === "institutional" && (
                 <Field label="Organisation name" value={orgName} onChange={setOrgName} placeholder="e.g. Riverside FC Academy" />
+              )}
+              {mode === "sign-up" && accountType === "agent" && (
+                <div>
+                  <Field
+                    label="Agency name"
+                    value={orgName}
+                    onChange={setOrgName}
+                    placeholder="e.g. 16NinetyTwo Sports Management"
+                  />
+                  <p className="mt-1.5 text-[12px] text-muted">
+                    Enter it exactly as it appears on your client roster — it&rsquo;s how we match which players are yours to propose.
+                  </p>
+                </div>
               )}
               {mode === "sign-up" && (
                 <Field label="Full name" value={fullName} onChange={setFullName} placeholder="Your full name" />
@@ -164,8 +183,9 @@ export default function LoginPage() {
           </form>
 
           <p className="mt-4.5 text-center text-[12.5px] leading-relaxed text-muted">
-            AgentIndex does not list player profiles and does not facilitate
-            contact with anyone under 18.
+            AgentIndex does not list player profiles for public browsing and
+            never facilitates contact with anyone under 18. Open positions
+            are agent-to-agent only and never reveal a club&rsquo;s identity.
           </p>
         </div>
       </div>
