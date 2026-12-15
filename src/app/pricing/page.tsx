@@ -63,7 +63,7 @@ export default function PricingPage() {
         </div>
         <Link
           href="/login"
-          className="mt-8 inline-block rounded-full bg-accent px-6 py-3 text-[14.5px] font-bold text-white"
+          className="mt-8 inline-block rounded-full bg-accent px-6 py-3 text-[14.5px] font-bold text-ink"
         >
           Create an account
         </Link>

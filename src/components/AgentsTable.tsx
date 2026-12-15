@@ -105,7 +105,7 @@ export default function AgentsTable({
             }`}
           >
             <div className="flex items-center gap-3">
-              <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-accent text-[11px] font-bold text-white">
+              <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-accent text-[11px] font-bold text-ink">
                 {initials(agent.name)}
               </div>
               <span className="text-[14.5px] font-bold">{agent.name}</span>

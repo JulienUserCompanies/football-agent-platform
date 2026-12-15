@@ -39,7 +39,7 @@ export default async function AppShellLayout({
           </div>
           <Link
             href="/pricing"
-            className="block rounded-full bg-accent px-3 py-2.5 text-center text-[13px] font-bold text-white"
+            className="block rounded-full bg-accent px-3 py-2.5 text-center text-[13px] font-bold text-ink"
           >
             View institutional access
           </Link>
@@ -59,7 +59,7 @@ export default async function AppShellLayout({
           <div className="flex items-center gap-3">
             {user ? (
               <>
-                <div className="flex h-9 w-9 items-center justify-center rounded-full bg-accent text-[13px] font-bold text-white">
+                <div className="flex h-9 w-9 items-center justify-center rounded-full bg-accent text-[13px] font-bold text-ink">
                   {initials}
                 </div>
                 <SignOutButton />
@@ -67,7 +67,7 @@ export default async function AppShellLayout({
             ) : (
               <Link
                 href="/login"
-                className="rounded-full bg-accent px-4 py-2 text-[13.5px] font-bold text-white"
+                className="rounded-full bg-accent px-4 py-2 text-[13.5px] font-bold text-ink"
               >
                 Sign in
               </Link>

@@ -39,7 +39,7 @@ export default async function AccountPage() {
       <div className="mt-6 grid grid-cols-1 gap-5 lg:grid-cols-2">
         <div className="rounded-2xl border border-line bg-surface p-6.5">
           <div className="mb-5 flex items-center gap-3.5">
-            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-accent text-[14px] font-bold text-white">
+            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-accent text-[14px] font-bold text-ink">
               {initials}
             </div>
             <div>

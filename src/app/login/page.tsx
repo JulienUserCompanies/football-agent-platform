@@ -176,7 +176,7 @@ export default function LoginPage() {
             <button
               type="submit"
               disabled={loading}
-              className="mt-5.5 w-full rounded-full bg-accent py-3.5 text-[15px] font-bold text-white disabled:opacity-50"
+              className="mt-5.5 w-full rounded-full bg-accent py-3.5 text-[15px] font-bold text-ink disabled:opacity-50"
             >
               {loading ? "…" : mode === "sign-up" ? "Create account" : "Sign in"}
             </button>

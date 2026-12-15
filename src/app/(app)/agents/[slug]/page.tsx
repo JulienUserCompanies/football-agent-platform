@@ -53,7 +53,7 @@ export default async function AgentDetailPage({
 
       <div className="flex items-start justify-between gap-6 rounded-2xl border border-line bg-surface p-7">
         <div className="flex gap-5">
-          <div className="flex h-19 w-19 flex-shrink-0 items-center justify-center rounded-full bg-accent text-2xl font-bold text-white">
+          <div className="flex h-19 w-19 flex-shrink-0 items-center justify-center rounded-full bg-accent text-2xl font-bold text-ink">
             {initials(agent.name)}
           </div>
           <div>
@@ -202,7 +202,7 @@ export default async function AgentDetailPage({
             register.
           </p>
           <div className="flex justify-center gap-3">
-            <Link href="/pricing" className="rounded-full bg-accent px-5.5 py-3 text-[14.5px] font-bold text-white">
+            <Link href="/pricing" className="rounded-full bg-accent px-5.5 py-3 text-[14.5px] font-bold text-ink">
               See institutional pricing
             </Link>
             <Link href="/pricing" className="rounded-[10px] bg-accent-tint px-5.5 py-3 text-[14.5px] font-bold text-accent-dark">
@@ -223,7 +223,7 @@ export default async function AgentDetailPage({
             </p>
             <Link
               href={`/agencies/${encodeURIComponent(agent.agency!)}`}
-              className="mt-3 inline-block rounded-full bg-accent px-5 py-2.5 text-[13.5px] font-bold text-white"
+              className="mt-3 inline-block rounded-full bg-accent px-5 py-2.5 text-[13.5px] font-bold text-ink"
             >
               View client roster & map
             </Link>

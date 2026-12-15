@@ -98,7 +98,7 @@ export default async function HomePage() {
             agents, not usernames.
           </p>
           <div className="mb-7 flex justify-center gap-3.5">
-            <Link href="/pricing" className="rounded-full bg-accent px-6.5 py-3.5 text-[15px] font-semibold text-white">
+            <Link href="/pricing" className="rounded-full bg-accent px-6.5 py-3.5 text-[15px] font-semibold text-ink">
               Book a call
             </Link>
             <Link href="/agents" className="rounded-full border border-white/28 bg-white/8 px-6.5 py-3.5 text-[15px] font-semibold text-white">
@@ -130,7 +130,7 @@ export default async function HomePage() {
                 <div className="flex justify-between text-[12.5px]"><span className="text-[#8DA2CE]">Age range</span><span className="tnum font-semibold text-white">19&ndash;23</span></div>
                 <div className="flex justify-between text-[12.5px]"><span className="text-[#8DA2CE]">League</span><span className="font-semibold text-white">League Two</span></div>
               </div>
-              <Link href="/requests" className="block rounded-[10px] bg-accent py-2.5 text-center text-[13px] font-bold text-white">
+              <Link href="/requests" className="block rounded-[10px] bg-accent py-2.5 text-center text-[13px] font-bold text-ink">
                 Pitch a player
               </Link>
             </div>
@@ -150,7 +150,7 @@ export default async function HomePage() {
               <div className="mb-4 flex justify-between text-[12.5px]"><span className="text-[#8DA2CE]">Age</span><span className="tnum font-semibold text-white">21 &middot; Left-footed</span></div>
               <div className="flex gap-2">
                 <button className="flex-1 rounded-[10px] border border-white/20 bg-white/10 py-2.5 text-[12.5px] font-bold text-white">Save</button>
-                <Link href="/requests" className="flex-1 rounded-[10px] bg-accent py-2.5 text-center text-[12.5px] font-bold text-white">Declare interest</Link>
+                <Link href="/requests" className="flex-1 rounded-[10px] bg-accent py-2.5 text-center text-[12.5px] font-bold text-ink">Declare interest</Link>
               </div>
             </div>
 
@@ -346,7 +346,7 @@ export default async function HomePage() {
           post or propose.
         </p>
         <div className="flex justify-center gap-3.5">
-          <Link href="/pricing" className="rounded-full bg-accent px-6.5 py-3.5 text-[15px] font-semibold text-white">Book a demo</Link>
+          <Link href="/pricing" className="rounded-full bg-accent px-6.5 py-3.5 text-[15px] font-semibold text-ink">Book a demo</Link>
           <Link href="/agents" className="rounded-full border border-white/28 bg-white/8 px-6.5 py-3.5 text-[15px] font-semibold text-white">Browse agents</Link>
         </div>
       </div>

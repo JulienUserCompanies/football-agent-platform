@@ -132,7 +132,7 @@ function RequestRow({
           <button
             onClick={handleNotify}
             disabled={status === "saving"}
-            className="rounded-[10px] bg-accent px-5 py-2.5 text-[13.5px] font-bold text-white disabled:opacity-40"
+            className="rounded-[10px] bg-accent px-5 py-2.5 text-[13.5px] font-bold text-ink disabled:opacity-40"
           >
             {status === "saving" ? "Sending…" : "Notify my agent"}
           </button>

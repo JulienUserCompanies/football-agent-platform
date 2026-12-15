@@ -110,7 +110,7 @@ export default async function DashboardPage() {
                 placeholder="Search agents, agencies, regions…"
                 className="min-w-0 flex-1 bg-transparent text-sm text-ink outline-none"
               />
-              <button type="submit" className="flex-shrink-0 rounded-full bg-accent px-5.5 py-2.5 text-sm font-bold text-white">
+              <button type="submit" className="flex-shrink-0 rounded-full bg-accent px-5.5 py-2.5 text-sm font-bold text-ink">
                 Search
               </button>
             </form>

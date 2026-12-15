@@ -221,7 +221,7 @@ export default function ImportClient({ adminEmail }: { adminEmail: string }) {
           <button
             onClick={runImport}
             disabled={status !== "ready" && status !== "done" && status !== "error"}
-            className="rounded-[10px] bg-accent px-6 py-3 text-[14.5px] font-bold text-white disabled:opacity-40"
+            className="rounded-[10px] bg-accent px-6 py-3 text-[14.5px] font-bold text-ink disabled:opacity-40"
           >
             {status === "importing" ? "Importing…" : "Import"}
           </button>
