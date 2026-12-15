@@ -68,7 +68,7 @@ export default function CallupLogger({ clients }: { clients: YouthClient[] }) {
 
   return (
     <div className="mx-auto max-w-4xl px-10 pb-10">
-      <div className="rounded-2xl border border-line bg-surface p-6">
+      <div className="rounded-2xl border border-line bg-white p-6">
         <h2 className="text-[15px] font-bold">Log a youth national-team call-up</h2>
         <p className="mt-1 text-sm text-muted">
           Call-ups are the strongest free signal for a youth player&rsquo;s trajectory —

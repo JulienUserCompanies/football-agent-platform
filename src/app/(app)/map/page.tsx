@@ -78,7 +78,7 @@ export default async function MapPage() {
             <Link
               key={c.country}
               href={`/agents?country=${encodeURIComponent(c.country)}`}
-              className="rounded-2xl border border-line bg-surface p-4 hover:border-accent"
+              className="rounded-2xl border border-line bg-white p-4 hover:border-accent"
             >
               <div className="text-[13.5px] font-bold">{c.country}</div>
               <div className="mt-1 text-xs text-muted">{c.count.toLocaleString()} agents</div>

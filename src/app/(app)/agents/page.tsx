@@ -31,7 +31,7 @@ export default async function AgentsPage({
         </div>
         <Link
           href="/map"
-          className="flex-shrink-0 rounded-[10px] border border-line bg-surface px-4 py-2.5 text-[13.5px] font-bold text-accent-dark hover:border-accent"
+          className="flex-shrink-0 rounded-[10px] border border-line bg-white px-4 py-2.5 text-[13.5px] font-bold text-accent-dark hover:border-accent"
         >
           View world map →
         </Link>

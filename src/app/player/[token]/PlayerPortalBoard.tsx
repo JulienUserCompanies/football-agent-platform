@@ -44,7 +44,7 @@ export default function PlayerPortalBoard({
         />
       ))}
       {rows.length === 0 && (
-        <div className="rounded-2xl border border-line bg-surface p-8 text-center text-sm text-muted">
+        <div className="rounded-2xl border border-line bg-white p-8 text-center text-sm text-muted">
           No open positions right now — check back soon.
         </div>
       )}
@@ -107,7 +107,7 @@ function RequestRow({
   }
 
   return (
-    <div className="rounded-2xl border border-line bg-surface p-5">
+    <div className="rounded-2xl border border-line bg-white p-5">
       <p className="font-bold">{row.position}</p>
       <p className="mt-0.5 text-[13px] text-muted">
         {[row.country, row.league].filter(Boolean).join(" · ") || "Country/league not specified"}

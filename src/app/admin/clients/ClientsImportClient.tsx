@@ -109,7 +109,7 @@ export default function ClientsImportClient({ adminEmail }: { adminEmail: string
         (so paste every page if the roster spans more than one).
       </p>
 
-      <div className="mt-6 rounded-2xl border border-line bg-surface p-6">
+      <div className="mt-6 rounded-2xl border border-line bg-white p-6">
         <label className="mb-2 block text-sm font-bold">Page HTML</label>
         <textarea
           value={html}
@@ -130,7 +130,7 @@ export default function ClientsImportClient({ adminEmail }: { adminEmail: string
       </div>
 
       {status !== "idle" && rows.length > 0 && (
-        <div className="mt-5 rounded-2xl border border-line bg-surface p-6">
+        <div className="mt-5 rounded-2xl border border-line bg-white p-6">
           <h2 className="text-[15px] font-bold">
             {agency || "(agency name not detected)"}
           </h2>
@@ -191,7 +191,7 @@ export default function ClientsImportClient({ adminEmail }: { adminEmail: string
         </p>
       )}
 
-      <div className="mt-8 rounded-2xl border border-line bg-surface p-6">
+      <div className="mt-8 rounded-2xl border border-line bg-white p-6">
         <h2 className="text-[15px] font-bold">Club geocoding</h2>
         <p className="mt-1 text-sm text-muted">
           New clubs need a one-time location lookup before they appear on

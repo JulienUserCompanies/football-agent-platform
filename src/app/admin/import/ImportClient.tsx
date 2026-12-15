@@ -163,7 +163,7 @@ export default function ImportClient({ adminEmail }: { adminEmail: string }) {
         (.xlsx) file of agents to add to the directory.
       </p>
 
-      <div className="mt-6 rounded-2xl border border-line bg-surface p-6">
+      <div className="mt-6 rounded-2xl border border-line bg-white p-6">
         <h2 className="mb-3 text-sm font-bold uppercase tracking-wide text-muted">Expected columns</h2>
         <div className="flex flex-wrap gap-1.5 text-[12px]">
           {EXPECTED_COLUMNS.map((c) => (
@@ -189,7 +189,7 @@ export default function ImportClient({ adminEmail }: { adminEmail: string }) {
         </p>
       </div>
 
-      <div className="mt-5 rounded-2xl border border-line bg-surface p-6">
+      <div className="mt-5 rounded-2xl border border-line bg-white p-6">
         <label className="mb-2 block text-sm font-bold">File</label>
         <input
           type="file"

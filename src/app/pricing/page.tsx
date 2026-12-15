@@ -29,7 +29,7 @@ const tiers = [
 export default function PricingPage() {
   return (
     <div className="min-h-screen bg-bg">
-      <div className="flex items-center justify-between border-b border-line bg-surface px-14 py-5.5">
+      <div className="flex items-center justify-between border-b border-line bg-white px-14 py-5.5">
         <Link href="/" className="flex items-center gap-2.5">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <circle cx="12" cy="12" r="10" stroke="var(--color-accent-dark)" strokeWidth="1.6" />
@@ -53,7 +53,7 @@ export default function PricingPage() {
         </p>
         <div className="mt-8 grid gap-6 sm:grid-cols-3">
           {tiers.map((tier) => (
-            <div key={tier.id} className="rounded-2xl border border-line bg-surface p-6.5">
+            <div key={tier.id} className="rounded-2xl border border-line bg-white p-6.5">
               <h2 className="font-display font-extrabold">{tier.name}</h2>
               <p className="mt-1 text-xs text-muted">{tier.audience}</p>
               <p className="mt-4 text-sm leading-relaxed text-ink">{tier.blurb}</p>

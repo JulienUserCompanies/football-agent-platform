@@ -6,7 +6,7 @@ import type { ClubMarker } from "./ClubsMap";
 const ClubsMap = dynamic(() => import("./ClubsMap"), {
   ssr: false,
   loading: () => (
-    <div className="flex h-96 items-center justify-center rounded-2xl border border-line bg-surface text-sm text-muted">
+    <div className="flex h-96 items-center justify-center rounded-2xl border border-line bg-white text-sm text-muted">
       Loading map…
     </div>
   ),

@@ -80,7 +80,7 @@ export default function RequestsBoard({
     <div>
       {/* ===== Sign-in / role prompts ===== */}
       {!isSignedIn && (
-        <div className="mt-6 rounded-2xl border border-line bg-surface p-5 text-sm">
+        <div className="mt-6 rounded-2xl border border-line bg-white p-5 text-sm">
           <Link href="/login" className="font-bold text-accent-dark">
             Sign in or create an agent account
           </Link>{" "}
@@ -88,7 +88,7 @@ export default function RequestsBoard({
         </div>
       )}
       {isSignedIn && !isAgent && (
-        <div className="mt-6 rounded-2xl border border-line bg-surface p-5 text-sm text-muted">
+        <div className="mt-6 rounded-2xl border border-line bg-white p-5 text-sm text-muted">
           Posting and proposing are available to agent accounts only. Your
           account isn&rsquo;t set up as an agent.
         </div>
@@ -96,7 +96,7 @@ export default function RequestsBoard({
 
       {/* ===== Post a position ===== */}
       {isAgent && (
-        <div className="mt-6 rounded-2xl border border-line bg-surface p-5">
+        <div className="mt-6 rounded-2xl border border-line bg-white p-5">
           <button
             onClick={() => setShowPostForm((s) => !s)}
             className="text-sm font-bold text-accent-dark"
@@ -139,12 +139,12 @@ export default function RequestsBoard({
           value={q}
           onChange={(e) => setQ(e.target.value)}
           placeholder="Search position, country, league…"
-          className="min-w-[220px] flex-1 rounded-[10px] border border-line bg-surface px-3.5 py-2.5 text-sm outline-none focus:border-accent"
+          className="min-w-[220px] flex-1 rounded-[10px] border border-line bg-white px-3.5 py-2.5 text-sm outline-none focus:border-accent"
         />
         <select
           value={country}
           onChange={(e) => setCountry(e.target.value)}
-          className="rounded-[10px] border border-line bg-surface px-3.5 py-2.5 text-sm outline-none focus:border-accent"
+          className="rounded-[10px] border border-line bg-white px-3.5 py-2.5 text-sm outline-none focus:border-accent"
         >
           <option value="">All countries</option>
           {countries.map((c) => (
@@ -173,7 +173,7 @@ export default function RequestsBoard({
           />
         ))}
         {filtered.length === 0 && (
-          <div className="rounded-2xl border border-line bg-surface p-8 text-center text-sm text-muted">
+          <div className="rounded-2xl border border-line bg-white p-8 text-center text-sm text-muted">
             No open positions match that filter.
           </div>
         )}
@@ -215,7 +215,7 @@ function RequestCard({
   if (request.budget_note) criteria.push(request.budget_note);
 
   return (
-    <div className="rounded-2xl border border-line bg-surface p-5">
+    <div className="rounded-2xl border border-line bg-white p-5">
       <div className="flex items-start justify-between gap-4">
         <div>
           <p className="font-bold">{request.position}</p>

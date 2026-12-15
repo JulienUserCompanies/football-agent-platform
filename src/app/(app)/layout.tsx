@@ -47,7 +47,7 @@ export default async function AppShellLayout({
       </aside>
 
       <div className="min-w-0 flex-1 bg-bg">
-        <div className="flex items-center justify-between border-b border-line bg-surface px-10 py-4.5">
+        <div className="flex items-center justify-between border-b border-line bg-white px-10 py-4.5">
           <div className="flex gap-7">
             <Link href="/agents" className="border-b-2 border-transparent pb-1.5 text-[14.5px] font-semibold text-muted hover:text-ink">
               Directory

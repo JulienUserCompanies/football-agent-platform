@@ -200,7 +200,7 @@ export default async function AgencyPage({ params }: { params: Promise<{ name: s
 
 function StatTile({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-2xl border border-line bg-surface p-4">
+    <div className="rounded-2xl border border-line bg-white p-4">
       <p className="text-[11px] uppercase tracking-wide text-muted">{label}</p>
       <p className="mt-1 text-xl font-extrabold">{value}</p>
     </div>
@@ -291,7 +291,7 @@ function YouthCard({
       : null;
 
   return (
-    <div className="rounded-2xl border border-line bg-surface p-5">
+    <div className="rounded-2xl border border-line bg-white p-5">
       <div className="flex items-start justify-between gap-3">
         <div>
           <p className="font-semibold">{player.name}</p>

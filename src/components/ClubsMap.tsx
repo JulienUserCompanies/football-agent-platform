@@ -29,7 +29,7 @@ function badgeIcon(url: string | null) {
 export default function ClubsMap({ markers }: { markers: ClubMarker[] }) {
   if (markers.length === 0) {
     return (
-      <div className="flex h-80 items-center justify-center rounded-2xl border border-line bg-surface text-sm text-muted">
+      <div className="flex h-80 items-center justify-center rounded-2xl border border-line bg-white text-sm text-muted">
         No club locations yet — they&rsquo;re geocoded after each import.
       </div>
     );

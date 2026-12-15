@@ -37,7 +37,7 @@ export default async function AccountPage() {
       <h1 className="font-display text-2xl font-extrabold">Your account</h1>
 
       <div className="mt-6 grid grid-cols-1 gap-5 lg:grid-cols-2">
-        <div className="rounded-2xl border border-line bg-surface p-6.5">
+        <div className="rounded-2xl border border-line bg-white p-6.5">
           <div className="mb-5 flex items-center gap-3.5">
             <div className="flex h-12 w-12 items-center justify-center rounded-full bg-accent text-[14px] font-bold text-ink">
               {initials}
@@ -71,7 +71,7 @@ export default async function AccountPage() {
           </dl>
         </div>
 
-        <div className="rounded-2xl border border-line bg-surface p-6.5">
+        <div className="rounded-2xl border border-line bg-white p-6.5">
           <h2 className="mb-4 text-[15px] font-bold">Subscription</h2>
           {subscription ? (
             <>
@@ -114,7 +114,7 @@ export default async function AccountPage() {
           : "Institutional access is a verification lookup, not a marketplace — it does not facilitate contact with anyone under 18."}
       </div>
 
-      <div className="mt-5 rounded-2xl border border-line bg-surface p-6.5">
+      <div className="mt-5 rounded-2xl border border-line bg-white p-6.5">
         <h2 className="mb-4 text-[15px] font-bold">Saved agents</h2>
         <p className="text-sm text-muted">
           You haven&apos;t saved any agents yet — saving isn&apos;t wired up

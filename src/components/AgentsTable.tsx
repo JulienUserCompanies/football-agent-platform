@@ -68,13 +68,13 @@ export default function AgentsTable({
             value={q}
             onChange={(e) => setQ(e.target.value)}
             placeholder="Search by name, agency, region, specialism…"
-            className="w-full rounded-[10px] border border-line bg-surface py-2.5 pl-10 pr-3 text-[13.5px] outline-none focus:border-accent"
+            className="w-full rounded-[10px] border border-line bg-white py-2.5 pl-10 pr-3 text-[13.5px] outline-none focus:border-accent"
           />
         </div>
         <select
           value={country}
           onChange={(e) => setCountry(e.target.value)}
-          className="rounded-[10px] border border-line bg-surface py-2.5 px-3 text-[13.5px] outline-none focus:border-accent"
+          className="rounded-[10px] border border-line bg-white py-2.5 px-3 text-[13.5px] outline-none focus:border-accent"
         >
           <option value="">All countries</option>
           {countries.map((c) => (
@@ -88,7 +88,7 @@ export default function AgentsTable({
         </span>
       </div>
 
-      <div className="mt-4 overflow-hidden rounded-2xl border border-line bg-surface">
+      <div className="mt-4 overflow-hidden rounded-2xl border border-line bg-white">
         <div className="hidden grid-cols-[2fr_1.2fr_0.9fr_1.4fr_auto] gap-4 border-b border-line px-6 py-3 text-[12px] font-bold uppercase tracking-wide text-muted sm:grid">
           <div>Name</div>
           <div>Agency</div>
@@ -100,7 +100,7 @@ export default function AgentsTable({
           <Link
             key={agent.slug}
             href={`/agents/${agent.slug}`}
-            className={`flex flex-col gap-2 px-6 py-4 hover:bg-bg sm:grid sm:grid-cols-[2fr_1.2fr_0.9fr_1.4fr_auto] sm:items-center sm:gap-4 ${
+            className={`flex flex-col gap-2 px-6 py-4 hover:bg-surface sm:grid sm:grid-cols-[2fr_1.2fr_0.9fr_1.4fr_auto] sm:items-center sm:gap-4 ${
               i < filtered.length - 1 ? "border-b border-line" : ""
             }`}
           >

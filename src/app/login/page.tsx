@@ -67,7 +67,7 @@ export default function LoginPage() {
 
   return (
     <div className="min-h-screen bg-bg">
-      <div className="flex items-center justify-between border-b border-line bg-surface px-14 py-5.5">
+      <div className="flex items-center justify-between border-b border-line bg-white px-14 py-5.5">
         <Link href="/" className="flex items-center gap-2.5">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <circle cx="12" cy="12" r="10" stroke="var(--color-accent-dark)" strokeWidth="1.6" />
@@ -107,7 +107,7 @@ export default function LoginPage() {
             </p>
           </div>
 
-          <form onSubmit={handleSubmit} className="rounded-2xl border border-line bg-surface p-7.5">
+          <form onSubmit={handleSubmit} className="rounded-2xl border border-line bg-white p-7.5">
             {mode === "sign-up" && (
               <>
                 <label className="mb-2.5 block text-[13px] font-semibold">

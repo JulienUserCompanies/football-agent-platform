@@ -19,7 +19,7 @@ export default function CopyPortalLinkButton({ token }: { token: string }) {
   return (
     <button
       onClick={handleCopy}
-      className="rounded-[8px] border border-line bg-surface px-2.5 py-1 text-[12px] font-semibold text-accent-dark hover:border-accent"
+      className="rounded-[8px] border border-line bg-white px-2.5 py-1 text-[12px] font-semibold text-accent-dark hover:border-accent"
     >
       {copied ? "Copied ✓" : "Copy link"}
     </button>

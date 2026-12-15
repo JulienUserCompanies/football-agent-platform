@@ -51,7 +51,7 @@ export default async function AgentDetailPage({
         <Link href="/agents">Home / Directory</Link> / <span className="text-ink">{agent.name}</span>
       </div>
 
-      <div className="flex items-start justify-between gap-6 rounded-2xl border border-line bg-surface p-7">
+      <div className="flex items-start justify-between gap-6 rounded-2xl border border-line bg-white p-7">
         <div className="flex gap-5">
           <div className="flex h-19 w-19 flex-shrink-0 items-center justify-center rounded-full bg-accent text-2xl font-bold text-ink">
             {initials(agent.name)}
@@ -106,7 +106,7 @@ export default async function AgentDetailPage({
       <div className="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-4">
         <Tile label="Agency" value={agent.agency ?? "Independent"} />
         {agent.country ? (
-          <Link href={`/agents?country=${encodeURIComponent(agent.country)}`} className="rounded-2xl border border-line bg-surface p-4 hover:border-accent">
+          <Link href={`/agents?country=${encodeURIComponent(agent.country)}`} className="rounded-2xl border border-line bg-white p-4 hover:border-accent">
             <div className="mb-1 text-xs text-muted">Country</div>
             <div className="text-[13.5px] font-bold text-accent-dark">{agent.country} →</div>
           </Link>
@@ -114,7 +114,7 @@ export default async function AgentDetailPage({
           <Tile label="Country" value="—" />
         )}
         <Tile label="Specialism" value={(agent.specialisms ?? [])[0] ?? "—"} />
-        <div className="relative overflow-hidden rounded-2xl border border-line bg-surface p-4">
+        <div className="relative overflow-hidden rounded-2xl border border-line bg-white p-4">
           <div className="mb-1 text-xs text-muted">Licence status</div>
           {agent.auto_created ? (
             <div className="text-[13.5px] font-bold text-muted">N/A — agency entry</div>
@@ -143,7 +143,7 @@ export default async function AgentDetailPage({
       </div>
 
       {agent.auto_created ? (
-        <div className="mt-5 rounded-2xl border border-line bg-surface p-6">
+        <div className="mt-5 rounded-2xl border border-line bg-white p-6">
           <h2 className="mb-2 text-sm font-bold uppercase tracking-wide text-muted">
             About this entry
           </h2>
@@ -156,7 +156,7 @@ export default async function AgentDetailPage({
           </p>
         </div>
       ) : verification ? (
-        <div className="mt-5 rounded-2xl border border-line bg-surface p-6">
+        <div className="mt-5 rounded-2xl border border-line bg-white p-6">
           <h2 className="mb-4 text-sm font-bold uppercase tracking-wide text-muted">
             Verification
           </h2>
@@ -213,7 +213,7 @@ export default async function AgentDetailPage({
       )}
 
       {/* clubs dealt with — real data when the agency's roster has been imported, honest empty state otherwise */}
-      <div className="mt-5 rounded-2xl border border-line bg-surface p-6.5">
+      <div className="mt-5 rounded-2xl border border-line bg-white p-6.5">
         <h3 className="mb-1 text-[15.5px] font-extrabold">Clubs this agent deals with</h3>
         {clientRosterCount > 0 ? (
           <>
@@ -236,7 +236,7 @@ export default async function AgentDetailPage({
       </div>
 
       {agent.agency && (
-        <div className="mt-5 rounded-2xl border border-line bg-surface p-6.5">
+        <div className="mt-5 rounded-2xl border border-line bg-white p-6.5">
           <h3 className="mb-2.5 text-[15.5px] font-extrabold">About {agent.agency}</h3>
           <p className="max-w-2xl text-sm leading-relaxed text-muted">
             {agent.website ? (
@@ -266,7 +266,7 @@ export default async function AgentDetailPage({
 
 function Tile({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-2xl border border-line bg-surface p-4">
+    <div className="rounded-2xl border border-line bg-white p-4">
       <div className="mb-1 text-xs text-muted">{label}</div>
       <div className="text-[13.5px] font-bold">{value}</div>
     </div>
