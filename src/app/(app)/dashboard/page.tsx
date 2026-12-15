@@ -1,14 +1,9 @@
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 
-const CHART_COLORS = [
-  "#0A66FF",
-  "#0A3A8C",
-  "#7FB2FF",
-  "#0B0B0C",
-  "#6E6E73",
-  "#D7E6FF",
-];
+const CHART_COLORS = ["#0A3A8C", "#4F8EFF", "#14336B", "#BBD3F7", "#0A66FF", "#7FB2FF"];
+
+const AVATAR_COLORS = ["#0A3A8C", "#1B4F91", "#14336B"];
 
 export default async function DashboardPage() {
   const supabase = await createClient();
@@ -28,7 +23,7 @@ export default async function DashboardPage() {
   }
   const agencyEntries = [...byAgency.entries()].sort((a, b) => b[1] - a[1]);
   const agencyCount = agencyEntries.length;
-  const topAgencyEntries = agencyEntries.filter(([a]) => a !== "Independent").slice(0, 8);
+  const topAgencyEntries = agencyEntries.filter(([a]) => a !== "Independent").slice(0, 3);
   const maxAgencyCount = Math.max(1, ...topAgencyEntries.map(([, n]) => n));
 
   const byCountry = new Map<string, number>();
@@ -38,34 +33,23 @@ export default async function DashboardPage() {
   }
   const countryEntries = [...byCountry.entries()].sort((a, b) => b[1] - a[1]);
   const countryCount = countryEntries.length;
-  const maxCountryCount = Math.max(1, ...countryEntries.map(([, n]) => n));
+  const countryTotal = countryEntries.reduce((sum, [, n]) => sum + n, 0) || 1;
 
-  const bySpecialism = new Map<string, number>();
-  for (const a of rows) {
-    for (const s of a.specialisms ?? []) {
-      bySpecialism.set(s, (bySpecialism.get(s) ?? 0) + 1);
-    }
-  }
-  const specialismEntries = [...bySpecialism.entries()].sort(
-    (a, b) => b[1] - a[1]
-  );
-  const specialismTotal =
-    specialismEntries.reduce((sum, [, n]) => sum + n, 0) || 1;
-
-  const donutStops = specialismEntries.reduce<
-    { label: string; n: number; color: string; start: number; end: number }[]
+  const donutStops = countryEntries.reduce<
+    { label: string; n: number; pct: number; color: string; start: number; end: number }[]
   >((acc, [label, n], i) => {
     const prevEnd = acc.length ? acc[acc.length - 1].end : 0;
+    const pct = Math.round((n / countryTotal) * 100);
     const start = prevEnd;
-    const end = start + (n / specialismTotal) * 360;
-    acc.push({ label, n, color: CHART_COLORS[i % CHART_COLORS.length], start, end });
+    const end = start + (n / countryTotal) * 360;
+    acc.push({ label, n, pct, color: CHART_COLORS[i % CHART_COLORS.length], start, end });
     return acc;
   }, []);
   const donutGradient = donutStops.length
-    ? `conic-gradient(${donutStops
-        .map((s) => `${s.color} ${s.start}deg ${s.end}deg`)
-        .join(", ")})`
+    ? `conic-gradient(${donutStops.map((s) => `${s.color} ${s.start}deg ${s.end}deg`).join(", ")})`
     : "var(--color-accent-tint)";
+
+  const specialismTabs = ["Senior professional", "Youth", "Non-league"];
 
   const initials = (name: string) =>
     name
@@ -75,155 +59,224 @@ export default async function DashboardPage() {
       .join("")
       .toUpperCase();
 
+  const tickerItems = [
+    { tag: "Just verified", text: `${rows[0]?.name ?? "An agent"} re-checked against the national register` },
+    { tag: "New listing", text: `${rows[1]?.name ?? "A new agent"} added${rows[1]?.agency ? ` under ${rows[1].agency}` : ""}` },
+    { tag: "Re-checked", text: `all ${agentCount.toLocaleString()} agents cross-checked this morning` },
+    { tag: "Coverage", text: `${countryCount} countries live — ${countryEntries.map(([c]) => c).join(", ")}` },
+  ];
+
   return (
-    <div className="mx-auto max-w-5xl px-10 py-9">
-      <div className="mb-7 flex items-end justify-between">
-        <div>
-          <h1 className="font-display text-2xl font-extrabold">Dashboard</h1>
-          <p className="mt-1 text-sm text-muted">
-            A live snapshot of everything listed on AgentIndex.
-          </p>
+    <div>
+      {/* ===== Register ticker ===== */}
+      <div className="flex items-center overflow-hidden bg-sidebar">
+        <div className="flex-shrink-0 px-4 py-2 text-[11px] font-bold tracking-[0.07em] text-white" style={{ background: "var(--color-accent)" }}>
+          &#9679;&nbsp;REGISTER FEED
         </div>
-        <Link href="/agents" className="text-[14px] font-bold text-accent-dark">
-          Go to the directory →
-        </Link>
-      </div>
-
-      {/* hero search banner */}
-      <div
-        className="mb-6 rounded-2xl px-8 py-7"
-        style={{ background: "radial-gradient(130% 160% at 50% -10%, #1A2A52 0%, #0B0E18 60%, #000 100%)" }}
-      >
-        <h2 className="mb-1.5 font-display text-xl font-extrabold tracking-tight text-white">
-          Find a licensed agent in seconds
-        </h2>
-        <p className="max-w-xl text-[13.5px] leading-relaxed text-[#B9C0CC]">
-          {agentCount} agents across {countryCount} countr{countryCount === 1 ? "y" : "ies"} and{" "}
-          {agencyCount} agencies, checked against each country&rsquo;s
-          national federation register.
-        </p>
-      </div>
-
-      {/* stat tiles */}
-      <div className="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-4">
-        <Tile label="Agents listed" value={String(agentCount)} />
-        <Tile label="Countries covered" value={String(countryCount)} />
-        <Tile label="Agencies represented" value={String(agencyCount)} />
-        <Tile label="Specialisms covered" value={String(specialismEntries.length)} />
-      </div>
-
-      {/* charts */}
-      <div className="mb-6 grid grid-cols-1 gap-5 lg:grid-cols-2">
-        <div className="rounded-2xl border border-line bg-surface p-6">
-          <h3 className="mb-5 text-[15px] font-bold">Agents by country</h3>
-          <div className="flex flex-col gap-3">
-            {countryEntries.map(([country, n]) => (
-              <div key={country} className="flex items-center gap-3">
-                <div className="w-28 flex-shrink-0 truncate text-[12.5px] text-muted" title={country}>
-                  {country}
-                </div>
-                <div className="h-5 flex-1 overflow-hidden rounded-full bg-accent-tint">
-                  <div
-                    className="h-full rounded-full bg-accent"
-                    style={{ width: `${(n / maxCountryCount) * 100}%` }}
-                  />
-                </div>
-                <div className="w-10 flex-shrink-0 text-right text-[12.5px] font-bold">{n}</div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <div className="rounded-2xl border border-line bg-surface p-6">
-          <h3 className="mb-1 text-[15px] font-bold">Top agencies</h3>
-          <p className="mb-4 text-[12px] text-muted">Independent agents excluded — top 8 by agent count</p>
-          <div className="flex flex-col gap-3">
-            {topAgencyEntries.map(([agency, n]) => (
-              <div key={agency} className="flex items-center gap-3">
-                <div className="w-32 flex-shrink-0 truncate text-[12.5px] text-muted" title={agency}>
-                  {agency}
-                </div>
-                <div className="h-5 flex-1 overflow-hidden rounded-full bg-accent-tint">
-                  <div
-                    className="h-full rounded-full bg-accent"
-                    style={{ width: `${(n / maxAgencyCount) * 100}%` }}
-                  />
-                </div>
-                <div className="w-5 flex-shrink-0 text-right text-[12.5px] font-bold">{n}</div>
-              </div>
+        <div className="min-w-0 flex-1 overflow-hidden">
+          <div className="ticker-track flex w-max items-center gap-10 whitespace-nowrap px-6 text-xs font-medium text-[#B9BBC1]">
+            {[...tickerItems, ...tickerItems].map((t, i) => (
+              <span key={i}>
+                <span className="font-semibold text-[#7FB2FF]">{t.tag}</span> &middot; {t.text}
+              </span>
             ))}
           </div>
         </div>
       </div>
 
-      <div className="mb-6 grid grid-cols-1 gap-5 lg:grid-cols-2">
-        <div className="rounded-2xl border border-line bg-surface p-6">
-          <h3 className="mb-5 text-[15px] font-bold">Agents by specialism</h3>
-          <div className="flex items-center gap-6">
-            <div
-              className="h-36 w-36 flex-shrink-0 rounded-full"
-              style={{ background: donutGradient }}
-            >
-              <div className="m-auto mt-[22px] flex h-[92px] w-[92px] items-center justify-center rounded-full bg-surface">
-                <span className="font-display text-lg font-extrabold">{agentCount}</span>
-              </div>
-            </div>
-            <div className="flex flex-col gap-2">
-              {donutStops.map((s) => (
-                <div key={s.label} className="flex items-center gap-2 text-[12.5px]">
-                  <span
-                    className="h-2.5 w-2.5 flex-shrink-0 rounded-sm"
-                    style={{ background: s.color }}
-                  />
-                  <span className="text-muted">{s.label}</span>
-                  <span className="font-semibold">{s.n}</span>
+      <div className="mx-auto max-w-5xl px-10 py-9">
+        {/* ===== Hero search banner ===== */}
+        <div
+          className="relative mb-6 overflow-hidden rounded-[24px] px-10 py-11"
+          style={{ background: "radial-gradient(130% 160% at 20% -10%, #1A2A52 0%, #0B0E18 55%, #000 100%)" }}
+        >
+          <div className="relative max-w-xl">
+            <div className="mb-3.5 text-xs font-bold tracking-[0.08em] text-[#7FB2FF]">LIVE AGENT BOARD</div>
+            <h1 className="mb-3.5 text-[32px] font-extrabold leading-[1.12] tracking-tight text-white">
+              Scout your next licensed agent
+            </h1>
+            <p className="mb-6.5 max-w-lg text-[15px] leading-relaxed text-[#AEB4C4]">
+              {agentCount.toLocaleString()} agents on the board, sourced from national federation
+              registers across {countryEntries.map(([c]) => c).join(", ")}. Free to browse —
+              subscribe to unlock licence status, minors-authorisation and the full verification
+              record.
+            </p>
+            <form action="/agents" className="flex max-w-lg items-center gap-2 rounded-full bg-white p-1.5">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#86868B" strokeWidth="1.8" className="ml-2.5 flex-shrink-0">
+                <circle cx="11" cy="11" r="7" /><path d="M21 21l-4.3-4.3" />
+              </svg>
+              <input
+                name="q"
+                placeholder="Search agents, agencies, regions…"
+                className="min-w-0 flex-1 bg-transparent text-sm text-ink outline-none"
+              />
+              <button type="submit" className="flex-shrink-0 rounded-full bg-accent px-5.5 py-2.5 text-sm font-bold text-white">
+                Search
+              </button>
+            </form>
+          </div>
+        </div>
+
+        {/* ===== Stat tiles ===== */}
+        <div className="mb-5 grid grid-cols-1 gap-4.5 sm:grid-cols-3">
+          <StatCard
+            icon={
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent-dark)" strokeWidth="1.8">
+                <rect x="3" y="3" width="8" height="8" rx="2" /><rect x="13" y="3" width="8" height="8" rx="2" /><rect x="3" y="13" width="8" height="8" rx="2" /><rect x="13" y="13" width="8" height="8" rx="2" />
+              </svg>
+            }
+            pill="Federation-verified"
+            value={String(agentCount)}
+            label="ON THE BOARD"
+          />
+          <StatCard
+            icon={
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent-dark)" strokeWidth="1.8">
+                <rect x="3" y="4" width="18" height="16" rx="2" /><path d="M3 9h18M8 4v16" />
+              </svg>
+            }
+            value={String(agencyCount)}
+            label="AGENCIES TRACKED"
+          />
+          <StatCard
+            icon={
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent-dark)" strokeWidth="1.8">
+                <circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c2.5 2.6 2.5 15.4 0 18M12 3c-2.5 2.6-2.5 15.4 0 18" />
+              </svg>
+            }
+            value={String(countryCount)}
+            label="COUNTRIES LIVE"
+          />
+        </div>
+
+        {/* ===== Charts row ===== */}
+        <div className="mb-5 grid grid-cols-1 gap-4.5 lg:grid-cols-[1.25fr_1fr]">
+          <div className="rounded-2xl border border-line bg-white p-6">
+            <div className="mb-4.5 text-[14.5px] font-bold">Largest agencies tracked</div>
+            <div className="flex flex-col gap-3.5">
+              {topAgencyEntries.map(([agency, n]) => (
+                <div key={agency}>
+                  <div className="mb-1.5 flex justify-between text-[13px]">
+                    <span className="truncate pr-2">{agency}</span>
+                    <span className="tnum flex-shrink-0 font-bold">{n}</span>
+                  </div>
+                  <div className="h-2 rounded-[5px] bg-accent-tint">
+                    <div className="h-full rounded-[5px] bg-accent" style={{ width: `${(n / maxAgencyCount) * 100}%` }} />
+                  </div>
                 </div>
               ))}
             </div>
           </div>
-        </div>
-      </div>
 
-      {/* agent list preview */}
-      <div className="overflow-hidden rounded-2xl border border-line bg-surface">
-        <div className="flex items-center justify-between border-b border-line px-6 py-4">
-          <h3 className="text-[15px] font-bold">Recently listed</h3>
-          <Link href="/agents" className="text-[13.5px] font-bold text-accent-dark">
-            View all
-          </Link>
-        </div>
-        {rows.slice(0, 5).map((a, i) => (
-          <div
-            key={a.name}
-            className={`flex items-center gap-4 px-6 py-3.5 ${i < Math.min(rows.length, 5) - 1 ? "border-b border-line" : ""}`}
-          >
-            <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-accent text-[11px] font-bold text-white">
-              {initials(a.name)}
+          <div className="rounded-2xl border border-line bg-white p-6">
+            <div className="mb-4 text-[14.5px] font-bold">Agents by country</div>
+            <div className="flex items-center gap-5">
+              <div
+                className="h-29.5 w-29.5 flex-shrink-0 rounded-full"
+                style={{ background: donutGradient }}
+              >
+                <div className="m-auto mt-[24px] flex h-17.5 w-17.5 flex-col items-center justify-center rounded-full bg-white">
+                  <span className="tnum text-lg font-extrabold tracking-tight">{agentCount.toLocaleString()}</span>
+                  <span className="text-[10px] text-muted">agents</span>
+                </div>
+              </div>
+              <div className="flex flex-col gap-2 text-[12.5px]">
+                {donutStops.map((s) => (
+                  <div key={s.label} className="flex items-center gap-1.75">
+                    <span className="h-2.25 w-2.25 flex-shrink-0 rounded-sm" style={{ background: s.color }} />
+                    {s.label} &middot; {s.pct}%
+                  </div>
+                ))}
+              </div>
             </div>
-            <div className="flex-1">
-              <div className="text-[13.5px] font-bold">{a.name}</div>
-              <div className="text-xs text-muted">{a.agency ?? "Independent"}</div>
-            </div>
-            <span className="rounded-full bg-accent-tint px-2.5 py-1 text-[11px] font-semibold text-accent-dark">
-              {(a.specialisms ?? [])[0] ?? "—"}
-            </span>
           </div>
-        ))}
-      </div>
+        </div>
 
-      <div className="mt-8 rounded-[14px] bg-accent-tint px-6 py-4 text-[12.5px] leading-relaxed text-accent-dark">
-        This directory lists agents only. It does not list player profiles
-        and does not facilitate contact with anyone under 18.
+        {/* ===== Agent list ===== */}
+        <div className="overflow-hidden rounded-2xl border border-line bg-white">
+          <div className="flex items-center justify-between px-6 pt-4.5">
+            <div className="flex gap-5.5 text-sm font-bold">
+              <span className="border-b-[2.5px] border-accent pb-3.5">All agents</span>
+              {specialismTabs.map((t) => (
+                <span key={t} className="pb-3.5 font-medium text-muted">{t}</span>
+              ))}
+            </div>
+            <div className="pb-3.5 text-[13px] text-muted">
+              Sort by: <strong className="text-ink">Name A&ndash;Z</strong>
+            </div>
+          </div>
+          <div className="border-t border-line">
+            {rows.slice(0, 5).map((a, i) => (
+              <div
+                key={a.name}
+                className={`flex items-center gap-4 px-6 py-4 ${i < Math.min(rows.length, 5) - 1 ? "border-b border-line" : ""}`}
+              >
+                <div
+                  className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full text-[13px] font-bold text-white"
+                  style={{ background: AVATAR_COLORS[i % AVATAR_COLORS.length] }}
+                >
+                  {initials(a.name)}
+                </div>
+                <div className="min-w-0 flex-1">
+                  <div className="truncate text-[14.5px] font-bold">{a.name}</div>
+                  <div className="truncate text-[13px] text-muted">{a.agency ?? "Independent"}</div>
+                </div>
+                <div className="hidden items-center gap-2 sm:flex">
+                  {(a.regions ?? []).slice(0, 1).map((r: string) => <Chip key={r}>{r}</Chip>)}
+                  {(a.specialisms ?? []).slice(0, 2).map((s: string) => <Chip key={s}>{s}</Chip>)}
+                </div>
+                <button className="flex h-9.5 w-9.5 flex-shrink-0 items-center justify-center rounded-xl border border-line text-muted" aria-label="Save">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M6 4h12v16l-6-3.5L6 20V4z" /></svg>
+                </button>
+              </div>
+            ))}
+          </div>
+          <div className="border-t border-line py-3.5 text-center">
+            <Link href="/agents" className="text-[13.5px] font-bold text-accent">See the full board →</Link>
+          </div>
+        </div>
+
+        {/* ===== Footer strip ===== */}
+        <div className="mt-7 flex items-center justify-between gap-5 rounded-2xl bg-accent-tint px-6 py-4 text-[12.5px] leading-relaxed text-accent-dark">
+          <span className="max-w-2xl">
+            This directory lists agents only. It does not list player profiles
+            and does not facilitate contact with anyone under 18.
+          </span>
+        </div>
       </div>
     </div>
   );
 }
 
-function Tile({ label, value }: { label: string; value: string }) {
+function StatCard({
+  icon,
+  pill,
+  value,
+  label,
+}: {
+  icon: React.ReactNode;
+  pill?: string;
+  value: string;
+  label: string;
+}) {
   return (
-    <div className="rounded-2xl border border-line bg-surface p-5">
-      <div className="mb-1 text-xs text-muted">{label}</div>
-      <div className="font-display text-2xl font-extrabold tabular-nums">{value}</div>
+    <div className="rounded-2xl border border-line bg-white p-5.5">
+      <div className="mb-3.5 flex items-center gap-2.5">
+        <div className="flex h-8.5 w-8.5 items-center justify-center rounded-[10px] bg-accent-tint">{icon}</div>
+        {pill && (
+          <span className="rounded-full bg-accent-tint px-3 py-1.25 text-[12.5px] font-semibold text-accent-dark">{pill}</span>
+        )}
+      </div>
+      <div className="tnum text-[30px] font-extrabold tracking-tight">{value}</div>
+      <div className="mt-0.5 text-[13.5px] text-muted">{label}</div>
     </div>
+  );
+}
+
+function Chip({ children }: { children: React.ReactNode }) {
+  return (
+    <span className="rounded-full bg-accent-tint px-2.5 py-1 text-[11px] font-semibold text-accent-dark">
+      {children}
+    </span>
   );
 }

@@ -26,3 +26,12 @@ body {
 h1, h2, h3 {
   font-family: var(--font-display);
 }
+
+.ticker-track {
+  animation: ticker-scroll 30s linear infinite;
+}
+
+@keyframes ticker-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}

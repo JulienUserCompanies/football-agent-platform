@@ -81,6 +81,25 @@ export default async function AgentDetailPage({
             </div>
           </div>
         </div>
+        <div className="flex flex-shrink-0 gap-2.5">
+          <button
+            className="flex h-9.5 w-9.5 items-center justify-center rounded-[11px] border border-line bg-white text-muted"
+            aria-label="Save"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+              <path d="M6 4h12v16l-6-3.5L6 20V4z" />
+            </svg>
+          </button>
+          <button
+            className="flex h-9.5 w-9.5 items-center justify-center rounded-[11px] border border-line bg-white text-muted"
+            aria-label="Share"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+              <circle cx="18" cy="5" r="2.5" /><circle cx="6" cy="12" r="2.5" /><circle cx="18" cy="19" r="2.5" />
+              <path d="M8.2 10.7l7.6-4.4M8.2 13.3l7.6 4.4" />
+            </svg>
+          </button>
+        </div>
       </div>
 
       {/* at a glance */}
