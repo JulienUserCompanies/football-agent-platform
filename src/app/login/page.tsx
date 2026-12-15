@@ -70,8 +70,8 @@ export default function LoginPage() {
       <div className="flex items-center justify-between border-b border-line bg-surface px-14 py-5.5">
         <Link href="/" className="flex items-center gap-2.5">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <circle cx="12" cy="12" r="10" stroke="#0B2B20" strokeWidth="1.6" />
-            <path d="M12 7l3.5 2.5-1.3 4.1h-4.4L8.5 9.5 12 7z" fill="#0B2B20" />
+            <circle cx="12" cy="12" r="10" stroke="var(--color-accent-dark)" strokeWidth="1.6" />
+            <path d="M12 7l3.5 2.5-1.3 4.1h-4.4L8.5 9.5 12 7z" fill="var(--color-accent-dark)" />
           </svg>
           <span className="font-display text-[17px] font-extrabold">
             Agent<span className="text-accent-dark">Index</span>
@@ -176,7 +176,7 @@ export default function LoginPage() {
             <button
               type="submit"
               disabled={loading}
-              className="mt-5.5 w-full rounded-[10px] bg-accent py-3.5 text-[15px] font-bold text-[#06241a] disabled:opacity-50"
+              className="mt-5.5 w-full rounded-full bg-accent py-3.5 text-[15px] font-bold text-white disabled:opacity-50"
             >
               {loading ? "…" : mode === "sign-up" ? "Create account" : "Sign in"}
             </button>
@@ -250,7 +250,7 @@ function Field({
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
-        className="w-full rounded-[10px] border border-line px-3.5 py-2.5 text-sm outline-none focus:border-accent"
+        className="w-full rounded-xl border border-line px-3.5 py-2.5 text-sm outline-none focus:border-accent"
       />
     </div>
   );

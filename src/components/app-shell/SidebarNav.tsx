@@ -85,10 +85,10 @@ function NavLink({ item }: { item: NavItem }) {
   return (
     <Link
       href={item.href}
-      className={`flex items-center gap-2.5 rounded-[10px] px-3.5 py-2.5 text-sm font-semibold ${
+      className={`flex items-center gap-2.5 rounded-xl px-3.5 py-2.5 text-sm font-medium ${
         active
-          ? "bg-white/12 text-white"
-          : "text-[#CFE6D9] hover:bg-white/8"
+          ? "bg-white/10 font-semibold text-white"
+          : "text-[#B9BBC1] hover:bg-white/6"
       }`}
     >
       {item.icon}
@@ -100,7 +100,7 @@ function NavLink({ item }: { item: NavItem }) {
 export default function SidebarNav() {
   return (
     <>
-      <div className="relative px-2.5 pb-2 pt-3.5 text-[11px] font-bold tracking-wider text-[#6E9C85]">
+      <div className="relative px-2.5 pb-2 pt-3.5 text-[11px] font-bold tracking-wider text-[#6B6D75]">
         DIRECTORY
       </div>
       <nav className="relative flex flex-col gap-0.5">
@@ -108,7 +108,7 @@ export default function SidebarNav() {
           <NavLink key={item.href} item={item} />
         ))}
       </nav>
-      <div className="relative px-2.5 pb-2 pt-5.5 text-[11px] font-bold tracking-wider text-[#6E9C85]">
+      <div className="relative px-2.5 pb-2 pt-5.5 text-[11px] font-bold tracking-wider text-[#6B6D75]">
         ACCOUNT
       </div>
       <nav className="relative flex flex-col gap-0.5">

@@ -219,7 +219,7 @@ function RosterTable({
   return (
     <div className="mt-3 overflow-x-auto rounded-2xl border border-line">
       <table className="w-full text-left text-[13px]">
-        <thead className="bg-[#F0F3F1] text-[11px] uppercase text-muted">
+        <thead className="bg-surface text-[11px] uppercase text-muted">
           <tr>
             <th className="px-4 py-2">Name</th>
             <th className="px-4 py-2">Position</th>

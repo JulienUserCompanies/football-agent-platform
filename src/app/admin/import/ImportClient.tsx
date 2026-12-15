@@ -172,7 +172,7 @@ export default function ImportClient({ adminEmail }: { adminEmail: string }) {
               className={`rounded-full px-2.5 py-1 font-semibold ${
                 REQUIRED_COLUMNS.includes(c)
                   ? "bg-accent-tint text-accent-dark"
-                  : "bg-[#F0F3F1] text-muted"
+                  : "bg-surface text-muted"
               }`}
             >
               {c}
@@ -221,7 +221,7 @@ export default function ImportClient({ adminEmail }: { adminEmail: string }) {
           <button
             onClick={runImport}
             disabled={status !== "ready" && status !== "done" && status !== "error"}
-            className="rounded-[10px] bg-accent px-6 py-3 text-[14.5px] font-bold text-[#06241a] disabled:opacity-40"
+            className="rounded-[10px] bg-accent px-6 py-3 text-[14.5px] font-bold text-white disabled:opacity-40"
           >
             {status === "importing" ? "Importing…" : "Import"}
           </button>

@@ -19,7 +19,7 @@ function badgeIcon(url: string | null) {
   }
   return L.divIcon({
     className: "club-badge-marker",
-    html: `<div style="width:30px;height:30px;border-radius:50%;background:#fff;border:2px solid #1C6B45;box-shadow:0 1px 4px rgba(0,0,0,0.35);display:flex;align-items:center;justify-content:center;overflow:hidden;"><img src="${url}" style="width:20px;height:20px;object-fit:contain;" /></div>`,
+    html: `<div style="width:30px;height:30px;border-radius:50%;background:#fff;border:2px solid #0A3A8C;box-shadow:0 1px 4px rgba(0,0,0,0.35);display:flex;align-items:center;justify-content:center;overflow:hidden;"><img src="${url}" style="width:20px;height:20px;object-fit:contain;" /></div>`,
     iconSize: [30, 30],
     iconAnchor: [15, 15],
     popupAnchor: [0, -15],

@@ -144,7 +144,7 @@ export default function CallupLogger({ clients }: { clients: YouthClient[] }) {
               <button
                 type="submit"
                 disabled={status === "saving"}
-                className="rounded-[10px] bg-accent px-6 py-3 text-[14.5px] font-bold text-[#06241a] disabled:opacity-40"
+                className="rounded-[10px] bg-accent px-6 py-3 text-[14.5px] font-bold text-white disabled:opacity-40"
               >
                 {status === "saving" ? "Saving…" : "Log call-up"}
               </button>

@@ -141,7 +141,7 @@ export default function ClientsImportClient({ adminEmail }: { adminEmail: string
 
           <div className="mt-4 max-h-80 overflow-y-auto rounded-xl border border-line">
             <table className="w-full text-left text-[12.5px]">
-              <thead className="bg-[#F0F3F1] text-[11px] uppercase text-muted">
+              <thead className="bg-surface text-[11px] uppercase text-muted">
                 <tr>
                   <th className="px-3 py-2">Name</th>
                   <th className="px-3 py-2">Position</th>
@@ -177,7 +177,7 @@ export default function ClientsImportClient({ adminEmail }: { adminEmail: string
             <button
               onClick={handleImport}
               disabled={status === "importing" || !agency.trim()}
-              className="rounded-[10px] bg-accent px-6 py-3 text-[14.5px] font-bold text-[#06241a] disabled:opacity-40"
+              className="rounded-[10px] bg-accent px-6 py-3 text-[14.5px] font-bold text-white disabled:opacity-40"
             >
               {status === "importing" ? "Importing…" : "Import this roster"}
             </button>

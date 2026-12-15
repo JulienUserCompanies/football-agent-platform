@@ -2,12 +2,12 @@ import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 
 const CHART_COLORS = [
-  "#1FA862",
-  "#107A47",
-  "#7FE3AE",
-  "#0B2B20",
-  "#5E6E66",
-  "#C8E3D4",
+  "#0A66FF",
+  "#0A3A8C",
+  "#7FB2FF",
+  "#0B0B0C",
+  "#6E6E73",
+  "#D7E6FF",
 ];
 
 export default async function DashboardPage() {
@@ -92,12 +92,12 @@ export default async function DashboardPage() {
       {/* hero search banner */}
       <div
         className="mb-6 rounded-2xl px-8 py-7"
-        style={{ background: "linear-gradient(120deg, #0B2B20 0%, #15502F 100%)" }}
+        style={{ background: "radial-gradient(130% 160% at 50% -10%, #1A2A52 0%, #0B0E18 60%, #000 100%)" }}
       >
-        <h2 className="mb-1.5 font-display text-xl font-extrabold text-white">
+        <h2 className="mb-1.5 font-display text-xl font-extrabold tracking-tight text-white">
           Find a licensed agent in seconds
         </h2>
-        <p className="max-w-xl text-[13.5px] leading-relaxed text-[#C8E3D4]">
+        <p className="max-w-xl text-[13.5px] leading-relaxed text-[#B9C0CC]">
           {agentCount} agents across {countryCount} countr{countryCount === 1 ? "y" : "ies"} and{" "}
           {agencyCount} agencies, checked against each country&rsquo;s
           national federation register.

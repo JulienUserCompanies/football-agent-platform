@@ -111,7 +111,7 @@ export default async function AgentDetailPage({
                 height="13"
                 viewBox="0 0 24 24"
                 fill="none"
-                stroke="#A4ADA7"
+                stroke="#6E6E73"
                 strokeWidth="2.2"
                 className="absolute right-4 top-4"
               >
@@ -165,7 +165,7 @@ export default async function AgentDetailPage({
       ) : (
         <div
           className="mt-5 rounded-2xl border border-line bg-surface p-10 text-center"
-          style={{ background: "linear-gradient(180deg, #FFFFFF, #F5FAF7)" }}
+          style={{ background: "linear-gradient(180deg, #FFFFFF, #F5F5F7)" }}
         >
           <div className="mx-auto mb-4.5 flex h-13 w-13 items-center justify-center rounded-2xl bg-accent-tint">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent-dark)" strokeWidth="1.8">
@@ -183,7 +183,7 @@ export default async function AgentDetailPage({
             register.
           </p>
           <div className="flex justify-center gap-3">
-            <Link href="/pricing" className="rounded-[10px] bg-accent px-5.5 py-3 text-[14.5px] font-bold text-[#06241a]">
+            <Link href="/pricing" className="rounded-full bg-accent px-5.5 py-3 text-[14.5px] font-bold text-white">
               See institutional pricing
             </Link>
             <Link href="/pricing" className="rounded-[10px] bg-accent-tint px-5.5 py-3 text-[14.5px] font-bold text-accent-dark">
@@ -204,7 +204,7 @@ export default async function AgentDetailPage({
             </p>
             <Link
               href={`/agencies/${encodeURIComponent(agent.agency!)}`}
-              className="mt-3 inline-block rounded-[10px] bg-accent px-5 py-2.5 text-[13.5px] font-bold text-[#06241a]"
+              className="mt-3 inline-block rounded-full bg-accent px-5 py-2.5 text-[13.5px] font-bold text-white"
             >
               View client roster & map
             </Link>
