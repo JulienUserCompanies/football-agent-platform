@@ -1,57 +1,27 @@
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 
-function Check() {
-  return (
-    <svg
-      width="15"
-      height="15"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="#7FB2FF"
-      strokeWidth="2.4"
-      aria-hidden="true"
-    >
-      <path d="M5 13l4 4L19 7" />
-    </svg>
-  );
-}
-
-function CheckDark() {
-  return (
-    <svg
-      width="16"
-      height="16"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="var(--color-accent-dark)"
-      strokeWidth="2.2"
-      style={{ flexShrink: 0, marginTop: 1 }}
-      aria-hidden="true"
-    >
-      <path d="M5 13l4 4L19 7" />
-    </svg>
-  );
-}
-
 function LockBadge() {
   return (
-    <span className="inline-flex items-center gap-1.5 rounded-full bg-surface px-2.5 py-1 text-xs font-semibold text-muted">
-      <svg
-        width="12"
-        height="12"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2"
-      >
+    <span className="inline-flex flex-shrink-0 items-center gap-1.5 rounded-lg bg-surface px-2.5 py-1 text-xs font-semibold text-[#6B7490]">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
         <rect x="5" y="10" width="14" height="9" rx="2" />
         <path d="M8 10V7a4 4 0 018 0v3" />
       </svg>
-      Subscribers only
+      Locked &middot; subscribers only
     </span>
   );
 }
+
+function Chip({ children }: { children: React.ReactNode }) {
+  return (
+    <span className="inline-flex flex-shrink-0 items-center rounded-full bg-accent-tint px-2.5 py-1 text-[11.5px] font-semibold text-accent-dark">
+      {children}
+    </span>
+  );
+}
+
+const AVATAR_COLORS = ["#0A3A8C", "#1B4F91", "#14336B"];
 
 export default async function HomePage() {
   const supabase = await createClient();
@@ -87,222 +57,256 @@ export default async function HomePage() {
   return (
     <div className="bg-bg">
       {/* ===== Nav ===== */}
-      <div className="sticky top-0 z-10 flex items-center justify-between border-b border-line bg-white/80 px-14 py-5 backdrop-blur">
+      <div className="sticky top-0 z-20 flex items-center justify-between border-b border-line bg-white/80 px-14 py-4 backdrop-blur-md">
         <div className="flex items-center gap-2.5">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <circle cx="12" cy="12" r="10" stroke="var(--color-accent-dark)" strokeWidth="1.6" />
-            <path d="M12 7l3.5 2.5-1.3 4.1h-4.4L8.5 9.5 12 7z" fill="var(--color-accent-dark)" />
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" stroke="#0A3A8C" strokeWidth="1.6" />
+            <path d="M12 7l3.5 2.5-1.3 4.1h-4.4L8.5 9.5 12 7z" fill="#0A3A8C" />
           </svg>
-          <span className="font-display text-[17px] font-extrabold tracking-tight">
-            Agent<span className="text-accent-dark">Index</span>
+          <span className="text-[16.5px] font-extrabold tracking-tight">
+            Agent<span className="text-accent">Index</span>
           </span>
         </div>
-        <nav className="hidden gap-8 md:flex">
-          <Link href="/dashboard" className="text-[14.5px] font-medium text-muted hover:text-ink">
-            Dashboard
-          </Link>
-          <Link href="/agents" className="text-[14.5px] font-medium text-muted hover:text-ink">
-            Browse agents
-          </Link>
-          <Link href="/requests" className="text-[14.5px] font-medium text-muted hover:text-ink">
-            Open requests
-          </Link>
-          <Link href="/pricing" className="text-[14.5px] font-medium text-muted hover:text-ink">
-            Pricing
-          </Link>
+        <nav className="hidden gap-7.5 md:flex">
+          <Link href="/agents" className="text-sm font-medium text-[#424245] hover:text-ink">Browse agents</Link>
+          <Link href="/requests" className="text-sm font-medium text-[#424245] hover:text-ink">Open positions</Link>
+          <Link href="/pricing" className="text-sm font-medium text-[#424245] hover:text-ink">For institutions</Link>
+          <Link href="/pricing" className="text-sm font-medium text-[#424245] hover:text-ink">Pricing</Link>
         </nav>
         <div className="flex items-center gap-4">
-          <Link href="/login" className="text-[14.5px] font-medium text-muted hover:text-ink">
-            Sign in
-          </Link>
-          <Link
-            href="/agents"
-            className="rounded-full bg-accent px-5 py-2.5 text-sm font-bold text-white"
-          >
-            Browse the directory
+          <Link href="/login" className="text-sm font-medium text-[#424245] hover:text-ink">Sign in</Link>
+          <Link href="/pricing" className="rounded-full bg-ink px-4.5 py-2.5 text-[13.5px] font-semibold text-white">
+            Book a call
           </Link>
         </div>
       </div>
 
       {/* ===== Hero ===== */}
       <div
-        className="relative overflow-hidden px-14 pb-16 pt-18"
-        style={{
-          background:
-            "radial-gradient(130% 140% at 50% -10%, #1A2A52 0%, #0B0E18 55%, #000 100%)",
-        }}
+        className="relative overflow-hidden px-14 pt-27 text-center"
+        style={{ background: "radial-gradient(120% 140% at 50% -10%, #1A2A52 0%, #0B0E18 55%, #000 100%)" }}
       >
-        <div className="relative max-w-2xl">
-          <div className="mb-4 text-xs font-bold tracking-[0.09em] text-[#7FB2FF]">
-            AGENT TO AGENT &middot; VERIFIED AGAINST FEDERATION REGISTERS
+        <div className="relative mx-auto max-w-[760px]">
+          <div className="mb-5.5 text-[12.5px] font-bold tracking-[0.08em] uppercase text-[#7FB2FF]">
+            Agent&nbsp;to&nbsp;agent &middot; Verified&nbsp;against&nbsp;federation&nbsp;registers
           </div>
-          <h1 className="mb-5 font-display text-5xl font-extrabold leading-[1.1] tracking-tight text-white">
-            Find the right licensed agent — and know who you&rsquo;re{" "}
-            <span className="text-[#7FB2FF]">connecting</span> with
+          <h1 className="mb-5.5 text-[64px] font-extrabold leading-[1.04] tracking-[-0.03em] text-white">
+            The verified transfer marketplace.
           </h1>
-          <p className="mb-8 max-w-xl text-base leading-relaxed text-[#B9C0CC]">
+          <p className="mx-auto mb-9.5 max-w-[560px] text-[19px] leading-[1.55] text-[#AEB4C4]">
             See who&rsquo;s available. Offer who you represent. Deal with real
-            agents, cross-checked against their national federation&rsquo;s
-            public register — not usernames.
+            agents, not usernames.
           </p>
-          <div className="mb-9 flex gap-3.5">
-            <Link
-              href="/agents"
-              className="inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 text-[14.5px] font-bold text-white"
-            >
-              Find an agent
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4">
-                <path d="M5 12h14M13 6l6 6-6 6" />
-              </svg>
+          <div className="mb-7 flex justify-center gap-3.5">
+            <Link href="/pricing" className="rounded-full bg-accent px-6.5 py-3.5 text-[15px] font-semibold text-white">
+              Book a call
             </Link>
-            <Link
-              href="/requests"
-              className="inline-flex items-center gap-2 rounded-full border-[1.5px] border-white/25 bg-white/10 px-5 py-2.5 text-[14.5px] font-bold text-white"
-            >
-              Browse open requests
+            <Link href="/agents" className="rounded-full border border-white/28 bg-white/8 px-6.5 py-3.5 text-[15px] font-semibold text-white">
+              Browse agents
             </Link>
           </div>
-          <div className="flex flex-wrap gap-7 text-[13px] font-medium text-[#9AA3B5]">
-            <span className="flex items-center gap-1.5">
-              <Check /> {agentCount ?? "—"} agents sourced from {countryCount || "4"} national registers
-            </span>
-            <span className="flex items-center gap-1.5">
-              <Check /> Free to browse
-            </span>
-            <span className="flex items-center gap-1.5">
-              <Check /> No contact facilitation with under-18s
-            </span>
+          <p className="tnum mb-16 text-[13px] font-medium text-[#7D869C]">
+            {(agentCount ?? "—").toLocaleString?.() ?? agentCount} agents and {agencyCount || "—"} agencies across {countryCount || "4"} countries — each checked against a national federation register.
+          </p>
+        </div>
+
+        {/* Floating live-feed cards */}
+        <div className="relative mx-auto max-w-[1060px] pb-30">
+          <div className="grid grid-cols-[1.05fr_1fr_.85fr] items-start gap-5.5">
+            {/* Card 1: open position */}
+            <div
+              className="translate-y-6.5 rounded-[20px] border border-white/10 p-5.5 text-left shadow-[0_30px_60px_-20px_rgba(0,0,0,.55)]"
+              style={{ background: "rgba(22,24,32,.72)", backdropFilter: "blur(18px)" }}
+            >
+              <div className="mb-3.5 flex items-center justify-between">
+                <span className="text-[11.5px] font-semibold text-[#8DA2CE]">2 minutes ago</span>
+                <span className="h-1.75 w-1.75 rounded-full bg-[#4ADE80]" />
+              </div>
+              <p className="mb-3.5 text-[14.5px] leading-[1.5] font-medium text-[#EDEFF4]">
+                An agent is looking for a <b className="text-white">Left Back</b>
+              </p>
+              <div className="mb-4 flex flex-col gap-1.5">
+                <div className="flex justify-between text-[12.5px]"><span className="text-[#8DA2CE]">Transfer type</span><span className="tnum font-semibold text-white">Loan or permanent</span></div>
+                <div className="flex justify-between text-[12.5px]"><span className="text-[#8DA2CE]">Age range</span><span className="tnum font-semibold text-white">19&ndash;23</span></div>
+                <div className="flex justify-between text-[12.5px]"><span className="text-[#8DA2CE]">League</span><span className="font-semibold text-white">League Two</span></div>
+              </div>
+              <Link href="/requests" className="block rounded-[10px] bg-accent py-2.5 text-center text-[13px] font-bold text-white">
+                Pitch a player
+              </Link>
+            </div>
+
+            {/* Card 2: agent pitch */}
+            <div
+              className="rounded-[20px] border border-white/10 p-5.5 text-left shadow-[0_30px_60px_-20px_rgba(0,0,0,.55)]"
+              style={{ background: "rgba(22,24,32,.72)", backdropFilter: "blur(18px)" }}
+            >
+              <div className="mb-3.5 flex items-center justify-between">
+                <span className="text-[11.5px] font-semibold text-[#8DA2CE]">Just now</span>
+                <span className="h-1.75 w-1.75 rounded-full bg-[#F2B705]" />
+              </div>
+              <p className="mb-3.5 text-[14.5px] leading-[1.5] font-medium text-[#EDEFF4]">
+                An agency has pitched a client to your open request&hellip;
+              </p>
+              <div className="mb-4 flex justify-between text-[12.5px]"><span className="text-[#8DA2CE]">Age</span><span className="tnum font-semibold text-white">21 &middot; Left-footed</span></div>
+              <div className="flex gap-2">
+                <button className="flex-1 rounded-[10px] border border-white/20 bg-white/10 py-2.5 text-[12.5px] font-bold text-white">Save</button>
+                <Link href="/requests" className="flex-1 rounded-[10px] bg-accent py-2.5 text-center text-[12.5px] font-bold text-white">Declare interest</Link>
+              </div>
+            </div>
+
+            {/* Card 3: attribution tag */}
+            <div
+              className="translate-y-13.5 rounded-[20px] border border-white/10 p-5 text-left shadow-[0_30px_60px_-20px_rgba(0,0,0,.55)]"
+              style={{ background: "rgba(22,24,32,.72)", backdropFilter: "blur(18px)" }}
+            >
+              <div className="flex items-center gap-3">
+                <div className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full bg-accent-dark text-[12.5px] font-bold text-white">FC</div>
+                <div>
+                  <div className="text-sm font-bold text-white">Freya Clothier</div>
+                  <div className="text-xs text-[#8DA2CE]">Forward</div>
+                </div>
+              </div>
+              <div className="mt-3.5 border-t border-white/12 pt-3.5 text-[12.5px] text-[#AEB4C4]">
+                Represented by Integral Sports Management
+              </div>
+            </div>
           </div>
         </div>
       </div>
 
-      {/* ===== Stat strip ===== */}
-      <div className="flex justify-center px-14" style={{ transform: "translateY(-32px)" }}>
-        <div className="flex w-full max-w-5xl rounded-2xl border border-line bg-white shadow-[0_10px_30px_rgba(11,11,12,0.08)]">
-          <StatTile label="Agents listed" value={String(agentCount ?? "—")} border />
-          <StatTile label="Agencies represented" value={String(agencyCount || "—")} border />
-          <StatTile label="Countries covered, expanding" value={String(countryCount || "4")} border />
-          <StatTile label="National federations" value="4" />
+      {/* ===== Personas ===== */}
+      <div className="mx-auto max-w-[1180px] px-14 pt-22">
+        <div className="grid grid-cols-1 gap-px overflow-hidden rounded-[22px] border border-line bg-line md:grid-cols-3">
+          <div className="bg-white p-9">
+            <div className="mb-3 text-[12.5px] font-bold tracking-[0.08em] uppercase text-accent-dark">Sporting director</div>
+            <p className="text-[16.5px] font-semibold leading-[1.5] text-ink">
+              See every licensed agent before you pick up the phone, and let
+              your own agents pitch straight into the positions you&rsquo;re
+              trying to fill.
+            </p>
+          </div>
+          <div className="bg-white p-9">
+            <div className="mb-3 text-[12.5px] font-bold tracking-[0.08em] uppercase text-accent-dark">Head of recruitment</div>
+            <p className="text-[16.5px] font-semibold leading-[1.5] text-ink">
+              Uncover the players actually available on the board — not just
+              the ones agents push hardest.
+            </p>
+          </div>
+          <div className="bg-white p-9">
+            <div className="mb-3 text-[12.5px] font-bold tracking-[0.08em] uppercase text-accent-dark">Agent</div>
+            <p className="text-[16.5px] font-semibold leading-[1.5] text-ink">
+              Pitch your 18+ clients to the agents working the positions you
+              want — protected by your mandate, agent to agent.
+            </p>
+          </div>
         </div>
       </div>
 
-      {/* ===== How it works ===== */}
-      <div className="mx-auto max-w-5xl px-14 pb-2 pt-8">
-        <div className="mx-auto mb-11 max-w-xl text-center">
-          <div className="mb-2.5 text-xs font-bold tracking-wider text-accent-dark">
-            HOW IT WORKS
-          </div>
-          <h2 className="mb-2.5 font-display text-[28px] font-extrabold tracking-tight">
-            Find the right agent, then connect with confidence
-          </h2>
-          <p className="text-[15px] leading-relaxed text-muted">
-            Every listing starts from a national federation&rsquo;s own
-            public register — not a scraped CV or a self-submitted profile.
+      {/* ===== Value pillars ===== */}
+      <div className="mx-auto max-w-[1180px] px-14 pt-26">
+        <div className="mx-auto mb-14 max-w-xl text-center">
+          <h2 className="mb-3.5 text-[40px] font-extrabold tracking-[-0.025em]">Built on three things</h2>
+          <p className="text-[17px] leading-[1.5] text-muted">
+            No usernames, no scraped CVs — every agent on the board is
+            checked against their national federation&rsquo;s own register.
           </p>
         </div>
         <div className="grid grid-cols-1 gap-7 md:grid-cols-3">
-          <Step n={1} title="Search, free" body="Search licensed agents by region, agency and specialism — non-league, women's football, senior professional and more. No account required." />
-          <Step n={2} title="Subscribe to verify" body="Unlock licence status, FA registration number and minors-authorisation for any agent, sourced and re-checked against the register." />
-          <Step n={3} title="Act with confidence" body="Clubs and agencies get filterable, exportable access; players and families get a straightforward read-only check, no contact facilitation." />
+          <div>
+            <div className="mb-5 flex h-13 w-13 items-center justify-center rounded-2xl bg-accent-tint">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent-dark)" strokeWidth="1.8"><circle cx="11" cy="11" r="7" /><path d="M21 21l-4.3-4.3" /></svg>
+            </div>
+            <h3 className="mb-2 text-[19px] font-bold tracking-[-0.01em]">Browse</h3>
+            <p className="text-[14.5px] leading-[1.6] text-muted">
+              See which players are available and which positions are open,
+              in real time — filter by region, agency and specialism.
+            </p>
+          </div>
+          <div>
+            <div className="mb-5 flex h-13 w-13 items-center justify-center rounded-2xl bg-accent-tint">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent-dark)" strokeWidth="1.8"><path d="M4 12h16M14 6l6 6-6 6" /></svg>
+            </div>
+            <h3 className="mb-2 text-[19px] font-bold tracking-[-0.01em]">Offer</h3>
+            <p className="text-[14.5px] leading-[1.6] text-muted">
+              Pitch your 18+ clients directly into the positions other agents
+              have posted — no flooded inbox, no cold calls.
+            </p>
+          </div>
+          <div>
+            <div className="mb-5 flex h-13 w-13 items-center justify-center rounded-2xl bg-accent-tint">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent-dark)" strokeWidth="1.8"><path d="M12 3l8 3v5c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10V6l8-3z" /><path d="M9 12l2 2 4-4" /></svg>
+            </div>
+            <h3 className="mb-2 text-[19px] font-bold tracking-[-0.01em]">Trust</h3>
+            <p className="text-[14.5px] leading-[1.6] text-muted">
+              Every agent on the platform is exactly who they say they are —
+              re-checked against FA, KNVB, FIGC and FAI.
+            </p>
+          </div>
         </div>
       </div>
 
-      {/* ===== Two audiences ===== */}
-      <div className="mx-auto max-w-5xl px-14 pb-2 pt-16">
-        <div className="mx-auto mb-10 max-w-xl text-center">
-          <div className="mb-2.5 text-xs font-bold tracking-wider text-accent-dark">
-            BUILT FOR TWO AUDIENCES
-          </div>
-          <h2 className="font-display text-[28px] font-extrabold tracking-tight">
-            Whoever you are, the same verified data
-          </h2>
-        </div>
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-          <div className="rounded-2xl border border-line bg-white p-8">
-            <div className="mb-4.5 flex h-11 w-11 items-center justify-center rounded-2xl bg-accent-tint">
-              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent-dark)" strokeWidth="1.8">
-                <rect x="3" y="4" width="18" height="16" rx="2" />
-                <path d="M3 9h18M8 4v16" />
-              </svg>
+      {/* ===== Audience copy (dark band) ===== */}
+      <div className="mt-26 bg-ink px-14 py-24">
+        <div className="mx-auto max-w-[1180px]">
+          <div className="grid grid-cols-1 gap-px overflow-hidden rounded-[22px] bg-white/10 md:grid-cols-2">
+            <div className="bg-[#121214] p-11">
+              <div className="mb-3.5 text-[12.5px] font-bold tracking-[0.08em] uppercase text-[#7FB2FF]">For clubs &amp; institutions</div>
+              <p className="text-xl font-semibold leading-[1.4] text-white">
+                Find the players you need from agents who are exactly who
+                they say they are. No fakes, no wasted calls.
+              </p>
             </div>
-            <h3 className="mb-2.5 font-display text-lg font-extrabold tracking-tight">
-              For clubs, academies &amp; agencies
-            </h3>
-            <p className="mb-4.5 text-sm leading-relaxed text-muted">
-              Institutional access gives recruitment and compliance teams the
-              whole picture in one place — and lets your own agents pitch
-              into other agencies&rsquo; open requests.
-            </p>
-            <ul className="mb-5 flex flex-col gap-2.5 text-[13.5px]">
-              <li className="flex gap-2"><CheckDark />Filter by region, agency, specialism and licence status</li>
-              <li className="flex gap-2"><CheckDark />Export results for compliance records</li>
-              <li className="flex gap-2"><CheckDark />API access on higher tiers</li>
-            </ul>
-            <Link href="/pricing" className="inline-block rounded-full bg-ink px-6 py-3 text-[14.5px] font-bold text-white">
-              View institutional pricing
-            </Link>
-          </div>
-          <div className="rounded-2xl border border-line bg-white p-8">
-            <div className="mb-4.5 flex h-11 w-11 items-center justify-center rounded-2xl bg-accent-tint">
-              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent-dark)" strokeWidth="1.8">
-                <circle cx="12" cy="8" r="4" />
-                <path d="M4 20c0-4.4 3.6-7 8-7s8 2.6 8 7" />
-              </svg>
+            <div className="bg-[#121214] p-11">
+              <div className="mb-3.5 text-[12.5px] font-bold tracking-[0.08em] uppercase text-[#7FB2FF]">For agents</div>
+              <p className="text-xl font-semibold leading-[1.4] text-white">
+                Put your players in front of the agents working the
+                positions you want — not a flooded inbox. Your mandate,
+                protected.
+              </p>
             </div>
-            <h3 className="mb-2.5 font-display text-lg font-extrabold tracking-tight">
-              For players &amp; families
-            </h3>
-            <p className="mb-4.5 text-sm leading-relaxed text-muted">
-              A read-only subscription held by a parent or guardian for any
-              player under 18 — never the player themselves.
+          </div>
+          <div className="mt-px rounded-[22px] bg-[#121214] p-11">
+            <div className="mb-3.5 text-[12.5px] font-bold tracking-[0.08em] uppercase text-[#7FB2FF]">For players</div>
+            <p className="max-w-[640px] text-xl font-semibold leading-[1.4] text-white">
+              Your agent, your profile, flagged to the right opportunities —
+              your agent decides when to put you forward.
             </p>
-            <ul className="mb-5 flex flex-col gap-2.5 text-[13.5px]">
-              <li className="flex gap-2"><CheckDark />Check licence status before signing with anyone</li>
-              <li className="flex gap-2"><CheckDark />See minors-authorisation where it applies</li>
-              <li className="flex gap-2"><CheckDark />No messaging, no introductions — data only</li>
-            </ul>
-            <Link href="/pricing" className="inline-block rounded-full bg-accent-tint px-6 py-3 text-[14.5px] font-bold text-accent-dark">
-              View family pricing
-            </Link>
           </div>
         </div>
       </div>
 
       {/* ===== Directory preview ===== */}
-      <div className="mx-auto max-w-5xl px-14 pb-2 pt-16">
-        <div className="mb-5 flex items-end justify-between">
+      <div className="mx-auto max-w-[1180px] px-14 pt-26">
+        <div className="mb-7 flex items-end justify-between">
           <div>
-            <div className="mb-2.5 text-xs font-bold tracking-wider text-accent-dark">THE DIRECTORY</div>
-            <h2 className="font-display text-[28px] font-extrabold tracking-tight">A look at what&rsquo;s inside</h2>
+            <div className="mb-2.5 text-[12.5px] font-bold tracking-[0.08em] uppercase text-accent-dark">Live on the board</div>
+            <h2 className="text-[32px] font-extrabold tracking-[-0.02em]">Inside the directory</h2>
           </div>
-          <Link href="/agents" className="text-[14.5px] font-bold text-accent-dark">
-            Explore the full directory →
+          <Link href="/agents" className="text-[15px] font-semibold text-accent">
+            Browse the full directory →
           </Link>
         </div>
-        <div className="overflow-hidden rounded-2xl border border-line bg-white">
+        <div className="overflow-hidden rounded-[20px] border border-line bg-white">
           {(previewAgents ?? []).map((agent, i) => (
             <div
               key={agent.name}
-              className={`flex items-center gap-4 px-6 py-4 ${i < (previewAgents?.length ?? 0) - 1 ? "border-b border-line" : ""}`}
+              className={`flex items-center gap-4 px-6.5 py-4.5 ${i < (previewAgents?.length ?? 0) - 1 ? "border-b border-line" : ""}`}
             >
-              <div className="flex h-8.5 w-8.5 flex-shrink-0 items-center justify-center rounded-full bg-accent-dark text-xs font-bold text-white">
+              <div
+                className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full text-[12.5px] font-bold text-white"
+                style={{ background: AVATAR_COLORS[i % AVATAR_COLORS.length] }}
+              >
                 {initials(agent.name)}
               </div>
-              <div className="flex-1">
+              <div className="min-w-0 flex-1">
                 <div className="text-[14.5px] font-bold">{agent.name}</div>
-                <div className="text-[13px] text-muted">{agent.agency ?? "Independent"}</div>
+                <div className="truncate text-[13px] text-muted">
+                  Represented by {agent.agency ?? "Independent"}
+                </div>
               </div>
-              <div className="hidden gap-2 sm:flex">
-                {(agent.regions ?? []).slice(0, 1).map((r: string) => (
-                  <span key={r} className="rounded-full bg-accent-tint px-2.5 py-1 text-[11.5px] font-semibold text-accent-dark">
-                    {r}
-                  </span>
-                ))}
-                {(agent.specialisms ?? []).slice(0, 1).map((s: string) => (
-                  <span key={s} className="rounded-full bg-accent-tint px-2.5 py-1 text-[11.5px] font-semibold text-accent-dark">
-                    {s}
-                  </span>
-                ))}
+              <div className="hidden items-center gap-2 sm:flex">
+                {(agent.regions ?? []).slice(0, 1).map((r: string) => <Chip key={r}>{r}</Chip>)}
+                {(agent.specialisms ?? []).slice(0, 2).map((s: string) => <Chip key={s}>{s}</Chip>)}
               </div>
               <LockBadge />
             </div>
@@ -311,24 +315,19 @@ export default async function HomePage() {
       </div>
 
       {/* ===== Trust / safeguarding ===== */}
-      <div className="mx-auto max-w-5xl px-14 pb-2 pt-14">
-        <div className="flex items-start gap-7 rounded-[20px] bg-accent-tint p-8">
-          <div className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-2xl bg-white">
-            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent-dark)" strokeWidth="1.8">
-              <path d="M12 3l8 3v5c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10V6l8-3z" />
-              <path d="M9 12l2 2 4-4" />
-            </svg>
+      <div className="mx-auto max-w-[1180px] px-14 pt-22">
+        <div className="flex items-start gap-7 rounded-[22px] bg-surface p-9">
+          <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-2xl border border-line bg-white">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent-dark)" strokeWidth="1.8"><path d="M12 3l8 3v5c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10V6l8-3z" /><path d="M9 12l2 2 4-4" /></svg>
           </div>
           <div>
-            <h3 className="mb-2 font-display text-[17px] font-extrabold tracking-tight text-accent-dark">
-              What this directory doesn&rsquo;t do
-            </h3>
-            <p className="max-w-3xl text-sm leading-relaxed text-accent-dark">
-              AgentIndex does not list player profiles and does not
-              facilitate contact with anyone under 18, in either direction.
-              Every account for a player under 18 is held by a parent or
-              guardian, and no tier includes messaging or introductions — it
-              is a verification lookup, not a marketplace for players.
+            <h3 className="mb-2 text-[18px] font-extrabold tracking-[-0.01em]">What AgentIndex doesn&rsquo;t do</h3>
+            <p className="max-w-[880px] text-[14.5px] leading-[1.65] text-muted">
+              AgentIndex doesn&rsquo;t list player profiles for public
+              browsing and never facilitates contact with anyone under 18.
+              Open positions are agent-to-agent only, only 18+ clients can
+              be proposed, and a club&rsquo;s identity is never asked for or
+              stored.
             </p>
           </div>
         </div>
@@ -336,111 +335,48 @@ export default async function HomePage() {
 
       {/* ===== Final CTA ===== */}
       <div
-        className="mx-14 mt-14 flex flex-col items-start justify-between gap-6 rounded-[24px] px-14 py-13 sm:flex-row sm:items-center"
-        style={{ background: "radial-gradient(130% 160% at 50% -10%, #1A2A52 0%, #0B0E18 60%, #000 100%)" }}
+        className="mx-14 mt-24 rounded-[28px] px-14 py-19 text-center"
+        style={{ background: "radial-gradient(120% 160% at 50% 0%, #1A2A52 0%, #0B0E18 60%, #000 100%)" }}
       >
-        <div className="max-w-xl">
-          <h2 className="mb-2.5 font-display text-[28px] font-extrabold tracking-tight text-white">
-            Start browsing — it&rsquo;s free
-          </h2>
-          <p className="text-[14.5px] leading-relaxed text-[#B9C0CC]">
-            No account needed to search. Subscribe only when you need the
-            verification detail.
-          </p>
-        </div>
-        <div className="flex gap-3.5">
-          <Link href="/agents" className="rounded-full bg-accent px-6 py-3 text-[14.5px] font-bold text-white">
-            Browse the directory
-          </Link>
-          <Link href="/pricing" className="rounded-full border-[1.5px] border-white/25 bg-white/10 px-5 py-2.5 text-[14.5px] font-bold text-white">
-            See pricing
-          </Link>
+        <h2 className="mb-3.5 text-[40px] font-extrabold tracking-[-0.025em] text-white">
+          Join the verified transfer marketplace.
+        </h2>
+        <p className="mb-8 text-base leading-[1.6] text-[#AEB4C4]">
+          No account needed to browse. Book a call when you&rsquo;re ready to
+          post or propose.
+        </p>
+        <div className="flex justify-center gap-3.5">
+          <Link href="/pricing" className="rounded-full bg-accent px-6.5 py-3.5 text-[15px] font-semibold text-white">Book a demo</Link>
+          <Link href="/agents" className="rounded-full border border-white/28 bg-white/8 px-6.5 py-3.5 text-[15px] font-semibold text-white">Browse agents</Link>
         </div>
       </div>
 
       {/* ===== Footer ===== */}
-      <div className="mx-auto flex max-w-5xl flex-col gap-10 px-14 pb-10 pt-14 sm:flex-row sm:justify-between">
-        <div className="max-w-xs">
+      <div className="mx-auto flex max-w-[1180px] flex-col gap-10 px-14 pt-22 pb-10 sm:flex-row sm:justify-between">
+        <div className="max-w-[260px]">
           <div className="mb-3.5 flex items-center gap-2.5">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <circle cx="12" cy="12" r="10" stroke="var(--color-accent-dark)" strokeWidth="1.6" />
-              <path d="M12 7l3.5 2.5-1.3 4.1h-4.4L8.5 9.5 12 7z" fill="var(--color-accent-dark)" />
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" stroke="#0A3A8C" strokeWidth="1.6" />
+              <path d="M12 7l3.5 2.5-1.3 4.1h-4.4L8.5 9.5 12 7z" fill="#0A3A8C" />
             </svg>
-            <span className="font-display text-base font-extrabold tracking-tight">
-              Agent<span className="text-accent-dark">Index</span>
-            </span>
+            <span className="text-[15px] font-extrabold">Agent<span className="text-accent">Index</span></span>
           </div>
-          <p className="text-[13px] leading-relaxed text-muted">
-            The register-verified directory of licensed football agents,
-            across England, Ireland, the Netherlands and Italy. Working
-            name — not a final brand.
+          <p className="text-[13px] leading-[1.6] text-muted">
+            The verified agent-to-agent marketplace — checked against
+            national federation registers. Working name — not a final
+            brand.
           </p>
         </div>
         <div className="flex gap-16">
-          <FooterCol
-            title="Directory"
-            links={[
-              ["Browse agents", "/agents"],
-              ["Open requests", "/requests"],
-              ["Pricing", "/pricing"],
-              ["Dashboard", "/dashboard"],
-            ]}
-          />
-          <FooterCol
-            title="Company"
-            links={[
-              ["About", "#"],
-              ["Contact", "#"],
-              ["Safeguarding policy", "#"],
-            ]}
-          />
+          <FooterCol title="Directory" links={[["Browse agents", "/agents"], ["Open positions", "/requests"], ["Pricing", "/pricing"]]} />
+          <FooterCol title="Company" links={[["About", "#"], ["Contact", "#"], ["Safeguarding policy", "#"]]} />
+          <FooterCol title="Legal" links={[["Terms", "#"], ["Privacy", "#"], ["Data sources", "#"]]} />
         </div>
       </div>
-      <div className="border-t border-line px-14 py-5 text-center text-[12.5px] text-muted">
-        © 2026 AgentIndex. Agent data sourced from the FA, FAI, KNVB and
-        FIGC public registers of licensed football agents.
+      <div className="border-t border-line px-14 py-5.5 text-center text-[12.5px] text-muted">
+        © 2026 AgentIndex. Agent data sourced from national federation
+        registers — FA, KNVB, FIGC and FAI — of licensed football agents.
       </div>
-    </div>
-  );
-}
-
-function StatTile({
-  label,
-  value,
-  border,
-}: {
-  label: string;
-  value: string;
-  border?: boolean;
-}) {
-  return (
-    <div
-      className={`flex flex-1 items-center gap-3.5 px-7 py-6 ${border ? "border-r border-line" : ""}`}
-    >
-      <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-2xl bg-accent-tint">
-        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent-dark)" strokeWidth="1.8">
-          <rect x="3" y="3" width="8" height="8" rx="2" />
-          <rect x="13" y="3" width="8" height="8" rx="2" />
-          <rect x="3" y="13" width="8" height="8" rx="2" />
-          <rect x="13" y="13" width="8" height="8" rx="2" />
-        </svg>
-      </div>
-      <div>
-        <div className="font-display text-xl font-extrabold tabular-nums">{value}</div>
-        <div className="text-[12.5px] text-muted">{label}</div>
-      </div>
-    </div>
-  );
-}
-
-function Step({ n, title, body }: { n: number; title: string; body: string }) {
-  return (
-    <div>
-      <div className="mb-4.5 flex h-10 w-10 items-center justify-center rounded-2xl bg-accent-tint font-display text-base font-extrabold text-accent-dark">
-        {n}
-      </div>
-      <h3 className="mb-2 text-[17px] font-bold">{title}</h3>
-      <p className="text-sm leading-relaxed text-muted">{body}</p>
     </div>
   );
 }
@@ -448,7 +384,7 @@ function Step({ n, title, body }: { n: number; title: string; body: string }) {
 function FooterCol({ title, links }: { title: string; links: [string, string][] }) {
   return (
     <div>
-      <div className="mb-3.5 text-[13px] font-bold uppercase tracking-wide text-muted">{title}</div>
+      <div className="mb-3.5 text-[11.5px] font-bold uppercase tracking-[0.08em] text-muted">{title}</div>
       <div className="flex flex-col gap-2.5 text-[13.5px] text-muted">
         {links.map(([label, href]) => (
           <Link key={label} href={href}>{label}</Link>
