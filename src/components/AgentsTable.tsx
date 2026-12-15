@@ -1,7 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+
+const PAGE_SIZE = 20;
 
 type Agent = {
   slug: string;
@@ -30,6 +32,7 @@ export default function AgentsTable({
 }) {
   const [q, setQ] = useState("");
   const [country, setCountry] = useState(initialCountry);
+  const [page, setPage] = useState(1);
 
   const countries = useMemo(
     () => [...new Set(agents.map((a) => a.country).filter(Boolean) as string[])].sort(),
@@ -47,6 +50,17 @@ export default function AgentsTable({
         .includes(needle);
     });
   }, [agents, q, country]);
+
+  // reset to page 1 whenever the result set changes under the user
+  useEffect(() => {
+    setPage(1);
+  }, [q, country]);
+
+  const pageCount = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+  const currentPage = Math.min(page, pageCount);
+  const pageItems = filtered.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE);
+  const rangeStart = filtered.length === 0 ? 0 : (currentPage - 1) * PAGE_SIZE + 1;
+  const rangeEnd = Math.min(currentPage * PAGE_SIZE, filtered.length);
 
   return (
     <>
@@ -84,7 +98,9 @@ export default function AgentsTable({
           ))}
         </select>
         <span className="text-[12.5px] text-muted">
-          {filtered.length} of {agents.length} agents
+          {filtered.length === 0
+            ? "0 of 0 agents"
+            : `${rangeStart}–${rangeEnd} of ${filtered.length} agents`}
         </span>
       </div>
 
@@ -96,12 +112,12 @@ export default function AgentsTable({
           <div>Specialism</div>
           <div />
         </div>
-        {filtered.map((agent, i) => (
+        {pageItems.map((agent, i) => (
           <Link
             key={agent.slug}
             href={`/agents/${agent.slug}`}
             className={`flex flex-col gap-2 px-6 py-4 hover:bg-surface sm:grid sm:grid-cols-[2fr_1.2fr_0.9fr_1.4fr_auto] sm:items-center sm:gap-4 ${
-              i < filtered.length - 1 ? "border-b border-line" : ""
+              i < pageItems.length - 1 ? "border-b border-line" : ""
             }`}
           >
             <div className="flex items-center gap-3">
@@ -136,7 +152,69 @@ export default function AgentsTable({
             No agents match &ldquo;{q}&rdquo;.
           </div>
         )}
+        {pageCount > 1 && (
+          <div className="flex items-center justify-between border-t border-line px-6 py-3.5">
+            <span className="text-[12.5px] text-muted">
+              Page <strong className="text-ink">{currentPage}</strong> of{" "}
+              <strong className="text-ink">{pageCount}</strong>
+            </span>
+            <div className="flex items-center gap-1.5">
+              <button
+                type="button"
+                onClick={() => setPage((p) => Math.max(1, p - 1))}
+                disabled={currentPage === 1}
+                className="rounded-full border border-line px-3.5 py-1.5 text-[13px] font-semibold disabled:opacity-40"
+              >
+                Previous
+              </button>
+              {pageNumbers(currentPage, pageCount).map((n, i) =>
+                n === "…" ? (
+                  <span key={`ellipsis-${i}`} className="px-1 text-[13px] text-muted">
+                    …
+                  </span>
+                ) : (
+                  <button
+                    key={n}
+                    type="button"
+                    onClick={() => setPage(n)}
+                    className={`h-8 w-8 rounded-full text-[13px] font-semibold ${
+                      n === currentPage ? "bg-accent text-ink" : "text-muted hover:bg-surface"
+                    }`}
+                  >
+                    {n}
+                  </button>
+                )
+              )}
+              <button
+                type="button"
+                onClick={() => setPage((p) => Math.min(pageCount, p + 1))}
+                disabled={currentPage === pageCount}
+                className="rounded-full border border-line px-3.5 py-1.5 text-[13px] font-semibold disabled:opacity-40"
+              >
+                Next
+              </button>
+            </div>
+          </div>
+        )}
       </div>
     </>
   );
+}
+
+function pageNumbers(current: number, total: number): (number | "…")[] {
+  const delta = 1;
+  const pages: (number | "…")[] = [];
+  const start = Math.max(1, current - delta);
+  const end = Math.min(total, current + delta);
+
+  if (start > 1) {
+    pages.push(1);
+    if (start > 2) pages.push("…");
+  }
+  for (let i = start; i <= end; i++) pages.push(i);
+  if (end < total) {
+    if (end < total - 1) pages.push("…");
+    pages.push(total);
+  }
+  return pages;
 }
