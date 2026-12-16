@@ -21,6 +21,7 @@ export type EligibleClient = {
   name: string;
   position: string | null;
   age: number | null;
+  availability: string | null;
 };
 
 export type MyProposal = { request_id: string; client_id: string };
@@ -64,7 +65,7 @@ export default async function RequestsPage() {
   if (isAgent && orgName) {
     const { data: clients } = await supabase
       .from("agency_clients")
-      .select("id, name, position, age")
+      .select("id, name, position, age, availability")
       .ilike("agency", orgName.trim())
       .eq("kind", "player")
       .gte("age", 18)
@@ -109,6 +110,10 @@ export default async function RequestsPage() {
         clients aged 18 or over can be proposed. Your 18+ clients can also
         see open positions and flag interest on their own personal link
         (find it on your agency page) — proposing them is always your call.
+      </p>
+      <p className="mt-2 max-w-2xl text-[13px] font-semibold text-accent-dark">
+        No other agent can propose a player on your roster — the platform
+        checks every proposal against the agency on record before it goes through.
       </p>
 
       <RequestsBoard

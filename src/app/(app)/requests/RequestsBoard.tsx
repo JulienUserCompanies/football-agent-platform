@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import type { OpenRequestRow, EligibleClient, MyProposal, IncomingInterest } from "./page";
+import { AVAILABILITY_LABEL } from "@/components/AvailabilityBadge";
 
 async function safeJson(res: Response): Promise<{ data: Record<string, unknown> }> {
   const text = await res.text();
@@ -332,6 +333,7 @@ function ProposeForm({
           return (
             <option key={c.id} value={c.id} disabled={already}>
               {c.name} {c.position ? `— ${c.position}` : ""} {c.age ? `(${c.age})` : ""}
+              {c.availability ? ` · ${AVAILABILITY_LABEL[c.availability] ?? c.availability}` : ""}
               {already ? " — already proposed" : ""}
             </option>
           );

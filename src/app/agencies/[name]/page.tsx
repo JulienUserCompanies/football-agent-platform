@@ -4,6 +4,7 @@ import { createClient } from "@/lib/supabase/server";
 import ClubsMapLoader from "@/components/ClubsMapLoader";
 import type { ClubMarker } from "@/components/ClubsMap";
 import CopyPortalLinkButton from "./CopyPortalLinkButton";
+import AvailabilityPicker, { AvailabilityPill } from "@/components/AvailabilityBadge";
 
 type ClientRow = {
   id: string;
@@ -16,6 +17,7 @@ type ClientRow = {
   market_value_eur: number | null;
   photo_url: string | null;
   profile_url: string | null;
+  availability: string | null;
   clubs: { id: string; name: string; badge_url: string | null; latitude: number | null; longitude: number | null } | null;
 };
 
@@ -53,7 +55,7 @@ export default async function AgencyPage({ params }: { params: Promise<{ name: s
   const { data: rows } = await supabase
     .from("agency_clients")
     .select(
-      "id, kind, name, position, nationalities, age, contract_until, market_value_eur, photo_url, profile_url, clubs:club_id (id, name, badge_url, latitude, longitude)"
+      "id, kind, name, position, nationalities, age, contract_until, market_value_eur, photo_url, profile_url, availability, clubs:club_id (id, name, badge_url, latitude, longitude)"
     )
     .eq("agency", agency)
     .order("market_value_eur", { ascending: false, nullsFirst: false });
@@ -186,7 +188,13 @@ export default async function AgencyPage({ params }: { params: Promise<{ name: s
           them directly so they can see open positions and flag interest to you.
         </p>
       )}
-      <RosterTable rows={players} showValue portalLinkByClientId={isOwnerAgent ? portalLinkByClientId : undefined} />
+      <RosterTable
+        rows={players}
+        showValue
+        showAvailability
+        editableAvailability={isOwnerAgent}
+        portalLinkByClientId={isOwnerAgent ? portalLinkByClientId : undefined}
+      />
 
       {coaches.length > 0 && (
         <>
@@ -210,10 +218,14 @@ function StatTile({ label, value }: { label: string; value: string }) {
 function RosterTable({
   rows,
   showValue,
+  showAvailability,
+  editableAvailability,
   portalLinkByClientId,
 }: {
   rows: ClientRow[];
   showValue: boolean;
+  showAvailability?: boolean;
+  editableAvailability?: boolean;
   portalLinkByClientId?: Map<string, string>;
 }) {
   return (
@@ -228,6 +240,7 @@ function RosterTable({
             <th className="px-4 py-2">Club</th>
             <th className="px-4 py-2">Contract</th>
             {showValue && <th className="px-4 py-2">Value</th>}
+            {showAvailability && <th className="px-4 py-2">Availability</th>}
             {portalLinkByClientId && <th className="px-4 py-2">Player link</th>}
           </tr>
         </thead>
@@ -257,6 +270,15 @@ function RosterTable({
               </td>
               <td className="px-4 py-2 text-muted">{r.contract_until ?? "—"}</td>
               {showValue && <td className="px-4 py-2 font-semibold">{formatValue(r.market_value_eur)}</td>}
+              {showAvailability && (
+                <td className="px-4 py-2">
+                  {editableAvailability ? (
+                    <AvailabilityPicker clientId={r.id} initialValue={r.availability} />
+                  ) : (
+                    <AvailabilityPill value={r.availability} />
+                  )}
+                </td>
+              )}
               {portalLinkByClientId && (
                 <td className="px-4 py-2">
                   {portalLinkByClientId.has(r.id) ? (
