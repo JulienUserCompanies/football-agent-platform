@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { NewsletterSignup } from "./NewsletterSignup";
 
 export function PublicFooter() {
   return (
@@ -12,11 +13,15 @@ export function PublicFooter() {
             </svg>
             <span className="text-[15px] font-extrabold">Agent<span className="text-accent">Index</span></span>
           </div>
-          <p className="text-[13px] leading-[1.6] text-muted">
+          <p className="mb-5 text-[13px] leading-[1.6] text-muted">
             The verified agent-to-agent marketplace — checked against
             national federation registers. Working name — not a final
             brand.
           </p>
+          <div className="mb-1.5 text-[11.5px] font-bold uppercase tracking-[0.08em] text-muted">
+            Stay in the loop
+          </div>
+          <NewsletterSignup />
         </div>
         <div className="flex flex-wrap gap-x-16 gap-y-10">
           <FooterCol
@@ -31,6 +36,7 @@ export function PublicFooter() {
             title="Company"
             links={[
               ["About", "/about"],
+              ["Blog", "/blog"],
               ["Contact", "/contact"],
               ["Trust & Safety", "/trust-safety"],
               ["Safeguarding policy", "/safeguarding"],

@@ -6,6 +6,9 @@ const TABS: [string, string][] = [
   ["Requests board", "/admin/requests"],
   ["Player listings", "/admin/players"],
   ["Agent claims", "/admin/agent-claims"],
+  ["Messages", "/admin/messages"],
+  ["Newsletter", "/admin/newsletter"],
+  ["Blog", "/admin/blog"],
 ];
 
 export function AdminNav({ active }: { active: string }) {
