@@ -376,14 +376,14 @@ function Sparkline({ points }: { points: number[] }) {
 
   return (
     <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`} className="overflow-visible">
-      <path d={path} fill="none" stroke="var(--color-accent-dark, #0A3A8C)" strokeWidth={2} />
+      <path d={path} fill="none" stroke="var(--color-accent-dark, #0A131A)" strokeWidth={2} />
       {points.map((p, i) => (
         <circle
           key={i}
           cx={i * step}
           cy={height - ((p - min) / range) * height}
           r={2.5}
-          fill="var(--color-accent-dark, #0A3A8C)"
+          fill="var(--color-accent-dark, #0A131A)"
         />
       ))}
     </svg>

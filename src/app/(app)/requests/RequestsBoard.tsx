@@ -349,7 +349,7 @@ function ProposeForm({
         <button
           type="submit"
           disabled={status === "saving"}
-          className="rounded-[10px] bg-accent px-5 py-2.5 text-[13.5px] font-bold text-ink disabled:opacity-40"
+          className="rounded-full bg-accent px-5.5 py-2.5 text-[13.5px] font-bold text-ink disabled:opacity-40"
         >
           {status === "saving" ? "Sending…" : "Send proposal"}
         </button>
@@ -450,7 +450,7 @@ function PostForm({ onPosted, onClose }: { onPosted: () => void; onClose: () => 
         <button
           type="submit"
           disabled={status === "saving"}
-          className="rounded-[10px] bg-accent px-6 py-3 text-[14.5px] font-bold text-ink disabled:opacity-40"
+          className="rounded-full bg-accent px-6 py-3 text-[14.5px] font-bold text-ink disabled:opacity-40"
         >
           {status === "saving" ? "Posting…" : "Post position"}
         </button>

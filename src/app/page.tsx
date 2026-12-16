@@ -21,7 +21,7 @@ function Chip({ children }: { children: React.ReactNode }) {
   );
 }
 
-const AVATAR_COLORS = ["#0A3A8C", "#1B4F91", "#14336B"];
+const AVATAR_COLORS = ["#0A131A", "#2F8766", "#4F5B66"];
 
 export default async function HomePage() {
   const supabase = await createClient();
@@ -60,8 +60,8 @@ export default async function HomePage() {
       <div className="sticky top-0 z-20 flex items-center justify-between border-b border-line bg-white/80 px-14 py-4 backdrop-blur-md">
         <div className="flex items-center gap-2.5">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <circle cx="12" cy="12" r="10" stroke="#0A3A8C" strokeWidth="1.6" />
-            <path d="M12 7l3.5 2.5-1.3 4.1h-4.4L8.5 9.5 12 7z" fill="#0A3A8C" />
+            <circle cx="12" cy="12" r="10" stroke="#0A131A" strokeWidth="1.6" />
+            <path d="M12 7l3.5 2.5-1.3 4.1h-4.4L8.5 9.5 12 7z" fill="#0A131A" />
           </svg>
           <span className="text-[16.5px] font-extrabold tracking-tight">
             Agent<span className="text-accent">Index</span>
@@ -399,8 +399,8 @@ export default async function HomePage() {
         <div className="max-w-[260px]">
           <div className="mb-3.5 flex items-center gap-2.5">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <circle cx="12" cy="12" r="10" stroke="#0A3A8C" strokeWidth="1.6" />
-              <path d="M12 7l3.5 2.5-1.3 4.1h-4.4L8.5 9.5 12 7z" fill="#0A3A8C" />
+              <circle cx="12" cy="12" r="10" stroke="#0A131A" strokeWidth="1.6" />
+              <path d="M12 7l3.5 2.5-1.3 4.1h-4.4L8.5 9.5 12 7z" fill="#0A131A" />
             </svg>
             <span className="text-[15px] font-extrabold">Agent<span className="text-accent">Index</span></span>
           </div>

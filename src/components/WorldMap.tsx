@@ -34,7 +34,7 @@ function badgeIcon(url: string | null) {
   if (!url) return new L.Icon.Default();
   return L.divIcon({
     className: "club-badge-marker",
-    html: `<div style="width:26px;height:26px;border-radius:50%;background:#fff;border:2px solid var(--color-accent-dark,#0A3A8C);box-shadow:0 1px 4px rgba(0,0,0,0.35);display:flex;align-items:center;justify-content:center;overflow:hidden;"><img src="${url}" style="width:17px;height:17px;object-fit:contain;" /></div>`,
+    html: `<div style="width:26px;height:26px;border-radius:50%;background:#fff;border:2px solid var(--color-accent-dark,#0A131A);box-shadow:0 1px 4px rgba(0,0,0,0.35);display:flex;align-items:center;justify-content:center;overflow:hidden;"><img src="${url}" style="width:17px;height:17px;object-fit:contain;" /></div>`,
     iconSize: [26, 26],
     iconAnchor: [13, 13],
     popupAnchor: [0, -13],
@@ -63,9 +63,9 @@ export default function WorldMap({
             center={[c.lat, c.lng]}
             radius={countryRadius(c.count, maxCount)}
             pathOptions={{
-              color: "#0A3A8C",
+              color: "#0A131A",
               weight: 1.5,
-              fillColor: "#0A66FF",
+              fillColor: "#7CD8BA",
               fillOpacity: 0.45,
             }}
           >

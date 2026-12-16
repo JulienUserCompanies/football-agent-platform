@@ -34,7 +34,7 @@ export default async function AccountPage() {
       <div className="mb-1 text-[13px] font-semibold text-muted">
         Home / <span className="text-ink">Your account</span>
       </div>
-      <h1 className="font-display text-2xl font-extrabold">Your account</h1>
+      <h1 className="font-display text-[26px] font-extrabold tracking-[-0.015em]">Your account</h1>
 
       <div className="mt-6 grid grid-cols-1 gap-5 lg:grid-cols-2">
         <div className="rounded-2xl border border-line bg-white p-6.5">
@@ -90,10 +90,10 @@ export default async function AccountPage() {
                 )}
               </dl>
               <div className="mt-5 flex gap-3">
-                <button className="rounded-[10px] border border-line px-4 py-2 text-[13.5px] font-semibold">
+                <button className="rounded-full border border-line px-4.5 py-2.5 text-[13.5px] font-semibold">
                   Manage billing
                 </button>
-                <button className="rounded-[10px] border border-line px-4 py-2 text-[13.5px] font-semibold text-muted">
+                <button className="rounded-full border border-line px-4.5 py-2.5 text-[13.5px] font-semibold text-muted">
                   Cancel subscription
                 </button>
               </div>

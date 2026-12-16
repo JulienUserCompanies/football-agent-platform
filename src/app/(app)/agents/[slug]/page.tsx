@@ -57,7 +57,7 @@ export default async function AgentDetailPage({
             {initials(agent.name)}
           </div>
           <div>
-            <h1 className="mb-2 font-display text-2xl font-extrabold">{agent.name}</h1>
+            <h1 className="mb-2 font-display text-[26px] font-extrabold tracking-[-0.015em]">{agent.name}</h1>
             <div className="mb-2.5 text-sm text-muted">
               {agent.agency ?? "Independent"}
               {agent.country ? ` · ${agent.country}` : ""}

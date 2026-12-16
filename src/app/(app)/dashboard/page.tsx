@@ -1,9 +1,9 @@
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 
-const CHART_COLORS = ["#0A3A8C", "#4F8EFF", "#14336B", "#BBD3F7", "#0A66FF", "#7FB2FF"];
+const CHART_COLORS = ["#0A131A", "#7CD8BA", "#4F5B66", "#2F8766", "#AEB4C4", "#0F766E"];
 
-const AVATAR_COLORS = ["#0A3A8C", "#1B4F91", "#14336B"];
+const AVATAR_COLORS = ["#0A131A", "#2F8766", "#4F5B66"];
 
 export default async function DashboardPage() {
   const supabase = await createClient();
