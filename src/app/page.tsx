@@ -176,25 +176,37 @@ export default async function HomePage() {
 
       {/* ===== Personas ===== */}
       <div className="mx-auto max-w-[1180px] px-14 pt-22">
-        <div className="grid grid-cols-1 gap-px overflow-hidden rounded-[22px] border border-line bg-line md:grid-cols-3">
-          <div className="bg-white p-9">
-            <div className="mb-3 text-[12.5px] font-bold tracking-[0.08em] uppercase text-accent-dark">Sporting director</div>
-            <p className="text-[16.5px] font-semibold leading-[1.5] text-ink">
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
+          <div className="rounded-[20px] border border-line bg-white p-8.5 shadow-[0_1px_2px_rgba(16,24,40,.04),0_1px_3px_rgba(16,24,40,.06)]">
+            <div className="mb-5 flex h-11 w-11 items-center justify-center rounded-[13px] bg-accent-tint">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent-dark)" strokeWidth="1.8"><rect x="4" y="3" width="16" height="18" rx="2.5" /><path d="M9 3v2a1 1 0 001 1h4a1 1 0 001-1V3" /><path d="M8 11h8M8 15h5" /></svg>
+            </div>
+            <div className="mb-2.5 text-[12.5px] font-bold tracking-[0.08em] uppercase text-accent-dark">Sporting director</div>
+            <h3 className="mb-2 text-[17.5px] font-extrabold tracking-[-0.012em] text-ink">Call agents you&rsquo;ve already checked.</h3>
+            <p className="text-[14.5px] leading-[1.55] text-muted">
               See every licensed agent before you pick up the phone, and let
               your own agents pitch straight into the positions you&rsquo;re
               trying to fill.
             </p>
           </div>
-          <div className="bg-white p-9">
-            <div className="mb-3 text-[12.5px] font-bold tracking-[0.08em] uppercase text-accent-dark">Head of recruitment</div>
-            <p className="text-[16.5px] font-semibold leading-[1.5] text-ink">
+          <div className="rounded-[20px] border border-line bg-white p-8.5 shadow-[0_1px_2px_rgba(16,24,40,.04),0_1px_3px_rgba(16,24,40,.06)]">
+            <div className="mb-5 flex h-11 w-11 items-center justify-center rounded-[13px] bg-accent-tint">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent-dark)" strokeWidth="1.8"><circle cx="11" cy="11" r="7" /><path d="M21 21l-4.3-4.3" /></svg>
+            </div>
+            <div className="mb-2.5 text-[12.5px] font-bold tracking-[0.08em] uppercase text-accent-dark">Head of recruitment</div>
+            <h3 className="mb-2 text-[17.5px] font-extrabold tracking-[-0.012em] text-ink">See the whole board, not the loudest agent.</h3>
+            <p className="text-[14.5px] leading-[1.55] text-muted">
               Uncover the players actually available on the board — not just
               the ones agents push hardest.
             </p>
           </div>
-          <div className="bg-white p-9">
-            <div className="mb-3 text-[12.5px] font-bold tracking-[0.08em] uppercase text-accent-dark">Agent</div>
-            <p className="text-[16.5px] font-semibold leading-[1.5] text-ink">
+          <div className="rounded-[20px] border border-line bg-white p-8.5 shadow-[0_1px_2px_rgba(16,24,40,.04),0_1px_3px_rgba(16,24,40,.06)]">
+            <div className="mb-5 flex h-11 w-11 items-center justify-center rounded-[13px] bg-accent-tint">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent-dark)" strokeWidth="1.8"><rect x="5" y="10" width="14" height="10" rx="2.5" /><path d="M8 10V7a4 4 0 018 0v3" /></svg>
+            </div>
+            <div className="mb-2.5 text-[12.5px] font-bold tracking-[0.08em] uppercase text-accent-dark">Agent</div>
+            <h3 className="mb-2 text-[17.5px] font-extrabold tracking-[-0.012em] text-ink">Pitch agent to agent, mandate protected.</h3>
+            <p className="text-[14.5px] leading-[1.55] text-muted">
               Pitch your 18+ clients to the agents working the positions you
               want — protected by your mandate, agent to agent.
             </p>
@@ -261,7 +273,7 @@ export default async function HomePage() {
               <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent-dark)" strokeWidth="1.8"><path d="M12 3l8 3v5c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10V6l8-3z" /><path d="M9 12l2 2 4-4" /></svg>
             </div>
             <div className="mb-3 text-[12.5px] font-bold tracking-[0.08em] uppercase text-accent-dark">For clubs &amp; institutions</div>
-            <h3 className="mb-3 text-[27px] font-extrabold tracking-[-0.015em] text-text">Verify before you call.</h3>
+            <h3 className="mb-3 text-[27px] font-extrabold tracking-[-0.015em] text-ink">Verify before you call.</h3>
             <p className="mb-7 max-w-[360px] text-[15px] leading-[1.6] text-muted">
               Every agent is exactly who they say they are — re-checked against
               FA, KNVB, FIGC and FAI. No fakes, no wasted calls.
@@ -293,7 +305,7 @@ export default async function HomePage() {
             <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent-dark)" strokeWidth="1.8"><circle cx="12" cy="8" r="3.4" /><path d="M5 20c0-3.6 3.1-6.2 7-6.2s7 2.6 7 6.2" /></svg>
           </div>
           <div className="mb-3 text-[12.5px] font-bold tracking-[0.08em] uppercase text-accent-dark">For players</div>
-          <h3 className="mb-3 text-[27px] font-extrabold tracking-[-0.015em] text-text">Represented, not exposed.</h3>
+          <h3 className="mb-3 text-[27px] font-extrabold tracking-[-0.015em] text-ink">Represented, not exposed.</h3>
           <p className="mb-7 max-w-[460px] text-[15px] leading-[1.6] text-muted">
             Your agent, your profile, flagged to the right opportunities — never
             listed for public browsing, and your agent decides when to put you
