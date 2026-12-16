@@ -47,43 +47,24 @@ const tiers = [
   },
   {
     id: "player",
-    name: "Player",
-    audience: "For players, 18 or over",
+    name: "Players & Family",
+    audience: "For players (18+) and parents/guardians checking an agent",
     price: "Free, or $4.9/mo",
     blurb:
-      "Get discovered by agents and clubs searching AgentIndex for new players. Free if your Transfermarkt profile checks out; $4.9/month if not.",
-    account: "Player account — must be held by the player, 18 or older.",
+      "Players: get discovered by agents and clubs searching AgentIndex. Free if your Transfermarkt profile checks out; $4.9/month if not. Parents and guardians can use the same free, read-only licence lookup on any agent, whatever the player's age.",
+    account: "Player account (18+) to list yourself, or any signed-in account for read-only lookups.",
     features: [
       "Listed on Browse players",
       "Free with a verified Transfermarkt profile",
       "24–48h review on submission",
       "$4.9/month if no Transfermarkt match",
+      "Free read-only licence lookup for any age",
     ],
     recommended: false,
     cta: "List yourself",
     ctaHref: "/players/join",
     icon: (
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent-dark)" strokeWidth="1.8"><circle cx="12" cy="8" r="4" /><path d="M5 20c0-4.4 3.1-7 7-7s7 2.6 7 7" /><path d="M9 8l2 2 4-4" /></svg>
-    ),
-  },
-  {
-    id: "family_readonly",
-    name: "Players and Family",
-    audience: "For a parent/guardian checking an agent",
-    price: "Free",
-    blurb:
-      "Read-only verified licence data on any agent, for anyone of any age. No messaging or contact features with agents.",
-    account: "Held by a parent or guardian when the player is under 18.",
-    features: [
-      "Licence status for any listed agent",
-      "FA, KNVB, FIGC and FAI registration number",
-      "Minors-authorisation flag",
-    ],
-    recommended: false,
-    cta: "Create free account",
-    ctaHref: "/login",
-    icon: (
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent-dark)" strokeWidth="1.8"><rect x="5" y="10" width="14" height="9" rx="2" /><path d="M8 10V7a4 4 0 018 0v3" /></svg>
     ),
   },
 ];
@@ -109,7 +90,7 @@ export default function PricingPage() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-3">
           {tiers.map((tier) => (
             <div
               key={tier.id}
