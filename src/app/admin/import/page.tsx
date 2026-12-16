@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
+import { AdminNav } from "@/components/AdminNav";
 import ImportClient from "./ImportClient";
 
 export default async function AdminImportPage() {
@@ -39,5 +40,12 @@ export default async function AdminImportPage() {
     );
   }
 
-  return <ImportClient adminEmail={user.email ?? ""} />;
+  return (
+    <>
+      <div className="mx-auto max-w-4xl px-10 pt-9">
+        <AdminNav active="/admin/import" />
+      </div>
+      <ImportClient adminEmail={user.email ?? ""} />
+    </>
+  );
 }

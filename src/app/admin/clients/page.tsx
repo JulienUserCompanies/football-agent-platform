@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
+import { AdminNav } from "@/components/AdminNav";
 import ClientsImportClient from "./ClientsImportClient";
 import CallupLogger from "./CallupLogger";
 
@@ -49,6 +50,9 @@ export default async function AdminClientsPage() {
 
   return (
     <>
+      <div className="mx-auto max-w-4xl px-10 pt-9">
+        <AdminNav active="/admin/clients" />
+      </div>
       <ClientsImportClient adminEmail={user.email ?? ""} />
       <CallupLogger clients={youthClients ?? []} />
     </>
