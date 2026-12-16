@@ -37,28 +37,32 @@ export default function TermsPage() {
         <p>
           You need an account to see licence status, minors-authorisation,
           or any gated data. Account types include player/family
-          (read-only), agent and institutional. You&rsquo;re responsible
-          for keeping your account credentials secure and for what happens
-          under your account.
+          (read-only), agent, institutional, and player (self-listing).
+          You&rsquo;re responsible for keeping your account credentials
+          secure and for what happens under your account.
         </p>
         <p>
           A player/family account must be held by the player themselves if
           they are 18 or older, or by a parent or guardian on behalf of a
-          player under 18.
+          player under 18. A self-listing player account may only be opened
+          and used by a player who is themselves 18 or older — we don&rsquo;t
+          accept self-listings on behalf of a minor under any circumstances.
         </p>
       </PolicySection>
 
       <PolicySection title="4. Subscriptions & billing">
         <p>
-          Institutional access is organised into subscription tiers
-          described on our{" "}
+          Institutional and agent accounts are free — there is no paid tier
+          for clubs, academies or agents. A self-listing player account is
+          free if their Transfermarkt profile is submitted and verified by
+          us; otherwise, or if we can&rsquo;t verify it, a $4.9/month
+          subscription is required to stay listed and discoverable. See our{" "}
           <Link href="/pricing" className="font-semibold text-accent-dark hover:underline">
             Pricing
           </Link>{" "}
-          page. Billing is not yet wired into the product — creating an
-          account currently takes no payment. Once billing is live, this
-          section will describe pricing, renewal, cancellation and refund
-          terms in full.
+          page for details. Billing is not yet wired into a real payment
+          processor — this section will describe renewal, cancellation and
+          refund terms in full once it is.
         </p>
       </PolicySection>
 

@@ -27,6 +27,14 @@ export default async function AccountPage() {
     family_readonly: "Family — read-only access",
     institutional_basic: "Institutional",
     institutional_pro: "Institutional + export",
+    player_listing: "Player listing — $4.9/month",
+  };
+
+  const accountTypeLabel: Record<string, string> = {
+    institutional: "Institutional · free",
+    agent: "Agent · free",
+    player: "Player",
+    family: "Family · read-only",
   };
 
   return (
@@ -45,9 +53,7 @@ export default async function AccountPage() {
             <div>
               <div className="text-[15px] font-bold">{userData.user.email}</div>
               <span className="mt-1 inline-block rounded-full bg-accent-tint px-2.5 py-0.5 text-[11px] font-semibold text-accent-dark">
-                {profile?.account_type === "institutional"
-                  ? "Institutional"
-                  : "Family · read-only"}
+                {accountTypeLabel[profile?.account_type ?? ""] ?? "Account"}
               </span>
             </div>
           </div>
@@ -100,9 +106,17 @@ export default async function AccountPage() {
             </>
           ) : (
             <p className="text-sm text-muted">
-              No subscription yet — billing isn&apos;t wired up. Licence
-              status and minors-authorisation won&apos;t be visible on agent
-              pages until one exists.
+              {profile?.account_type === "player" ? (
+                <>
+                  No listing yet —{" "}
+                  <Link href="/players/join" className="font-bold text-accent-dark">
+                    submit your player profile
+                  </Link>
+                  .
+                </>
+              ) : (
+                "No subscription — and you don't need one. Licence status is free for every signed-in account, and institutional/agent access doesn't require billing either."
+              )}
             </p>
           )}
         </div>
@@ -111,7 +125,9 @@ export default async function AccountPage() {
       <div className="mt-5 rounded-[14px] bg-accent-tint px-6 py-4 text-[12.5px] leading-relaxed text-accent-dark">
         {profile?.account_type === "family"
           ? "This account is for a parent or guardian checking an agent on a player's behalf. No tier includes messaging or introductions — it's a verification lookup, not a marketplace."
-          : "Institutional access is a verification lookup, not a marketplace — it does not facilitate contact with anyone under 18."}
+          : profile?.account_type === "player"
+          ? "Listing yourself is opt-in and never required — only you decide whether you're discoverable, and only 18+ players can list at all."
+          : "Institutional and agent access is free and doesn't facilitate contact with anyone under 18 — it's a verification lookup, not a marketplace."}
       </div>
 
       <div className="mt-5 rounded-2xl border border-line bg-white p-6.5">

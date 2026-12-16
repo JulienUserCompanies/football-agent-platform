@@ -45,11 +45,22 @@ export default function SafeguardingPage() {
 
       <PolicySection title="Gated roster data">
         <p>
-          Represented-player rosters are gated behind institutional
-          subscriptions or the agency&rsquo;s own account, not shown to the
-          general public. This is deliberate: it keeps a searchable,
-          browsable list of young players from existing anywhere on the open
-          internet by way of this site.
+          Agency-entered represented-player rosters are gated to free
+          institutional accounts or the agency&rsquo;s own account, not
+          shown to the general public. This is deliberate: it keeps a
+          searchable, browsable list of young players from existing anywhere
+          on the open internet by way of this site.
+        </p>
+      </PolicySection>
+
+      <PolicySection title="Player self-listing is 18+ only">
+        <p>
+          Separately, a player can choose to list their own profile so
+          agents and clubs can find them. This is opt-in, by the player
+          themselves, and restricted to adults: the system enforces 18+ at
+          signup, and nobody under 18 can create or appear in a self-listed
+          player profile, regardless of what any agency roster says
+          elsewhere.
         </p>
       </PolicySection>
 

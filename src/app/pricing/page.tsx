@@ -4,11 +4,75 @@ import { PublicFooter } from "@/components/PublicFooter";
 
 const tiers = [
   {
+    id: "institutional",
+    name: "Institutional",
+    audience: "For clubs, academies and agencies",
+    price: "Free",
+    blurb:
+      "Full search and filtering across every listed agent, plus represented-player rosters — no payment required.",
+    account: "Organisation account.",
+    features: [
+      "Unlimited directory search and filtering",
+      "Filter by region, specialism and licence status",
+      "Full represented-player roster access",
+      "World map of represented clubs",
+    ],
+    recommended: true,
+    cta: "Create free account",
+    ctaHref: "/login",
+    icon: (
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent-dark)" strokeWidth="1.8"><rect x="4" y="3" width="16" height="18" rx="2" /><path d="M8 8h2M8 12h2M8 16h2M14 8h2M14 12h2M14 16h2" /></svg>
+    ),
+  },
+  {
+    id: "agent",
+    name: "Agent",
+    audience: "For football agents",
+    price: "Free",
+    blurb:
+      "A free, accurate listing checked against federation data, plus the requests board — post positions and propose your own clients.",
+    account: "Agency account.",
+    features: [
+      "Federation-checked licence listing",
+      "Post and respond to open positions",
+      "Propose your own 18+ clients",
+      "Claim your auto-created profile",
+    ],
+    recommended: false,
+    cta: "Create free account",
+    ctaHref: "/login",
+    icon: (
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent-dark)" strokeWidth="1.8"><circle cx="12" cy="8" r="4" /><path d="M4 20c0-4.4 3.6-7 8-7s8 2.6 8 7" /></svg>
+    ),
+  },
+  {
+    id: "player",
+    name: "Player",
+    audience: "For players, 18 or over",
+    price: "Free, or $4.9/mo",
+    blurb:
+      "Get discovered by agents and clubs searching AgentIndex for new players. Free if your Transfermarkt profile checks out; $4.9/month if not.",
+    account: "Player account — must be held by the player, 18 or older.",
+    features: [
+      "Listed on Browse players",
+      "Free with a verified Transfermarkt profile",
+      "24–48h review on submission",
+      "$4.9/month if no Transfermarkt match",
+    ],
+    recommended: false,
+    cta: "List yourself",
+    ctaHref: "/players/join",
+    icon: (
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent-dark)" strokeWidth="1.8"><circle cx="12" cy="8" r="4" /><path d="M5 20c0-4.4 3.1-7 7-7s7 2.6 7 7" /><path d="M9 8l2 2 4-4" /></svg>
+    ),
+  },
+  {
     id: "family_readonly",
     name: "Players and Family",
-    audience: "For players and parents/guardians",
+    audience: "For a parent/guardian checking an agent",
+    price: "Free",
     blurb:
-      "Read-only verified data on any agent, for anyone of any age. No messaging or contact features with agents.",
+      "Read-only verified licence data on any agent, for anyone of any age. No messaging or contact features with agents.",
     account: "Held by a parent or guardian when the player is under 18.",
     features: [
       "Licence status for any listed agent",
@@ -16,37 +80,10 @@ const tiers = [
       "Minors-authorisation flag",
     ],
     recommended: false,
+    cta: "Create free account",
+    ctaHref: "/login",
     icon: (
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent-dark)" strokeWidth="1.8"><circle cx="12" cy="8" r="4" /><path d="M4 20c0-4.4 3.6-7 8-7s8 2.6 8 7" /></svg>
-    ),
-  },
-  {
-    id: "institutional_basic",
-    name: "Institutional",
-    audience: "For clubs, academies and agencies",
-    blurb:
-      "Full search and filtering across every listed agent, for organisations that need to find the right agent fast.",
-    account: "Organisation account.",
-    features: [
-      "Unlimited directory search and filtering",
-      "Filter by region, specialism and licence status",
-      "Minors-authorisation filter",
-    ],
-    recommended: true,
-    icon: (
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent-dark)" strokeWidth="1.8"><rect x="4" y="3" width="16" height="18" rx="2" /><path d="M8 8h2M8 12h2M8 16h2M14 8h2M14 12h2M14 16h2" /></svg>
-    ),
-  },
-  {
-    id: "institutional_pro",
-    name: "Institutional + export",
-    audience: "For clubs, academies and agencies",
-    blurb: "Everything in Institutional, built for teams that need the data outside the platform too.",
-    account: "Organisation account.",
-    features: ["Everything in Institutional", "CSV export", "API access"],
-    recommended: false,
-    icon: (
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent-dark)" strokeWidth="1.8"><rect x="4" y="3" width="16" height="18" rx="2" /><path d="M12 10v6M9 13l3 3 3-3" /></svg>
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent-dark)" strokeWidth="1.8"><rect x="5" y="10" width="14" height="9" rx="2" /><path d="M8 10V7a4 4 0 018 0v3" /></svg>
     ),
   },
 ];
@@ -60,16 +97,19 @@ export default function PricingPage() {
         <div className="mx-auto mb-14 max-w-xl text-center">
           <div className="mb-2.5 text-[12.5px] font-bold tracking-[0.08em] uppercase text-accent-dark">Pricing</div>
           <h1 className="mb-3.5 font-display text-[34px] font-extrabold tracking-[-0.02em]">
-            One register, priced for who&rsquo;s using it.
+            Free for clubs and agents. Players opt in.
           </h1>
           <p className="text-[15.5px] leading-[1.55] text-muted">
-            Pricing is not yet set — this page lists what each tier includes.
-            Billing isn&apos;t wired up yet, so creating an account below
-            takes no payment.
+            Institutional and agent access is free, full stop. The only
+            tier that can involve a fee is a player choosing to list
+            themselves — and even that&rsquo;s free with a verified
+            Transfermarkt profile. Billing isn&apos;t wired up to a real
+            payment processor yet, so nothing below takes an actual
+            payment today.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-3">
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {tiers.map((tier) => (
             <div
               key={tier.id}
@@ -87,10 +127,11 @@ export default function PricingPage() {
               </div>
               <h2 className="font-display text-[19px] font-extrabold tracking-[-0.01em]">{tier.name}</h2>
               <p className="mt-1 text-[12.5px] text-muted">{tier.audience}</p>
-              <p className="mt-4 text-[14.5px] leading-[1.55] text-ink">{tier.blurb}</p>
+              <p className="mt-2.5 text-[15px] font-bold text-accent-dark">{tier.price}</p>
+              <p className="mt-3 text-[13.5px] leading-[1.5] text-ink">{tier.blurb}</p>
               <ul className="mt-5 flex flex-col gap-2.5">
                 {tier.features.map((feature) => (
-                  <li key={feature} className="flex items-start gap-2.5 text-[13.5px] leading-[1.4] text-ink">
+                  <li key={feature} className="flex items-start gap-2.5 text-[13px] leading-[1.4] text-ink">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent-dark)" strokeWidth="2.2" className="mt-0.5 flex-shrink-0"><path d="M5 12.5l4.5 4.5L19 7" /></svg>
                     {feature}
                   </li>
@@ -98,14 +139,14 @@ export default function PricingPage() {
               </ul>
               <p className="mt-5 text-[12px] text-muted">{tier.account}</p>
               <Link
-                href="/login"
+                href={tier.ctaHref}
                 className={`mt-7 inline-block rounded-full px-5 py-3 text-center text-[14px] font-bold ${
                   tier.recommended
                     ? "bg-accent text-ink"
                     : "border border-line bg-white text-ink"
                 }`}
               >
-                Create account
+                {tier.cta}
               </Link>
             </div>
           ))}

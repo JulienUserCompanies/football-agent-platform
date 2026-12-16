@@ -19,8 +19,8 @@ export default function PrivacyPage() {
       <PolicySection title="1. What we collect">
         <p>
           <strong className="text-ink">Account data</strong>: email,
-          account type (player/family, agent or institutional), and
-          organisation name where relevant.
+          account type (player/family, agent, institutional, or
+          self-listing player), and organisation name where relevant.
         </p>
         <p>
           <strong className="text-ink">Agent &amp; licence data</strong>:
@@ -32,9 +32,15 @@ export default function PrivacyPage() {
           .
         </p>
         <p>
-          <strong className="text-ink">Roster data</strong>: for
+          <strong className="text-ink">Roster data</strong>: for free
           institutional and agent accounts, represented-player and -coach
-          records entered by agencies, gated by subscription tier.
+          records entered by agencies.
+        </p>
+        <p>
+          <strong className="text-ink">Self-listed player data</strong>:
+          submitted directly by a player who is 18 or older and has chosen
+          to list themselves — name, position, age, nationality, current
+          club, and optionally a Transfermarkt profile link.
         </p>
         <p>
           <strong className="text-ink">Usage data</strong>: basic product
@@ -57,9 +63,12 @@ export default function PrivacyPage() {
         <p>
           Base directory listings (agent name, agency, country, region,
           specialism) are visible to any signed-in account. Licence status
-          and minors-authorisation require a free account. Represented-player
-          and -coach roster detail is visible only to institutional
-          subscribers and to the agency that owns the record — see{" "}
+          and minors-authorisation are free for any signed-in account.
+          Represented-player and -coach roster detail is visible only to
+          free institutional accounts and to the agency that owns the
+          record. Self-listed player profiles are visible to any signed-in
+          account once the player has opted in and been verified or
+          subscribed — see{" "}
           <Link href="/trust-safety" className="font-semibold text-accent-dark hover:underline">
             Trust &amp; Safety
           </Link>

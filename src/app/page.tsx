@@ -9,7 +9,7 @@ function LockBadge() {
         <rect x="5" y="10" width="14" height="9" rx="2" />
         <path d="M8 10V7a4 4 0 018 0v3" />
       </svg>
-      Locked &middot; subscribers only
+      Locked &middot; institutional accounts
     </span>
   );
 }
@@ -367,11 +367,12 @@ export default async function HomePage() {
           <div>
             <h3 className="mb-2 text-[18px] font-extrabold tracking-[-0.01em]">What AgentIndex doesn&rsquo;t do</h3>
             <p className="max-w-[880px] text-[14.5px] leading-[1.65] text-muted">
-              AgentIndex doesn&rsquo;t list player profiles for public
-              browsing and never facilitates contact with anyone under 18.
-              Open positions are agent-to-agent only, only 18+ clients can
-              be proposed, and a club&rsquo;s identity is never asked for or
-              stored.
+              AgentIndex never lists anyone under 18, and never facilitates
+              contact with a minor. Agency-entered rosters stay gated to
+              institutional accounts; the only players browsable by anyone
+              are 18+ players who chose to list themselves. Open positions
+              are agent-to-agent only, only 18+ clients can be proposed, and
+              a club&rsquo;s identity is never asked for or stored.
             </p>
           </div>
         </div>

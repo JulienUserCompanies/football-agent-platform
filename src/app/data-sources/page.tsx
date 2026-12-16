@@ -38,14 +38,29 @@ export default function DataSourcesPage() {
       <PolicySection title="What's gated">
         <p>
           Represented-player and -coach rosters, including names and market
-          detail, are gated behind an institutional subscription or the
-          agency&rsquo;s own account. Aggregate figures — how many clients,
+          detail, are gated to free institutional accounts or the
+          agency&rsquo;s own account — no payment required. Aggregate figures — how many clients,
           which clubs — stay visible publicly without exposing the
           individual roster. See{" "}
           <Link href="/trust-safety" className="font-semibold text-accent-dark hover:underline">
             Trust &amp; Safety
           </Link>{" "}
           for why.
+        </p>
+      </PolicySection>
+
+      <PolicySection title="Player listings">
+        <p>
+          Player profiles on{" "}
+          <Link href="/players" className="font-semibold text-accent-dark hover:underline">
+            Browse players
+          </Link>{" "}
+          are self-submitted by the player, 18 or older, who chose to list
+          themselves — never scraped or entered by anyone else. A
+          Transfermarkt-linked submission is checked by hand against the
+          player&rsquo;s stated details before it goes live for free;
+          without a verified Transfermarkt profile, a listing requires a
+          paid subscription instead.
         </p>
       </PolicySection>
 

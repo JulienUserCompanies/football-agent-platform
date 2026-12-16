@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 
 type Mode = "sign-in" | "sign-up";
-type AccountType = "family" | "institutional" | "agent";
+type AccountType = "family" | "institutional" | "agent" | "player";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -60,7 +60,7 @@ export default function LoginPage() {
     if (!data.session) {
       setMessage("Check your email to confirm your account before signing in.");
     } else {
-      router.push("/account");
+      router.push(accountType === "player" ? "/players/join" : "/account");
       router.refresh();
     }
   }
@@ -102,8 +102,8 @@ export default function LoginPage() {
               {mode === "sign-up" ? "Create your account" : "Sign in"}
             </h1>
             <p className="text-sm text-muted">
-              Browse the directory for free. Subscribe anytime to unlock
-              verification.
+              Institutional and agent accounts are free. Licence checks are
+              free for everyone. Only player listings can involve a fee.
             </p>
           </div>
 
@@ -118,19 +118,25 @@ export default function LoginPage() {
                     active={accountType === "institutional"}
                     onClick={() => setAccountType("institutional")}
                     title="Institutional"
-                    subtitle="Club, academy, agency or compliance team"
+                    subtitle="Free. Club, academy, agency or compliance team — full roster access"
                   />
                   <RadioCard
                     active={accountType === "family"}
                     onClick={() => setAccountType("family")}
                     title="Players and Family"
-                    subtitle="Read-only access for a parent or guardian checking an agent on a player's behalf"
+                    subtitle="Free, read-only — check an agent's licence status on a player's behalf"
+                  />
+                  <RadioCard
+                    active={accountType === "player"}
+                    onClick={() => setAccountType("player")}
+                    title="Player — get listed"
+                    subtitle="18+ only. List yourself so agents and clubs can find you — free with a verified Transfermarkt profile, or $4.9/month"
                   />
                   <RadioCard
                     active={accountType === "agent"}
                     onClick={() => setAccountType("agent")}
                     title="Agent"
-                    subtitle="Post open positions and propose your own 18+ clients against other agents' requests"
+                    subtitle="Free. Post open positions and propose your own 18+ clients against other agents' requests"
                   />
                 </div>
                 <div className="mb-5.5 flex gap-1.5 rounded-[9px] bg-accent-tint px-3 py-2.5 text-xs leading-relaxed text-accent-dark">
@@ -183,9 +189,11 @@ export default function LoginPage() {
           </form>
 
           <p className="mt-4.5 text-center text-[12.5px] leading-relaxed text-muted">
-            AgentIndex does not list player profiles for public browsing and
-            never facilitates contact with anyone under 18. Open positions
-            are agent-to-agent only and never reveal a club&rsquo;s identity.
+            Agency rosters stay gated to institutional accounts — the only
+            browsable players are 18+ players who listed themselves.
+            AgentIndex never lists anyone under 18 or facilitates contact
+            with a minor. Open positions are agent-to-agent only and never
+            reveal a club&rsquo;s identity.
           </p>
         </div>
       </div>

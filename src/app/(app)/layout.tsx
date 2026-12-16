@@ -35,13 +35,13 @@ export default async function AppShellLayout({
         <div className="relative mt-auto rounded-[16px] border border-white/10 bg-white/6 p-4 text-[#D5D6DA]">
           <div className="mb-1 text-[13.5px] font-bold text-white">For clubs &amp; agencies</div>
           <div className="mb-3 text-xs leading-relaxed text-[#9A9CA3]">
-            Filterable, exportable access to every FA-registered agent.
+            Free institutional accounts get full, filterable roster access.
           </div>
           <Link
             href="/pricing"
             className="block rounded-full bg-accent px-3 py-2.5 text-center text-[13px] font-bold text-ink"
           >
-            View institutional access
+            See what&rsquo;s free
           </Link>
         </div>
       </aside>

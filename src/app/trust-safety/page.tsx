@@ -36,11 +36,24 @@ export default function TrustSafetyPage() {
         </p>
         <p>
           A represented-player roster (who an agency actually works with) is
-          different: that detail is gated behind an institutional
-          subscription, or visible to the agency itself. We don&rsquo;t list
-          player profiles for public browsing — aggregate counts (how many
-          players, which clubs) stay visible, but the individual roster does
-          not.
+          different: that detail is gated to a free institutional account,
+          or visible to the agency itself. We don&rsquo;t list those
+          agency-entered rosters for public browsing — aggregate counts
+          (how many players, which clubs) stay visible, but the individual
+          roster does not.
+        </p>
+        <p>
+          Separately, a player can choose to list their own profile on{" "}
+          <Link href="/players" className="font-semibold text-accent-dark hover:underline">
+            Browse players
+          </Link>
+          , visible to any signed-in account. That&rsquo;s opt-in, by the
+          player themselves, 18+ only, and unrelated to any agency roster —
+          see{" "}
+          <Link href="/pricing" className="font-semibold text-accent-dark hover:underline">
+            Pricing
+          </Link>{" "}
+          for how a player gets listed.
         </p>
       </PolicySection>
 

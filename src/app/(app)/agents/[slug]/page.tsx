@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
+import ClaimButton from "./ClaimButton";
 
 function initials(name: string) {
   return name
@@ -19,15 +20,17 @@ export default async function AgentDetailPage({
 
   const { data: agent } = await supabase
     .from("agents")
-    .select("id, slug, name, agency, regions, specialisms, website, country, auto_created")
+    .select(
+      "id, slug, name, agency, regions, specialisms, website, country, auto_created, claimed, claimed_by_profile_id"
+    )
     .eq("slug", slug)
     .single();
 
   if (!agent) notFound();
 
-  // RLS on agent_verification only returns a row if the signed-in user
-  // holds an active subscription. No row back here means "not visible to
-  // you right now", not "agent has no verification data".
+  // RLS on agent_verification requires only a signed-in account (free for
+  // everyone) — no row back here means "not signed in", not "agent has no
+  // verification data".
   const { data: verification } = await supabase
     .from("agent_verification")
     .select(
@@ -36,10 +39,11 @@ export default async function AgentDetailPage({
     .eq("agent_id", agent.id)
     .maybeSingle();
 
-  // agency_clients is gated to institutional subscribers and the owning agent
-  // (see the agency_clients_select_gated RLS policy), so a raw count here would
-  // read 0 for everyone else. agency_roster_summary is a SECURITY DEFINER
-  // aggregate that bypasses RLS and keeps this teaser number public.
+  // agency_clients is gated to institutional accounts (free) and the owning
+  // agent (see the agency_clients_select_gated RLS policy), so a raw count
+  // here would read 0 for everyone else. agency_roster_summary is a
+  // SECURITY DEFINER aggregate that bypasses RLS and keeps this teaser
+  // number public.
   let clientRosterCount = 0;
   if (agent.agency) {
     const { data: summaryRows } = await supabase.rpc("agency_roster_summary", {
@@ -49,6 +53,30 @@ export default async function AgentDetailPage({
       | { player_count: number; coach_count: number }
       | undefined;
     clientRosterCount = (summary?.player_count ?? 0) + (summary?.coach_count ?? 0);
+  }
+
+  const { data: userData } = await supabase.auth.getUser();
+  const user = userData?.user ?? null;
+  let canOfferClaim = false;
+  let hasPendingClaim = false;
+  if (user && !agent.claimed) {
+    const { data: profile } = await supabase
+      .from("profiles")
+      .select("account_type")
+      .eq("id", user.id)
+      .single();
+    canOfferClaim = profile?.account_type === "agent";
+
+    if (canOfferClaim) {
+      const { data: myClaim } = await supabase
+        .from("agent_claims")
+        .select("id")
+        .eq("agent_id", agent.id)
+        .eq("profile_id", user.id)
+        .eq("status", "pending")
+        .maybeSingle();
+      hasPendingClaim = !!myClaim;
+    }
   }
 
   return (
@@ -68,11 +96,24 @@ export default async function AgentDetailPage({
               {agent.agency ?? "Independent"}
               {agent.country ? ` · ${agent.country}` : ""}
             </div>
-            {agent.auto_created && (
-              <span className="mb-2.5 inline-block rounded-full bg-amber-100 px-2.5 py-1 text-xs font-semibold text-amber-800">
-                Agency entry — not federation-verified
-              </span>
-            )}
+            <div className="mb-2.5 flex flex-wrap gap-2">
+              {agent.auto_created && (
+                <span className="inline-block rounded-full bg-amber-100 px-2.5 py-1 text-xs font-semibold text-amber-800">
+                  Agency entry — not federation-verified
+                </span>
+              )}
+              {agent.claimed && (
+                <span className="inline-flex items-center gap-1 rounded-full bg-accent-tint px-2.5 py-1 text-xs font-semibold text-accent-dark">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3">
+                    <path d="M5 13l4 4L19 7" />
+                  </svg>
+                  Claimed
+                </span>
+              )}
+              {!agent.claimed && canOfferClaim && (
+                <ClaimButton agentId={agent.id} alreadyPending={hasPendingClaim} />
+              )}
+            </div>
             <div className="flex flex-wrap gap-2">
               {(agent.regions ?? []).map((r: string) => (
                 <span key={r} className="rounded-full bg-accent-tint px-2.5 py-1 text-xs font-semibold text-accent-dark">
@@ -182,9 +223,9 @@ export default async function AgentDetailPage({
             {verification.bio && <Row label="Notes" value={verification.bio} />}
           </dl>
           <p className="mt-4 text-xs text-muted">
-            Informational only. This site does not list player profiles and
-            does not facilitate contact with anyone under 18, regardless of
-            an agent&apos;s minors-authorisation status.
+            Informational only. This does not facilitate contact with anyone
+            under 18, regardless of an agent&apos;s minors-authorisation
+            status — minors are never listed or contactable on AgentIndex.
           </p>
         </div>
       ) : (
@@ -262,8 +303,8 @@ export default async function AgentDetailPage({
 
       <div className="mt-5 flex flex-col items-start justify-between gap-3 rounded-2xl bg-accent-tint px-6 py-4 text-[12.5px] leading-relaxed text-accent-dark sm:flex-row sm:items-center">
         <span className="max-w-2xl">
-          This directory lists agents only. It does not list player profiles
-          and does not facilitate contact with anyone under 18.
+          This directory lists agents, plus players who&rsquo;ve opted in to
+          be found. Nobody under 18 is ever listed or contactable here.
         </span>
       </div>
     </div>

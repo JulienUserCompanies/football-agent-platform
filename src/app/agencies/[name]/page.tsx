@@ -234,16 +234,17 @@ function LockedRosterPanel() {
         </svg>
       </div>
       <h2 className="mb-2 font-display text-[21px] font-extrabold tracking-[-0.012em]">
-        The full roster is for institutional subscribers.
+        The full roster is for institutional accounts.
       </h2>
       <p className="mb-7 max-w-md text-[14.5px] leading-[1.55] text-muted">
-        AgentIndex doesn&rsquo;t list player profiles for public browsing. Clubs and
-        academies with institutional access can see every player&rsquo;s position, age,
-        club, contract and value here — agents always see their own roster.
+        AgentIndex doesn&rsquo;t list player profiles for public browsing. A
+        free institutional account — for clubs and academies — unlocks every
+        player&rsquo;s position, age, club, contract and value here — agents
+        always see their own roster.
       </p>
       <div className="flex gap-2.5">
-        <Link href="/pricing" className="rounded-full bg-accent px-6 py-3 text-[14.5px] font-bold text-ink">
-          View institutional access
+        <Link href="/login" className="rounded-full bg-accent px-6 py-3 text-[14.5px] font-bold text-ink">
+          Create a free institutional account
         </Link>
         <Link href="/login" className="rounded-full border border-line bg-white px-6 py-3 text-[14.5px] font-bold text-ink">
           Sign in

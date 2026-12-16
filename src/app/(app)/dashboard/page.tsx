@@ -239,8 +239,8 @@ export default async function DashboardPage() {
         {/* ===== Footer strip ===== */}
         <div className="mt-7 flex items-center justify-between gap-5 rounded-2xl bg-accent-tint px-6 py-4 text-[12.5px] leading-relaxed text-accent-dark">
           <span className="max-w-2xl">
-            This directory lists agents only. It does not list player profiles
-            and does not facilitate contact with anyone under 18.
+            This directory lists agents, plus players who&rsquo;ve opted in
+            to be found. Nobody under 18 is ever listed or contactable here.
           </span>
         </div>
       </div>
