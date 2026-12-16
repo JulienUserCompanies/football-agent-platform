@@ -245,32 +245,63 @@ export default async function HomePage() {
         </div>
       </div>
 
-      {/* ===== Audience copy (dark band) ===== */}
-      <div className="mt-26 bg-ink px-14 py-24">
-        <div className="mx-auto max-w-[1180px]">
-          <div className="grid grid-cols-1 gap-px overflow-hidden rounded-[22px] bg-white/10 md:grid-cols-2">
-            <div className="bg-[#121214] p-11">
-              <div className="mb-3.5 text-[12.5px] font-bold tracking-[0.08em] uppercase text-[#7FB2FF]">For clubs &amp; institutions</div>
-              <p className="text-xl font-semibold leading-[1.4] text-white">
-                Find the players you need from agents who are exactly who
-                they say they are. No fakes, no wasted calls.
-              </p>
+      {/* ===== Audience tiles (Apple-style) ===== */}
+      <div className="mx-auto max-w-[1180px] px-14 pt-26">
+        <div className="mb-12 text-center">
+          <div className="mb-2.5 text-[12.5px] font-bold tracking-[0.08em] uppercase text-accent-dark">Who it&rsquo;s for</div>
+          <h2 className="mb-3 text-[34px] font-extrabold tracking-[-0.02em]">Built for every side of the deal</h2>
+          <p className="mx-auto max-w-[520px] text-[16.5px] leading-[1.55] text-muted">
+            One register, three ways in — clubs verify before they call, agents
+            pitch without the noise, players stay represented.
+          </p>
+        </div>
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+          <div className="flex flex-col items-center rounded-3xl bg-surface p-13 text-center">
+            <div className="mb-5.5 flex h-14 w-14 items-center justify-center rounded-2xl border border-line bg-white">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent-dark)" strokeWidth="1.8"><path d="M12 3l8 3v5c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10V6l8-3z" /><path d="M9 12l2 2 4-4" /></svg>
             </div>
-            <div className="bg-[#121214] p-11">
-              <div className="mb-3.5 text-[12.5px] font-bold tracking-[0.08em] uppercase text-[#7FB2FF]">For agents</div>
-              <p className="text-xl font-semibold leading-[1.4] text-white">
-                Put your players in front of the agents working the
-                positions you want — not a flooded inbox. Your mandate,
-                protected.
-              </p>
+            <div className="mb-3 text-[12.5px] font-bold tracking-[0.08em] uppercase text-accent-dark">For clubs &amp; institutions</div>
+            <h3 className="mb-3 text-[27px] font-extrabold tracking-[-0.015em] text-text">Verify before you call.</h3>
+            <p className="mb-7 max-w-[360px] text-[15px] leading-[1.6] text-muted">
+              Every agent is exactly who they say they are — re-checked against
+              FA, KNVB, FIGC and FAI. No fakes, no wasted calls.
+            </p>
+            <div className="flex gap-2.5">
+              <Link href="/pricing" className="rounded-full bg-accent px-6.5 py-3.25 text-[15px] font-semibold text-ink">Learn more</Link>
+              <Link href="/agents" className="rounded-full border border-line bg-white px-6.5 py-3.25 text-[15px] font-semibold text-ink">Browse agents</Link>
             </div>
           </div>
-          <div className="mt-px rounded-[22px] bg-[#121214] p-11">
-            <div className="mb-3.5 text-[12.5px] font-bold tracking-[0.08em] uppercase text-[#7FB2FF]">For players</div>
-            <p className="max-w-[640px] text-xl font-semibold leading-[1.4] text-white">
-              Your agent, your profile, flagged to the right opportunities —
-              your agent decides when to put you forward.
+          <div className="flex flex-col items-center rounded-3xl bg-ink p-13 text-center">
+            <div className="mb-5.5 flex h-14 w-14 items-center justify-center rounded-2xl border border-white/14 bg-white/8">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="1.8"><rect x="5" y="10" width="14" height="10" rx="2.5" /><path d="M8 10V7a4 4 0 018 0v3" /></svg>
+            </div>
+            <div className="mb-3 text-[12.5px] font-bold tracking-[0.08em] uppercase text-[#7FB2FF]">For agents</div>
+            <h3 className="mb-3 text-[27px] font-extrabold tracking-[-0.015em] text-white">Your mandate, protected.</h3>
+            <p className="mb-7 max-w-[360px] text-[15px] leading-[1.6] text-[#AEB4C4]">
+              Put your players in front of the agents working the positions you
+              want — not a flooded inbox. No other agent can pitch a client you
+              represent.
             </p>
+            <div className="flex gap-2.5">
+              <Link href="/pricing" className="rounded-full bg-accent px-6.5 py-3.25 text-[15px] font-semibold text-ink">Learn more</Link>
+              <Link href="/login" className="rounded-full border border-white/28 bg-white/8 px-6.5 py-3.25 text-[15px] font-semibold text-white">Get started</Link>
+            </div>
+          </div>
+        </div>
+        <div className="mt-5 flex flex-col items-center rounded-3xl bg-surface p-13 text-center">
+          <div className="mb-5.5 flex h-14 w-14 items-center justify-center rounded-2xl border border-line bg-white">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent-dark)" strokeWidth="1.8"><circle cx="12" cy="8" r="3.4" /><path d="M5 20c0-3.6 3.1-6.2 7-6.2s7 2.6 7 6.2" /></svg>
+          </div>
+          <div className="mb-3 text-[12.5px] font-bold tracking-[0.08em] uppercase text-accent-dark">For players</div>
+          <h3 className="mb-3 text-[27px] font-extrabold tracking-[-0.015em] text-text">Represented, not exposed.</h3>
+          <p className="mb-7 max-w-[460px] text-[15px] leading-[1.6] text-muted">
+            Your agent, your profile, flagged to the right opportunities — never
+            listed for public browsing, and your agent decides when to put you
+            forward.
+          </p>
+          <div className="flex gap-2.5">
+            <Link href="/pricing" className="rounded-full bg-accent px-6.5 py-3.25 text-[15px] font-semibold text-ink">Learn more</Link>
+            <Link href="/agents" className="rounded-full border border-line bg-white px-6.5 py-3.25 text-[15px] font-semibold text-ink">How it works</Link>
           </div>
         </div>
       </div>
