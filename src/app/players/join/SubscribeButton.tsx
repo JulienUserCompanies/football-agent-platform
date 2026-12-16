@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { useRouter } from "next/navigation";
 
 async function safeJson(res: Response): Promise<{ data: Record<string, unknown> }> {
   const text = await res.text();
@@ -13,7 +12,6 @@ async function safeJson(res: Response): Promise<{ data: Record<string, unknown> 
 }
 
 export default function SubscribeButton({ id }: { id: string }) {
-  const router = useRouter();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -26,12 +24,17 @@ export default function SubscribeButton({ id }: { id: string }) {
       body: JSON.stringify({ id }),
     });
     const { data } = await safeJson(res);
-    setLoading(false);
     if (!res.ok) {
+      setLoading(false);
       setError(typeof data.error === "string" ? data.error : "Something went wrong.");
       return;
     }
-    router.refresh();
+    if (typeof data.url === "string") {
+      window.location.href = data.url;
+      return;
+    }
+    setLoading(false);
+    setError("Something went wrong starting checkout.");
   }
 
   return (
@@ -41,11 +44,11 @@ export default function SubscribeButton({ id }: { id: string }) {
         disabled={loading}
         className="rounded-full bg-accent px-5 py-2.5 text-[13.5px] font-bold text-ink disabled:opacity-50"
       >
-        {loading ? "…" : "Subscribe — $4.9/month"}
+        {loading ? "Redirecting to Stripe…" : "Pay with Stripe — $4.90/month"}
       </button>
       <p className="mt-2 text-[12px] text-muted">
-        Billing isn&rsquo;t wired up yet — this activates your listing
-        without taking a real payment, for now.
+        You&rsquo;ll be taken to Stripe to complete a secure subscription.
+        Your listing goes live automatically as soon as payment succeeds.
       </p>
       {error && <p className="mt-2 text-sm text-red-600">{error}</p>}
     </div>

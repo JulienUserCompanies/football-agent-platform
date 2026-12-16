@@ -3,7 +3,12 @@ import { createClient } from "@/lib/supabase/server";
 import PlayerJoinForm from "./PlayerJoinForm";
 import SubscribeButton from "./SubscribeButton";
 
-export default async function PlayerJoinPage() {
+export default async function PlayerJoinPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ checkout?: string }>;
+}) {
+  const { checkout } = await searchParams;
   const supabase = await createClient();
   const { data: userData } = await supabase.auth.getUser();
   const user = userData?.user ?? null;
@@ -39,6 +44,20 @@ export default async function PlayerJoinPage() {
         Be discoverable to agents and clubs searching AgentIndex for new
         players. Only players 18 or over can list themselves.
       </p>
+
+      {checkout === "success" && (
+        <div className="mt-6 rounded-[10px] bg-accent-tint px-3.5 py-3 text-[13.5px] text-accent-dark">
+          Payment received — your listing is activating now. This page
+          updates automatically once Stripe confirms the subscription
+          (usually within a few seconds).
+        </div>
+      )}
+      {checkout === "cancelled" && (
+        <div className="mt-6 rounded-[10px] bg-amber-50 px-3.5 py-3 text-[13.5px] text-amber-800">
+          Checkout was cancelled — no payment was taken. You can try again
+          below whenever you&rsquo;re ready.
+        </div>
+      )}
 
       {!existing ? (
         <PlayerJoinForm />
