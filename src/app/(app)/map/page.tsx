@@ -4,20 +4,26 @@ import WorldMapLoader from "@/components/WorldMapLoader";
 import type { CountryMarker, AgencyClubMarker } from "@/components/WorldMap";
 import { countryCentroid } from "@/lib/countryCentroids";
 
-type ClientRow = {
-  id: string;
-  agency: string;
-  clubs: { id: string; name: string; badge_url: string | null; latitude: number | null; longitude: number | null } | null;
+type ClubRollupRow = {
+  club_id: string;
+  name: string;
+  badge_url: string | null;
+  latitude: number | null;
+  longitude: number | null;
+  client_count: number;
+  agencies: string[];
 };
 
 export default async function MapPage() {
   const supabase = await createClient();
 
-  const [{ data: countryCounts }, { data: clientRows }] = await Promise.all([
+  // public_club_rollup is a SECURITY DEFINER aggregate (club + agency list +
+  // count, no player-level data) so the map's club pins stay public even
+  // though agency_clients row-level reads are now gated to institutional
+  // subscribers and each agency's own agent.
+  const [{ data: countryCounts }, { data: clubRows }] = await Promise.all([
     supabase.rpc("get_country_agent_counts"),
-    supabase
-      .from("agency_clients")
-      .select("id, agency, clubs:club_id (id, name, badge_url, latitude, longitude)"),
+    supabase.rpc("public_club_rollup"),
   ]);
 
   const countries: CountryMarker[] = [];
@@ -31,27 +37,17 @@ export default async function MapPage() {
     }
   }
 
-  const clubMap = new Map<string, AgencyClubMarker>();
-  for (const row of (clientRows ?? []) as unknown as ClientRow[]) {
-    const club = row.clubs;
-    if (!club || club.latitude == null || club.longitude == null) continue;
-    const existing = clubMap.get(club.id);
-    if (existing) {
-      existing.clientCount++;
-      if (!existing.agencies.includes(row.agency)) existing.agencies.push(row.agency);
-    } else {
-      clubMap.set(club.id, {
-        id: club.id,
-        name: club.name,
-        badge_url: club.badge_url,
-        latitude: club.latitude,
-        longitude: club.longitude,
-        agencies: [row.agency],
-        clientCount: 1,
-      });
-    }
-  }
-  const clubs = [...clubMap.values()];
+  const clubs: AgencyClubMarker[] = ((clubRows ?? []) as ClubRollupRow[])
+    .filter((row) => row.latitude != null && row.longitude != null)
+    .map((row) => ({
+      id: row.club_id,
+      name: row.name,
+      badge_url: row.badge_url,
+      latitude: row.latitude as number,
+      longitude: row.longitude as number,
+      agencies: row.agencies,
+      clientCount: row.client_count,
+    }));
 
   const totalAgents = countries.reduce((s, c) => s + c.count, 0) + unmapped.reduce((s, c) => s + c.count, 0);
 

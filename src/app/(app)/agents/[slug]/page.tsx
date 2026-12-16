@@ -36,13 +36,19 @@ export default async function AgentDetailPage({
     .eq("agent_id", agent.id)
     .maybeSingle();
 
+  // agency_clients is gated to institutional subscribers and the owning agent
+  // (see the agency_clients_select_gated RLS policy), so a raw count here would
+  // read 0 for everyone else. agency_roster_summary is a SECURITY DEFINER
+  // aggregate that bypasses RLS and keeps this teaser number public.
   let clientRosterCount = 0;
   if (agent.agency) {
-    const { count } = await supabase
-      .from("agency_clients")
-      .select("id", { count: "exact", head: true })
-      .eq("agency", agent.agency);
-    clientRosterCount = count ?? 0;
+    const { data: summaryRows } = await supabase.rpc("agency_roster_summary", {
+      p_agency: agent.agency,
+    });
+    const summary = summaryRows?.[0] as
+      | { player_count: number; coach_count: number }
+      | undefined;
+    clientRosterCount = (summary?.player_count ?? 0) + (summary?.coach_count ?? 0);
   }
 
   return (

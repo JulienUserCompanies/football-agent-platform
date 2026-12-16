@@ -52,6 +52,17 @@ export default async function AgencyPage({ params }: { params: Promise<{ name: s
       profile.org_name.trim().toLowerCase() === agency.trim().toLowerCase();
   }
 
+  // Aggregate counts bypass RLS (SECURITY DEFINER) so the teaser numbers stay
+  // public even though row-level roster data below is gated to institutional
+  // subscribers and the agency's own agent. A zero total here means the agency
+  // genuinely has no clients — that's a real 404, not an access question.
+  const { data: summaryRows } = await supabase.rpc("agency_roster_summary", { p_agency: agency });
+  const summary = summaryRows?.[0] as
+    | { player_count: number; coach_count: number; club_count: number; combined_value_eur: number }
+    | undefined;
+  const totalClients = (summary?.player_count ?? 0) + (summary?.coach_count ?? 0);
+  if (totalClients === 0) notFound();
+
   const { data: rows } = await supabase
     .from("agency_clients")
     .select(
@@ -61,7 +72,10 @@ export default async function AgencyPage({ params }: { params: Promise<{ name: s
     .order("market_value_eur", { ascending: false, nullsFirst: false });
 
   const clients = (rows ?? []) as unknown as ClientRow[];
-  if (clients.length === 0) notFound();
+  // RLS returns zero rows for a visitor without institutional access, even
+  // though the agency genuinely has clients (totalClients > 0 above) — that's
+  // a locked view, not a 404.
+  const hasAccess = clients.length > 0;
 
   // Portal links are only ever fetched for the owning agent's own roster, via a
   // security-definer RPC scoped to auth.uid() — share_token isn't a selectable
@@ -110,7 +124,6 @@ export default async function AgencyPage({ params }: { params: Promise<{ name: s
     callupsByClient.set(c.client_id, arr);
   }
 
-  const totalValue = players.reduce((s, c) => s + (c.market_value_eur ?? 0), 0);
   const clubMap = new Map<string, ClubMarker & { clientCount: number }>();
   const countries = new Set<string>();
 
@@ -135,7 +148,6 @@ export default async function AgencyPage({ params }: { params: Promise<{ name: s
   }
 
   const markers = [...clubMap.values()];
-  const clubCount = new Set(clients.map((c) => c.clubs?.id).filter(Boolean)).size;
 
   return (
     <div className="mx-auto max-w-5xl px-10 py-12">
@@ -146,62 +158,97 @@ export default async function AgencyPage({ params }: { params: Promise<{ name: s
       <p className="mt-1 text-sm text-muted">Represented players & coaching staff</p>
 
       <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-4">
-        <StatTile label="Players" value={String(players.length)} />
-        <StatTile label="Coaches" value={String(coaches.length)} />
-        <StatTile label="Clubs" value={String(clubCount)} />
-        <StatTile label="Combined value" value={formatValue(totalValue)} />
+        <StatTile label="Players" value={String(summary?.player_count ?? 0)} />
+        <StatTile label="Coaches" value={String(summary?.coach_count ?? 0)} />
+        <StatTile label="Clubs" value={String(summary?.club_count ?? 0)} />
+        <StatTile label="Combined value" value={formatValue(summary?.combined_value_eur ?? 0)} />
       </div>
 
-      <h2 className="mt-10 text-[15px] font-bold">Club map</h2>
-      <div className="mt-3">
-        <ClubsMapLoader markers={markers} />
+      {!hasAccess && <LockedRosterPanel />}
+
+      {hasAccess && (
+        <>
+          <h2 className="mt-10 text-[15px] font-bold">Club map</h2>
+          <div className="mt-3">
+            <ClubsMapLoader markers={markers} />
+          </div>
+
+          {youthPlayers.length > 0 && (
+            <>
+              <div className="mt-10 flex items-center gap-2">
+                <h2 className="text-[15px] font-bold">Youth watch</h2>
+                <span className="rounded-full bg-accent-tint px-2.5 py-0.5 text-[10.5px] font-bold uppercase tracking-wide text-accent-dark">
+                  Institutional+
+                </span>
+              </div>
+              <p className="mt-1 text-sm text-muted">
+                Market-value trend and youth national-team call-ups for players aged 21 or under.
+              </p>
+              <div className="mt-3 grid grid-cols-1 gap-4 sm:grid-cols-2">
+                {youthPlayers.map((p) => (
+                  <YouthCard
+                    key={p.id}
+                    player={p}
+                    snapshots={snapshotsByClient.get(p.id) ?? []}
+                    callups={callupsByClient.get(p.id) ?? []}
+                  />
+                ))}
+              </div>
+            </>
+          )}
+
+          <h2 className="mt-10 text-[15px] font-bold">Players</h2>
+          {isOwnerAgent && portalLinkByClientId.size > 0 && (
+            <p className="mt-1 text-[12.5px] text-muted">
+              Players aged 18+ on your roster have a personal link below — share it with
+              them directly so they can see open positions and flag interest to you.
+            </p>
+          )}
+          <RosterTable
+            rows={players}
+            showValue
+            showAvailability
+            editableAvailability={isOwnerAgent}
+            portalLinkByClientId={isOwnerAgent ? portalLinkByClientId : undefined}
+          />
+
+          {coaches.length > 0 && (
+            <>
+              <h2 className="mt-10 text-[15px] font-bold">Coaching staff</h2>
+              <RosterTable rows={coaches} showValue={false} />
+            </>
+          )}
+        </>
+      )}
+    </div>
+  );
+}
+
+function LockedRosterPanel() {
+  return (
+    <div className="mt-10 flex flex-col items-center rounded-3xl bg-surface p-12 text-center">
+      <div className="mb-5 flex h-13 w-13 items-center justify-center rounded-2xl border border-line bg-white">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent-dark)" strokeWidth="1.8">
+          <rect x="5" y="10" width="14" height="10" rx="2.5" />
+          <path d="M8 10V7a4 4 0 018 0v3" />
+        </svg>
       </div>
-
-      {youthPlayers.length > 0 && (
-        <>
-          <div className="mt-10 flex items-center gap-2">
-            <h2 className="text-[15px] font-bold">Youth watch</h2>
-            <span className="rounded-full bg-accent-tint px-2.5 py-0.5 text-[10.5px] font-bold uppercase tracking-wide text-accent-dark">
-              Institutional+
-            </span>
-          </div>
-          <p className="mt-1 text-sm text-muted">
-            Market-value trend and youth national-team call-ups for players aged 21 or under.
-          </p>
-          <div className="mt-3 grid grid-cols-1 gap-4 sm:grid-cols-2">
-            {youthPlayers.map((p) => (
-              <YouthCard
-                key={p.id}
-                player={p}
-                snapshots={snapshotsByClient.get(p.id) ?? []}
-                callups={callupsByClient.get(p.id) ?? []}
-              />
-            ))}
-          </div>
-        </>
-      )}
-
-      <h2 className="mt-10 text-[15px] font-bold">Players</h2>
-      {isOwnerAgent && portalLinkByClientId.size > 0 && (
-        <p className="mt-1 text-[12.5px] text-muted">
-          Players aged 18+ on your roster have a personal link below — share it with
-          them directly so they can see open positions and flag interest to you.
-        </p>
-      )}
-      <RosterTable
-        rows={players}
-        showValue
-        showAvailability
-        editableAvailability={isOwnerAgent}
-        portalLinkByClientId={isOwnerAgent ? portalLinkByClientId : undefined}
-      />
-
-      {coaches.length > 0 && (
-        <>
-          <h2 className="mt-10 text-[15px] font-bold">Coaching staff</h2>
-          <RosterTable rows={coaches} showValue={false} />
-        </>
-      )}
+      <h2 className="mb-2 font-display text-[21px] font-extrabold tracking-[-0.012em]">
+        The full roster is for institutional subscribers.
+      </h2>
+      <p className="mb-7 max-w-md text-[14.5px] leading-[1.55] text-muted">
+        AgentIndex doesn&rsquo;t list player profiles for public browsing. Clubs and
+        academies with institutional access can see every player&rsquo;s position, age,
+        club, contract and value here — agents always see their own roster.
+      </p>
+      <div className="flex gap-2.5">
+        <Link href="/pricing" className="rounded-full bg-accent px-6 py-3 text-[14.5px] font-bold text-ink">
+          View institutional access
+        </Link>
+        <Link href="/login" className="rounded-full border border-line bg-white px-6 py-3 text-[14.5px] font-bold text-ink">
+          Sign in
+        </Link>
+      </div>
     </div>
   );
 }
