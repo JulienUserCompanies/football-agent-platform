@@ -32,10 +32,20 @@ export default function AgentsTable({
 }) {
   const [q, setQ] = useState("");
   const [country, setCountry] = useState(initialCountry);
+  const [region, setRegion] = useState("");
+  const [specialism, setSpecialism] = useState("");
   const [page, setPage] = useState(1);
 
   const countries = useMemo(
     () => [...new Set(agents.map((a) => a.country).filter(Boolean) as string[])].sort(),
+    [agents]
+  );
+  const regions = useMemo(
+    () => [...new Set(agents.flatMap((a) => a.regions ?? []))].sort(),
+    [agents]
+  );
+  const specialisms = useMemo(
+    () => [...new Set(agents.flatMap((a) => a.specialisms ?? []))].sort(),
     [agents]
   );
 
@@ -43,18 +53,20 @@ export default function AgentsTable({
     const needle = q.trim().toLowerCase();
     return agents.filter((a) => {
       if (country && a.country !== country) return false;
+      if (region && !(a.regions ?? []).includes(region)) return false;
+      if (specialism && !(a.specialisms ?? []).includes(specialism)) return false;
       if (!needle) return true;
       return [a.name, a.agency ?? "", a.country ?? "", ...(a.regions ?? []), ...(a.specialisms ?? [])]
         .join(" ")
         .toLowerCase()
         .includes(needle);
     });
-  }, [agents, q, country]);
+  }, [agents, q, country, region, specialism]);
 
   // reset to page 1 whenever the result set changes under the user
   useEffect(() => {
     setPage(1);
-  }, [q, country]);
+  }, [q, country, region, specialism]);
 
   const pageCount = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
   const currentPage = Math.min(page, pageCount);
@@ -64,8 +76,8 @@ export default function AgentsTable({
 
   return (
     <>
-      <div className="mt-6 flex items-center gap-3">
-        <div className="relative flex-1 max-w-sm">
+      <div className="mt-6 flex flex-wrap items-center gap-3">
+        <div className="relative flex-1 min-w-[220px] max-w-sm">
           <svg
             width="15"
             height="15"
@@ -97,12 +109,52 @@ export default function AgentsTable({
             </option>
           ))}
         </select>
-        <span className="text-[12.5px] text-muted">
+        {regions.length > 0 && (
+          <select
+            value={region}
+            onChange={(e) => setRegion(e.target.value)}
+            className="rounded-[10px] border border-line bg-white py-2.5 px-3 text-[13.5px] outline-none focus:border-accent"
+          >
+            <option value="">All regions</option>
+            {regions.map((r) => (
+              <option key={r} value={r}>
+                {r}
+              </option>
+            ))}
+          </select>
+        )}
+        <span className="ml-auto text-[12.5px] text-muted">
           {filtered.length === 0
             ? "0 of 0 agents"
             : `${rangeStart}–${rangeEnd} of ${filtered.length} agents`}
         </span>
       </div>
+
+      {specialisms.length > 0 && (
+        <div className="mt-3 flex flex-wrap gap-2">
+          <button
+            type="button"
+            onClick={() => setSpecialism("")}
+            className={`rounded-full px-3.5 py-1.5 text-[12.5px] font-semibold ${
+              specialism === "" ? "bg-accent text-ink" : "border border-line bg-white text-muted hover:border-accent"
+            }`}
+          >
+            All specialisms
+          </button>
+          {specialisms.map((s) => (
+            <button
+              key={s}
+              type="button"
+              onClick={() => setSpecialism((current) => (current === s ? "" : s))}
+              className={`rounded-full px-3.5 py-1.5 text-[12.5px] font-semibold ${
+                specialism === s ? "bg-accent text-ink" : "border border-line bg-white text-muted hover:border-accent"
+              }`}
+            >
+              {s}
+            </button>
+          ))}
+        </div>
+      )}
 
       <div className="mt-4 overflow-hidden rounded-2xl border border-line bg-white">
         <div className="hidden grid-cols-[2fr_1.2fr_0.9fr_1.4fr_auto] gap-4 border-b border-line px-6 py-3 text-[12px] font-bold uppercase tracking-wide text-muted sm:grid">
@@ -149,7 +201,7 @@ export default function AgentsTable({
         ))}
         {filtered.length === 0 && (
           <div className="px-6 py-10 text-center text-sm text-muted">
-            No agents match &ldquo;{q}&rdquo;.
+            {q ? <>No agents match &ldquo;{q}&rdquo;.</> : "No agents match these filters."}
           </div>
         )}
         {pageCount > 1 && (
