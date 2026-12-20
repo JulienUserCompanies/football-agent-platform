@@ -55,6 +55,15 @@ export default async function AgentDetailPage({
     clientRosterCount = (summary?.player_count ?? 0) + (summary?.coach_count ?? 0);
   }
 
+  // Public, non-sensitive badge — license category + checked status only.
+  // Reg number / minors-authorisation stay behind the sign-in gate below.
+  const { data: badgeRows } = await supabase.rpc("agent_verification_badge", {
+    p_agent_id: agent.id,
+  });
+  const badge = badgeRows?.[0] as
+    | { license_body: string | null; license_status: string | null; is_checked: boolean }
+    | undefined;
+
   const { data: userData } = await supabase.auth.getUser();
   const user = userData?.user ?? null;
   let canOfferClaim = false;
@@ -100,6 +109,19 @@ export default async function AgentDetailPage({
               {agent.auto_created && (
                 <span className="inline-block rounded-full bg-amber-100 px-2.5 py-1 text-xs font-semibold text-amber-800">
                   Agency entry — not federation-verified
+                </span>
+              )}
+              {!agent.auto_created && badge?.is_checked && (
+                <span className="inline-flex items-center gap-1 rounded-full bg-accent-tint px-2.5 py-1 text-xs font-semibold text-accent-dark">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3">
+                    <path d="M5 13l4 4L19 7" />
+                  </svg>
+                  {badge.license_body ?? "Licensed agent"}
+                </span>
+              )}
+              {!agent.auto_created && !badge?.is_checked && (
+                <span className="inline-block rounded-full bg-surface px-2.5 py-1 text-xs font-semibold text-muted">
+                  Verification pending
                 </span>
               )}
               {agent.claimed && (

@@ -24,10 +24,27 @@ function Chip({ children }: { children: React.ReactNode }) {
 
 const AVATAR_COLORS = ["#0A131A", "#2F8766", "#4F5B66"];
 
+const TRANSFER_LABEL: Record<string, string> = {
+  free: "Free transfer",
+  loan: "Loan",
+  permanent: "Permanent",
+  free_or_loan: "Free transfer or loan",
+};
+
+function timeAgo(iso: string) {
+  const ms = Date.now() - new Date(iso).getTime();
+  const days = Math.floor(ms / 86400000);
+  if (days <= 0) return "Today";
+  if (days === 1) return "1 day ago";
+  if (days < 7) return `${days} days ago`;
+  const weeks = Math.floor(days / 7);
+  return weeks === 1 ? "1 week ago" : `${weeks} weeks ago`;
+}
+
 export default async function HomePage() {
   const supabase = await createClient();
 
-  const [{ count: agentCount }, { data: agencyRows }, { data: countryRows }, { data: previewAgents }] =
+  const [{ count: agentCount }, { data: agencyRows }, { data: countryRows }, { data: previewAgents }, { data: openPositions }] =
     await Promise.all([
       supabase.from("agents").select("*", { count: "exact", head: true }),
       supabase.from("agents").select("agency"),
@@ -36,6 +53,12 @@ export default async function HomePage() {
         .from("agents")
         .select("name, agency, regions, specialisms")
         .order("name")
+        .limit(3),
+      supabase
+        .from("open_requests")
+        .select("id, posted_by_label, position, country, league, min_age, max_age, transfer_type, budget_note, created_at")
+        .eq("status", "open")
+        .order("created_at", { ascending: false })
         .limit(3),
     ]);
 
@@ -356,6 +379,74 @@ export default async function HomePage() {
             </div>
           ))}
         </div>
+      </div>
+
+      {/* ===== Open positions teaser ===== */}
+      <div className="mx-auto max-w-[1180px] px-14 pt-26">
+        <div className="mb-7 flex items-end justify-between">
+          <div>
+            <div className="mb-2.5 text-[12.5px] font-bold tracking-[0.08em] uppercase text-accent-dark">Posted by agents</div>
+            <h2 className="text-[32px] font-extrabold tracking-[-0.02em]">Open positions</h2>
+            <p className="mt-2 max-w-lg text-[14.5px] leading-[1.55] text-muted">
+              Agents post what they&rsquo;re looking for — age range, transfer
+              type, league — and pitch their 18+ clients straight into it.
+              No club identity is ever asked for or shown.
+            </p>
+          </div>
+          <Link href="/requests" className="text-[15px] font-semibold text-accent">
+            See the full board →
+          </Link>
+        </div>
+
+        {(openPositions ?? []).length === 0 ? (
+          <div className="rounded-[20px] border border-dashed border-line bg-surface p-10 text-center">
+            <h3 className="mb-2 text-[17px] font-bold">No open positions posted yet</h3>
+            <p className="mx-auto mb-6 max-w-sm text-[14.5px] leading-[1.55] text-muted">
+              This board fills up as agents post what they&rsquo;re looking
+              for. Be the first — it takes a minute.
+            </p>
+            <Link href="/login" className="inline-block rounded-full bg-accent px-6 py-3 text-[14.5px] font-bold text-ink">
+              Post a position
+            </Link>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
+            {(openPositions ?? []).map((r) => (
+              <div key={r.id} className="rounded-[20px] border border-line bg-white p-6">
+                <div className="mb-3 flex items-start justify-between gap-2">
+                  <div>
+                    <div className="text-[15px] font-extrabold text-ink">{r.position}</div>
+                    <div className="mt-0.5 text-[12.5px] text-muted">
+                      {[r.country, r.league].filter(Boolean).join(" · ") || "Location not specified"}
+                    </div>
+                  </div>
+                  <span className="flex-shrink-0 rounded-full bg-accent-tint px-2.5 py-1 text-[11px] font-bold text-accent-dark">OPEN</span>
+                </div>
+                <div className="mb-4 flex flex-wrap gap-1.5">
+                  {(r.min_age || r.max_age) && (
+                    <span className="rounded-full bg-surface px-2.5 py-1 text-[12px] font-semibold text-muted">
+                      Age {r.min_age ?? "?"}–{r.max_age ?? "?"}
+                    </span>
+                  )}
+                  {r.transfer_type && (
+                    <span className="rounded-full bg-surface px-2.5 py-1 text-[12px] font-semibold text-muted">
+                      {TRANSFER_LABEL[r.transfer_type] ?? r.transfer_type}
+                    </span>
+                  )}
+                  {r.budget_note && (
+                    <span className="rounded-full bg-surface px-2.5 py-1 text-[12px] font-semibold text-muted">
+                      {r.budget_note}
+                    </span>
+                  )}
+                </div>
+                <div className="flex items-center justify-between border-t border-line pt-3 text-[12.5px] text-muted">
+                  <span>Posted by {r.posted_by_label || "an agent"}</span>
+                  <span>{timeAgo(r.created_at)}</span>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
       </div>
 
       {/* ===== Trust / safeguarding ===== */}

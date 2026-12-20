@@ -29,6 +29,9 @@ export function PublicFooter() {
             links={[
               ["Browse agents", "/agents"],
               ["Open positions", "/requests"],
+              ["Browse players", "/players"],
+              ["World map", "/map"],
+              ["Check your level", "/check"],
               ["Pricing", "/pricing"],
             ]}
           />

@@ -42,7 +42,11 @@ export default async function PlayerJoinPage({
       <h1 className="font-display text-2xl font-extrabold">List yourself as a player</h1>
       <p className="mt-2 text-sm text-muted">
         Be discoverable to agents and clubs searching AgentIndex for new
-        players. Only players 18 or over can list themselves.
+        players. Only players 18 or over can list themselves.{" "}
+        <Link href="/check" className="font-semibold text-accent-dark underline">
+          Not sure where you stand? Check your level first
+        </Link>
+        .
       </p>
 
       {checkout === "success" && (
