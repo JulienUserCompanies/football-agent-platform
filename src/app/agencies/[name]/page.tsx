@@ -5,6 +5,7 @@ import ClubsMapLoader from "@/components/ClubsMapLoader";
 import type { ClubMarker } from "@/components/ClubsMap";
 import CopyPortalLinkButton from "./CopyPortalLinkButton";
 import AvailabilityPicker, { AvailabilityPill } from "@/components/AvailabilityBadge";
+import { getContractStatus, CONTRACT_TONE_CLASSES } from "@/lib/contractStatus";
 
 type ClientRow = {
   id: string;
@@ -197,6 +198,36 @@ export default async function AgencyPage({ params }: { params: Promise<{ name: s
             </>
           )}
 
+          {(() => {
+            const urgent = players
+              .map((p) => ({ player: p, status: getContractStatus(p.contract_until) }))
+              .filter((x) => x.status.tone === "expired" || x.status.tone === "soon")
+              .sort((a, b) => (a.status.tone === b.status.tone ? 0 : a.status.tone === "expired" ? -1 : 1));
+            if (urgent.length === 0) return null;
+            return (
+              <>
+                <h2 className="mt-10 text-[15px] font-bold">Contract watch</h2>
+                <p className="mt-1 text-sm text-muted">
+                  Players whose contract (as last imported) expires this year or next.
+                </p>
+                <div className="mt-3 flex flex-col gap-2">
+                  {urgent.map(({ player, status }) => (
+                    <div
+                      key={player.id}
+                      className="flex items-center justify-between gap-3 rounded-xl border border-line bg-white px-4 py-2.5"
+                    >
+                      <div className="min-w-0">
+                        <span className="font-semibold">{player.name}</span>
+                        <span className="text-muted"> · {player.position ?? "—"} · {player.clubs?.name ?? "No club"}</span>
+                      </div>
+                      <ContractBadge contractUntil={player.contract_until} />
+                    </div>
+                  ))}
+                </div>
+              </>
+            );
+          })()}
+
           <h2 className="mt-10 text-[15px] font-bold">Players</h2>
           {isOwnerAgent && portalLinkByClientId.size > 0 && (
             <p className="mt-1 text-[12.5px] text-muted">
@@ -251,6 +282,15 @@ function LockedRosterPanel() {
         </Link>
       </div>
     </div>
+  );
+}
+
+function ContractBadge({ contractUntil }: { contractUntil: string | null }) {
+  const status = getContractStatus(contractUntil);
+  return (
+    <span className={`inline-block rounded-full px-2.5 py-0.5 text-[11.5px] font-semibold ${CONTRACT_TONE_CLASSES[status.tone]}`}>
+      {status.label}
+    </span>
   );
 }
 
@@ -316,7 +356,9 @@ function RosterTable({
                   {r.clubs?.name ?? "—"}
                 </span>
               </td>
-              <td className="px-4 py-2 text-muted">{r.contract_until ?? "—"}</td>
+              <td className="px-4 py-2">
+                <ContractBadge contractUntil={r.contract_until} />
+              </td>
               {showValue && <td className="px-4 py-2 font-semibold">{formatValue(r.market_value_eur)}</td>}
               {showAvailability && (
                 <td className="px-4 py-2">
