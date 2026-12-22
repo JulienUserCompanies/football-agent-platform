@@ -21,7 +21,7 @@ const UNGEOCODABLE_NAMES = new Set(["Without Club", "Free Agent", "Retired"]);
 async function geocodeClub(name: string): Promise<{ lat: number; lng: number; country: string | null } | null> {
   const url = `https://nominatim.openstreetmap.org/search?format=json&limit=1&q=${encodeURIComponent(searchNameFor(name) + " football club")}`;
   const res = await fetch(url, {
-    headers: { "User-Agent": "AgentIndex/1.0 (football agent directory; contact: admin@agentindex.example)" },
+    headers: { "User-Agent": "TransferFloor/1.0 (football agent directory; contact: admin@transferfloor.com)" },
   });
   if (!res.ok) return null;
   const data = (await res.json()) as Array<{ lat: string; lon: string; display_name: string }>;

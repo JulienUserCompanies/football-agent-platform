@@ -134,10 +134,10 @@ export default function LoginPage() {
         <Link href="/" className="flex items-center gap-2.5">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <circle cx="12" cy="12" r="10" stroke="var(--color-accent-dark)" strokeWidth="1.6" />
-            <path d="M12 7l3.5 2.5-1.3 4.1h-4.4L8.5 9.5 12 7z" fill="var(--color-accent-dark)" />
+            <path d="M7.5 15.5h9M12 14V7m0 0l-2.5 2.5M12 7l2.5 2.5" stroke="var(--color-accent-dark)" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" fill="none" />
           </svg>
           <span className="font-display text-[17px] font-extrabold">
-            Agent<span className="text-accent-dark">Index</span>
+            Transfer<span className="text-accent-dark">Floor</span>
           </span>
         </Link>
         <button onClick={() => switchMode(mode === "sign-up" ? "sign-in" : "sign-up")} className="text-sm text-muted">
@@ -365,7 +365,7 @@ export default function LoginPage() {
           <p className="mt-4.5 text-center text-[12.5px] leading-relaxed text-muted">
             Agency rosters stay gated to institutional accounts — the only
             browsable players are 18+ players who listed themselves.
-            AgentIndex never lists anyone under 18 or facilitates contact
+            TransferFloor never lists anyone under 18 or facilitates contact
             with a minor. Open positions are agent-to-agent only and never
             reveal a club&rsquo;s identity.
           </p>

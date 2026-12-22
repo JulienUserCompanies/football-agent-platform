@@ -47,10 +47,10 @@ export default async function PlayerPortalPage({
 
   return (
     <div className="mx-auto max-w-2xl px-6 py-10">
-      <div className="mb-1 text-[13px] font-semibold text-muted">AgentIndex · Player view</div>
+      <div className="mb-1 text-[13px] font-semibold text-muted">TransferFloor · Player view</div>
       <h1 className="font-display text-2xl font-extrabold">Hi {clientName.split(" ")[0]} 👋</h1>
       <p className="mt-2 max-w-xl text-sm text-muted">
-        These are open positions currently posted by agents on AgentIndex
+        These are open positions currently posted by agents on TransferFloor
         {clientPosition ? ` that could fit a ${clientPosition.toLowerCase()}` : ""}. You
         can&rsquo;t apply directly — if one looks right, tap &ldquo;Notify my agent&rdquo;
         and your agent will see it next time they sign in, so they can decide whether to

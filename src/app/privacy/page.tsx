@@ -10,7 +10,7 @@ export default function PrivacyPage() {
     >
       <PolicyNote>
         This is a working draft, not a lawyer-reviewed final version. It
-        describes the data AgentIndex is intended to handle today but should
+        describes the data TransferFloor is intended to handle today but should
         not be relied on as a final privacy notice until reviewed by counsel
         (including under UK GDPR / EU GDPR, given our federation sources)
         and replaced with a dated, final version.

@@ -49,7 +49,7 @@ export default function PlayerPortalBoard({
         </div>
       )}
       <p className="mt-4 text-[12px] text-muted">
-        AgentIndex never shows a club&rsquo;s identity, and this page never asks you for
+        TransferFloor never shows a club&rsquo;s identity, and this page never asks you for
         personal details. Only your agent can see that you flagged interest.
       </p>
     </div>

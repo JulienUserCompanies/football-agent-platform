@@ -6,7 +6,7 @@ export default function AboutPage() {
     <PolicyPageShell
       eyebrow="About"
       title="A verified register, not another directory."
-      subtitle="AgentIndex exists so clubs, agents and players can check who they're dealing with before a conversation goes any further."
+      subtitle="TransferFloor exists so clubs, agents and players can check who they're dealing with before a conversation goes any further."
     >
       <PolicySection title="Why we built this">
         <p>
@@ -16,7 +16,7 @@ export default function AboutPage() {
           schedule, and shown plainly next to every agent&rsquo;s name.
         </p>
         <p>
-          AgentIndex started from a simple question — &ldquo;is this person
+          TransferFloor started from a simple question — &ldquo;is this person
           actually licensed?&rdquo; — and built the rest of the product
           around answering it quickly and honestly.
         </p>
@@ -44,7 +44,7 @@ export default function AboutPage() {
 
       <PolicySection title="Where we are">
         <p>
-          AgentIndex is early. &ldquo;AgentIndex&rdquo; is a working name,
+          TransferFloor is early. &ldquo;TransferFloor&rdquo; is a working name,
           not a final brand, and some things on this site — billing,
           contact forms — are intentionally unfinished rather than faked.
           What is live is the data: the directory and licence information

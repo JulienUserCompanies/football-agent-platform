@@ -6,18 +6,18 @@ export default function TrustSafetyPage() {
     <PolicyPageShell
       eyebrow="Trust & Safety"
       title="How we keep the register honest"
-      subtitle="Verification, access and reporting — what each part of AgentIndex actually checks, and what it doesn't."
+      subtitle="Verification, access and reporting — what each part of TransferFloor actually checks, and what it doesn't."
     >
       <PolicySection title="Licence verification">
         <p>
-          Every agent listed on AgentIndex is checked against a national
+          Every agent listed on TransferFloor is checked against a national
           federation register — currently the FA, KNVB, FIGC and FAI. The
           licence status, licensing body and registration number shown on
           an agent&rsquo;s profile come directly from that source, not from
           the agent themselves.
         </p>
         <p>
-          A listing appearing on AgentIndex does not mean we endorse or
+          A listing appearing on TransferFloor does not mean we endorse or
           vouch for that agent — it means we&rsquo;ve matched their details
           against a federation register. See{" "}
           <Link href="/data-sources" className="font-semibold text-accent-dark hover:underline">
@@ -59,7 +59,7 @@ export default function TrustSafetyPage() {
 
       <PolicySection title="Minors">
         <p>
-          AgentIndex surfaces a minors-authorisation flag sourced from
+          TransferFloor surfaces a minors-authorisation flag sourced from
           federation data, and nothing more — we don&rsquo;t publish rosters
           of individual minors, and we don&rsquo;t provide any way to
           contact a minor through the platform. Full detail is in our{" "}

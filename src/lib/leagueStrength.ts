@@ -1,6 +1,6 @@
 // Our own rough league-strength scale (0-100), used only to give a player a
 // starting-point sense of how their current league compares to others. This
-// is AgentIndex's own estimate — not pulled from any external rating system,
+// is TransferFloor's own estimate — not pulled from any external rating system,
 // and not a guarantee of what any club would do.
 //
 // Keys are matched case-insensitively against whatever league name we can

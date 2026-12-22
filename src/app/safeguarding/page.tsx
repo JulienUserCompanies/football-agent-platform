@@ -6,10 +6,10 @@ export default function SafeguardingPage() {
     <PolicyPageShell
       eyebrow="Safeguarding"
       title="Safeguarding policy"
-      subtitle="Football agency work regularly involves minors. Here's what AgentIndex does — and deliberately doesn't do — around that."
+      subtitle="Football agency work regularly involves minors. Here's what TransferFloor does — and deliberately doesn't do — around that."
     >
       <PolicyNote>
-        This page is about what AgentIndex itself shows and controls. It is
+        This page is about what TransferFloor itself shows and controls. It is
         not a substitute for a club&rsquo;s or agency&rsquo;s own
         safeguarding policy, and it does not replace reporting a concern to
         the relevant national federation or child-protection body — see
@@ -18,7 +18,7 @@ export default function SafeguardingPage() {
 
       <PolicySection title="Our position">
         <p>
-          AgentIndex does not list individual minors, does not publish
+          TransferFloor does not list individual minors, does not publish
           rosters of represented minors, and provides no feature for
           contacting a minor directly through the platform. We show a
           minors-authorisation flag at the agent level only — whether an
@@ -66,9 +66,9 @@ export default function SafeguardingPage() {
 
       <PolicySection title="Reporting a concern">
         <p>
-          If something on AgentIndex raises a safeguarding concern, email{" "}
-          <a href="mailto:safeguarding@agentindex.app" className="font-semibold text-accent-dark hover:underline">
-            safeguarding@agentindex.app
+          If something on TransferFloor raises a safeguarding concern, email{" "}
+          <a href="mailto:safeguarding@transferfloor.com" className="font-semibold text-accent-dark hover:underline">
+            safeguarding@transferfloor.com
           </a>{" "}
           — see{" "}
           <Link href="/contact" className="font-semibold text-accent-dark hover:underline">

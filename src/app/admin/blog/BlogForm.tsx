@@ -88,7 +88,7 @@ export default function BlogForm({
         />
       </Field>
 
-      <Field label="Slug" hint="agentindex.com/blog/<slug>">
+      <Field label="Slug" hint="transferfloor.com/blog/<slug>">
         <input
           value={slug}
           onChange={(e) => {

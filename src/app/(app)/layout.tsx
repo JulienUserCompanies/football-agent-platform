@@ -20,10 +20,10 @@ export default async function AppShellLayout({
         <Link href="/" className="flex items-center gap-2.5">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <circle cx="12" cy="12" r="10" stroke="#0A131A" strokeWidth="1.6" />
-            <path d="M12 7l3.5 2.5-1.3 4.1h-4.4L8.5 9.5 12 7z" fill="#0A131A" />
+            <path d="M7.5 15.5h9M12 14V7m0 0l-2.5 2.5M12 7l2.5 2.5" stroke="#0A131A" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" fill="none" />
           </svg>
           <span className="text-[16.5px] font-extrabold tracking-tight">
-            Agent<span className="text-accent">Index</span>
+            Transfer<span className="text-accent">Floor</span>
           </span>
         </Link>
 

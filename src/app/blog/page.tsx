@@ -20,7 +20,7 @@ export default async function BlogIndexPage() {
             Blog
           </div>
           <h1 className="mb-3.5 font-display text-[34px] font-extrabold tracking-[-0.02em]">
-            Notes from AgentIndex
+            Notes from TransferFloor
           </h1>
           <p className="text-[15.5px] leading-[1.55] text-muted">
             Product updates, market notes and the occasional deep-dive into

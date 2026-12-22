@@ -10,22 +10,22 @@ export default function TermsPage() {
     >
       <PolicyNote>
         This is a working draft, not a lawyer-reviewed final version. It
-        describes how AgentIndex is intended to operate today but should not
+        describes how TransferFloor is intended to operate today but should not
         be relied on as binding legal terms until reviewed by counsel and
         replaced with a dated, final version.
       </PolicyNote>
 
       <PolicySection title="1. Acceptance of these terms">
         <p>
-          By creating an account or using AgentIndex, you agree to these
+          By creating an account or using TransferFloor, you agree to these
           terms. If you don&rsquo;t agree, please don&rsquo;t use the
           service.
         </p>
       </PolicySection>
 
-      <PolicySection title="2. What AgentIndex is">
+      <PolicySection title="2. What TransferFloor is">
         <p>
-          AgentIndex is a directory of football agents checked against
+          TransferFloor is a directory of football agents checked against
           national federation registers, together with an institutional
           roster-access feature and a requests board for open positions. It
           is not itself a football agency, and it does not broker,
@@ -71,7 +71,7 @@ export default function TermsPage() {
           You agree not to scrape or bulk-export data beyond what your
           account tier permits, not to misuse any gated roster data you can
           see, not to misrepresent your identity or organisation, and not to
-          use AgentIndex in any way that could put a minor at risk.
+          use TransferFloor in any way that could put a minor at risk.
         </p>
       </PolicySection>
 
@@ -84,13 +84,13 @@ export default function TermsPage() {
           </Link>
           . We make reasonable efforts to keep listings accurate but
           don&rsquo;t guarantee that every detail is current, and a listing
-          on AgentIndex is not an endorsement of any agent.
+          on TransferFloor is not an endorsement of any agent.
         </p>
       </PolicySection>
 
       <PolicySection title="7. Intellectual property">
         <p>
-          The AgentIndex product, design and underlying software are owned
+          The TransferFloor product, design and underlying software are owned
           by us or our licensors. Federation-sourced licence data remains
           subject to the rights of the originating federation.
         </p>
@@ -110,7 +110,7 @@ export default function TermsPage() {
 
       <PolicySection title="9. Limitation of liability">
         <p>
-          AgentIndex is provided as-is, without warranty that listings,
+          TransferFloor is provided as-is, without warranty that listings,
           licence statuses or roster data are complete or error-free. To the
           extent permitted by law, we aren&rsquo;t liable for decisions made
           in reliance on data shown on the platform.

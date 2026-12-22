@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "AgentIndex — find a licensed football agent",
+  title: "TransferFloor — find a licensed football agent",
   description:
     "Find a licensed football agent and know who you're connecting with — cross-checked against national federation registers across England, Ireland, the Netherlands and Italy.",
 };

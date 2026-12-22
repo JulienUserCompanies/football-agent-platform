@@ -247,7 +247,7 @@ export default async function AgentDetailPage({
           <p className="mt-4 text-xs text-muted">
             Informational only. This does not facilitate contact with anyone
             under 18, regardless of an agent&apos;s minors-authorisation
-            status — minors are never listed or contactable on AgentIndex.
+            status — minors are never listed or contactable on TransferFloor.
           </p>
         </div>
       ) : (

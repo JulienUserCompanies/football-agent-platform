@@ -3,7 +3,7 @@ import { PublicFooter } from "@/components/PublicFooter";
 import CheckClient from "./CheckClient";
 
 export const metadata = {
-  title: "Check your level — AgentIndex",
+  title: "Check your level — TransferFloor",
   description: "A rough, free estimate of how your current league compares to others — from your own Transfermarkt page, parsed in your browser.",
 };
 
@@ -14,10 +14,10 @@ export default function CheckLevelPage() {
         <Link href="/" className="flex items-center gap-2.5">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <circle cx="12" cy="12" r="10" stroke="#0A131A" strokeWidth="1.6" />
-            <path d="M12 7l3.5 2.5-1.3 4.1h-4.4L8.5 9.5 12 7z" fill="#0A131A" />
+            <path d="M7.5 15.5h9M12 14V7m0 0l-2.5 2.5M12 7l2.5 2.5" stroke="#0A131A" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" fill="none" />
           </svg>
           <span className="text-[16.5px] font-extrabold tracking-tight">
-            Agent<span className="text-accent">Index</span>
+            Transfer<span className="text-accent">Floor</span>
           </span>
         </Link>
         <nav className="hidden gap-7.5 md:flex">
@@ -48,7 +48,7 @@ export default function CheckLevelPage() {
           current league on our own 0–100 scale, nudge it for age (younger
           players get credit for upside, players past 31 get a discount for
           it), and show you leagues that land near that score, a step below,
-          and a step above. Every number here is AgentIndex&rsquo;s own rough
+          and a step above. Every number here is TransferFloor&rsquo;s own rough
           estimate from the league you currently play in and your age alone
           — it isn&rsquo;t pulled from any external rating service, it
           doesn&rsquo;t know your form, minutes, or history, and it isn&rsquo;t

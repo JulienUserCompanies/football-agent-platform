@@ -10,7 +10,7 @@ export default function DataSourcesPage() {
     >
       <PolicySection title="Federation registers">
         <p>
-          Agent licence data on AgentIndex is matched against national
+          Agent licence data on TransferFloor is matched against national
           federation registers of licensed football agents. The federations
           currently covered are:
         </p>
@@ -77,8 +77,8 @@ export default function DataSourcesPage() {
       <PolicySection title="Reporting an inaccuracy">
         <p>
           Email{" "}
-          <a href="mailto:data@agentindex.app" className="font-semibold text-accent-dark hover:underline">
-            data@agentindex.app
+          <a href="mailto:data@transferfloor.com" className="font-semibold text-accent-dark hover:underline">
+            data@transferfloor.com
           </a>{" "}
           with the agent or record in question and what looks incorrect —
           see{" "}

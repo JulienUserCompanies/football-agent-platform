@@ -9,9 +9,9 @@ export function PublicFooter() {
           <div className="mb-3.5 flex items-center gap-2.5">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <circle cx="12" cy="12" r="10" stroke="#0A131A" strokeWidth="1.6" />
-              <path d="M12 7l3.5 2.5-1.3 4.1h-4.4L8.5 9.5 12 7z" fill="#0A131A" />
+              <path d="M7.5 15.5h9M12 14V7m0 0l-2.5 2.5M12 7l2.5 2.5" stroke="#0A131A" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" fill="none" />
             </svg>
-            <span className="text-[15px] font-extrabold">Agent<span className="text-accent">Index</span></span>
+            <span className="text-[15px] font-extrabold">Transfer<span className="text-accent">Floor</span></span>
           </div>
           <p className="mb-5 text-[13px] leading-[1.6] text-muted">
             The verified agent-to-agent marketplace — checked against
@@ -56,7 +56,7 @@ export function PublicFooter() {
         </div>
       </div>
       <div className="border-t border-line px-14 py-5.5 text-center text-[12.5px] text-muted">
-        © 2026 AgentIndex. Agent data sourced from national federation
+        © 2026 TransferFloor. Agent data sourced from national federation
         registers — FA, KNVB, FIGC and FAI — of licensed football agents.
       </div>
     </div>

@@ -51,7 +51,7 @@ const tiers = [
     audience: "For players (18+) and parents/guardians checking an agent",
     price: "Free, or $4.9/mo",
     blurb:
-      "Players: get discovered by agents and clubs searching AgentIndex. Free if your Transfermarkt profile checks out; $4.9/month if not. Parents and guardians can use the same free, read-only licence lookup on any agent, whatever the player's age.",
+      "Players: get discovered by agents and clubs searching TransferFloor. Free if your Transfermarkt profile checks out; $4.9/month if not. Parents and guardians can use the same free, read-only licence lookup on any agent, whatever the player's age.",
     account: "Player account (18+) to list yourself, or any signed-in account for read-only lookups.",
     features: [
       "Listed on Browse players",

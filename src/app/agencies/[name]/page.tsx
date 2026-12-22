@@ -268,7 +268,7 @@ function LockedRosterPanel() {
         The full roster is for institutional accounts.
       </h2>
       <p className="mb-7 max-w-md text-[14.5px] leading-[1.55] text-muted">
-        AgentIndex doesn&rsquo;t list player profiles for public browsing. A
+        TransferFloor doesn&rsquo;t list player profiles for public browsing. A
         free institutional account — for clubs and academies — unlocks every
         player&rsquo;s position, age, club, contract and value here — agents
         always see their own roster.

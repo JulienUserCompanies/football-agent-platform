@@ -85,10 +85,10 @@ export default async function HomePage() {
         <div className="flex items-center gap-2.5">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <circle cx="12" cy="12" r="10" stroke="#0A131A" strokeWidth="1.6" />
-            <path d="M12 7l3.5 2.5-1.3 4.1h-4.4L8.5 9.5 12 7z" fill="#0A131A" />
+            <path d="M7.5 15.5h9M12 14V7m0 0l-2.5 2.5M12 7l2.5 2.5" stroke="#0A131A" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" fill="none" />
           </svg>
           <span className="text-[16.5px] font-extrabold tracking-tight">
-            Agent<span className="text-accent">Index</span>
+            Transfer<span className="text-accent">Floor</span>
           </span>
         </div>
         <nav className="hidden gap-7.5 md:flex">
@@ -456,9 +456,9 @@ export default async function HomePage() {
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent-dark)" strokeWidth="1.8"><path d="M12 3l8 3v5c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10V6l8-3z" /><path d="M9 12l2 2 4-4" /></svg>
           </div>
           <div>
-            <h3 className="mb-2 text-[18px] font-extrabold tracking-[-0.01em]">What AgentIndex doesn&rsquo;t do</h3>
+            <h3 className="mb-2 text-[18px] font-extrabold tracking-[-0.01em]">What TransferFloor doesn&rsquo;t do</h3>
             <p className="max-w-[880px] text-[14.5px] leading-[1.65] text-muted">
-              AgentIndex never lists anyone under 18, and never facilitates
+              TransferFloor never lists anyone under 18, and never facilitates
               contact with a minor. Agency-entered rosters stay gated to
               institutional accounts; the only players browsable by anyone
               are 18+ players who chose to list themselves. Open positions
