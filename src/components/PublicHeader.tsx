@@ -2,7 +2,7 @@ import Link from "next/link";
 
 export function PublicHeader() {
   return (
-    <div className="flex items-center justify-between border-b border-line bg-white px-14 py-5.5">
+    <div className="flex items-center justify-between gap-4 border-b border-line bg-white px-5 py-5.5 sm:px-8 lg:px-14">
       <Link href="/" className="flex items-center gap-2.5">
         <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
           <rect width="24" height="24" rx="6" fill="var(--color-accent-dark)" />

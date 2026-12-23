@@ -1,6 +1,14 @@
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
+import { SiteHeader } from "@/components/SiteHeader";
 import PlayersTable from "./PlayersTable";
+
+const NAV_LINKS = [
+  { href: "/agents", label: "Browse agents" },
+  { href: "/requests", label: "Open positions" },
+  { href: "/check", label: "Check your level" },
+  { href: "/pricing", label: "Pricing" },
+];
 
 export type PlayerRow = {
   id: string;
@@ -19,14 +27,17 @@ export default async function PlayersPage() {
 
   if (!user) {
     return (
-      <div className="mx-auto max-w-5xl px-10 py-9">
-        <h1 className="font-display text-2xl font-extrabold">Browse players</h1>
-        <div className="mt-6 rounded-2xl border border-line bg-white p-5 text-sm">
-          <Link href="/login" className="font-bold text-accent-dark">
-            Sign in
-          </Link>{" "}
-          — free, any account type — to browse players looking to be
-          discovered.
+      <div className="bg-bg">
+        <SiteHeader navLinks={NAV_LINKS} />
+        <div className="mx-auto max-w-5xl px-5 py-9 sm:px-8 lg:px-10">
+          <h1 className="font-display text-2xl font-extrabold">Browse players</h1>
+          <div className="mt-6 rounded-2xl border border-line bg-white p-5 text-sm">
+            <Link href="/login" className="font-bold text-accent-dark">
+              Sign in
+            </Link>{" "}
+            — free, any account type — to browse players looking to be
+            discovered.
+          </div>
         </div>
       </div>
     );
@@ -38,7 +49,9 @@ export default async function PlayersPage() {
     .order("created_at", { ascending: false });
 
   return (
-    <div className="mx-auto max-w-5xl px-10 py-9">
+    <div className="bg-bg">
+      <SiteHeader navLinks={NAV_LINKS} />
+      <div className="mx-auto max-w-5xl px-5 py-9 sm:px-8 lg:px-10">
       <div className="mb-1 text-[13px] font-semibold text-muted">
         Home / <span className="text-ink">Browse players</span>
       </div>
@@ -53,6 +66,7 @@ export default async function PlayersPage() {
       </p>
 
       <PlayersTable players={(players ?? []) as PlayerRow[]} />
+      </div>
     </div>
   );
 }

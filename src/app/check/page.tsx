@@ -1,5 +1,5 @@
-import Link from "next/link";
 import { PublicFooter } from "@/components/PublicFooter";
+import { SiteHeader } from "@/components/SiteHeader";
 import CheckClient from "./CheckClient";
 
 export const metadata = {
@@ -10,24 +10,14 @@ export const metadata = {
 export default function CheckLevelPage() {
   return (
     <div className="bg-bg">
-      <div className="sticky top-0 z-20 flex items-center justify-between border-b border-line bg-white/80 px-14 py-4 backdrop-blur-md">
-        <Link href="/" className="flex items-center gap-2.5">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <rect width="24" height="24" rx="6" fill="var(--color-accent-dark)" />
-          <text x="7.4" y="16.3" fontFamily="Inter, sans-serif" fontWeight="800" fontSize="10.5" fill="#fff" textAnchor="middle">T</text>
-          <text x="16.4" y="16.3" fontFamily="Inter, sans-serif" fontWeight="800" fontSize="10.5" fill="var(--color-accent)" textAnchor="middle">F</text>
-          </svg>
-          <span className="text-[16.5px] font-extrabold tracking-tight">
-            Transfer<span className="text-accent">Floor</span>
-          </span>
-        </Link>
-        <nav className="hidden gap-7.5 md:flex">
-          <Link href="/agents" className="text-sm font-medium text-[#424245] hover:text-ink">Browse agents</Link>
-          <Link href="/requests" className="text-sm font-medium text-[#424245] hover:text-ink">Open positions</Link>
-          <Link href="/players/join" className="text-sm font-medium text-[#424245] hover:text-ink">List yourself</Link>
-        </nav>
-        <Link href="/login" className="text-sm font-medium text-[#424245] hover:text-ink">Sign in</Link>
-      </div>
+      <SiteHeader
+        navLinks={[
+          { href: "/agents", label: "Browse agents" },
+          { href: "/requests", label: "Open positions" },
+          { href: "/players/join", label: "List yourself" },
+        ]}
+        showBookCall={false}
+      />
 
       <div className="mx-auto max-w-2xl px-10 pt-16 pb-6 text-center">
         <div className="mb-3 text-[12.5px] font-bold tracking-[0.08em] uppercase text-accent-dark">Free · no account needed</div>

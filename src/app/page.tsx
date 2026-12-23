@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import { PublicFooter } from "@/components/PublicFooter";
+import { SiteHeader } from "@/components/SiteHeader";
 
 function LockBadge() {
   return (
@@ -81,30 +82,14 @@ export default async function HomePage() {
   return (
     <div className="bg-bg">
       {/* ===== Nav ===== */}
-      <div className="sticky top-0 z-20 flex items-center justify-between border-b border-line bg-white/80 px-14 py-4 backdrop-blur-md">
-        <div className="flex items-center gap-2.5">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <rect width="24" height="24" rx="6" fill="var(--color-accent-dark)" />
-          <text x="7.4" y="16.3" fontFamily="Inter, sans-serif" fontWeight="800" fontSize="10.5" fill="#fff" textAnchor="middle">T</text>
-          <text x="16.4" y="16.3" fontFamily="Inter, sans-serif" fontWeight="800" fontSize="10.5" fill="var(--color-accent)" textAnchor="middle">F</text>
-          </svg>
-          <span className="text-[16.5px] font-extrabold tracking-tight">
-            Transfer<span className="text-accent">Floor</span>
-          </span>
-        </div>
-        <nav className="hidden gap-7.5 md:flex">
-          <Link href="/agents" className="text-sm font-medium text-[#424245] hover:text-ink">Browse agents</Link>
-          <Link href="/requests" className="text-sm font-medium text-[#424245] hover:text-ink">Open positions</Link>
-          <Link href="/pricing" className="text-sm font-medium text-[#424245] hover:text-ink">For institutions</Link>
-          <Link href="/pricing" className="text-sm font-medium text-[#424245] hover:text-ink">Pricing</Link>
-        </nav>
-        <div className="flex items-center gap-4">
-          <Link href="/login" className="text-sm font-medium text-[#424245] hover:text-ink">Sign in</Link>
-          <Link href="/pricing" className="rounded-full bg-ink px-4.5 py-2.5 text-[13.5px] font-semibold text-white">
-            Book a call
-          </Link>
-        </div>
-      </div>
+      <SiteHeader
+        navLinks={[
+          { href: "/agents", label: "Browse agents" },
+          { href: "/requests", label: "Open positions" },
+          { href: "/pricing", label: "For institutions" },
+          { href: "/pricing", label: "Pricing" },
+        ]}
+      />
 
       {/* ===== Hero ===== */}
       <div

@@ -16,7 +16,7 @@ export default async function AppShellLayout({
 
   return (
     <div className="min-h-screen bg-bg">
-      <div className="sticky top-0 z-20 flex items-center justify-between border-b border-line bg-white/80 px-14 py-4 backdrop-blur-md">
+      <div className="sticky top-0 z-20 flex items-center justify-between gap-3 border-b border-line bg-white/80 px-5 py-4 backdrop-blur-md sm:px-8 lg:px-14 relative">
         <Link href="/" className="flex items-center gap-2.5">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <rect width="24" height="24" rx="6" fill="var(--color-accent-dark)" />
